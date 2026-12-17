@@ -1,0 +1,275 @@
+{
+  "run_id": "mock-lesson",
+  "mode": "MOCK",
+  "release": "DRAFT_WITH_WARNINGS",
+  "recovery": [
+    {
+      "item_id": "WE-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "One repeated real root",
+          "options": null,
+          "computed": "One repeated real root (Delta=0)",
+          "digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e",
+          "reasons": []
+        }
+      ],
+      "final_digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e"
+    },
+    {
+      "item_id": "EX-BASIC-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "x = 2, 3",
+          "options": [
+            "x = -2, -3",
+            "x = 1, 6",
+            "x = 2, 3",
+            "x = -1, -6"
+          ],
+          "computed": "2, 3",
+          "digest": "9e40fb256102a71f909c4579c8a91f0a2400c0f5a6a0ece1f75bdb97659f87e6",
+          "reasons": []
+        }
+      ],
+      "final_digest": "9e40fb256102a71f909c4579c8a91f0a2400c0f5a6a0ece1f75bdb97659f87e6"
+    },
+    {
+      "item_id": "EX-INTER-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "No real roots",
+          "options": [
+            "One repeated real root",
+            "No real roots",
+            "Two distinct real roots",
+            "Infinitely many real roots"
+          ],
+          "computed": "No real roots (Delta=-56)",
+          "digest": "37bb40b5e9ec200ea15a6ee7d1be81ac293e62e5ba1169ad700301efbacb5ca4",
+          "reasons": []
+        }
+      ],
+      "final_digest": "37bb40b5e9ec200ea15a6ee7d1be81ac293e62e5ba1169ad700301efbacb5ca4"
+    },
+    {
+      "item_id": "EX-ADV-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "k < -2 or k > 6",
+          "options": [
+            "-2 < k < 6",
+            "k <= -2 or k >= 6",
+            "k > 6",
+            "k < -2 or k > 6"
+          ],
+          "computed": "Union(Interval.open(-oo, -2), Interval.open(6, oo))",
+          "digest": "bccd8db6b711718f2259f197f7a3c889cf9fd68815f9646243244cac0a2f9443",
+          "reasons": []
+        }
+      ],
+      "final_digest": "bccd8db6b711718f2259f197f7a3c889cf9fd68815f9646243244cac0a2f9443"
+    },
+    {
+      "item_id": "DIAG-PRE-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "x = -3, 2",
+          "options": [
+            "x = 3, -2",
+            "x = -3, 2",
+            "x = -6, 1",
+            "x = 6, -1"
+          ],
+          "computed": "-3, 2",
+          "digest": "d509c3952dec443a0914282588ef5842a3fbce7a721ee7440523a710ad5b6722",
+          "reasons": []
+        }
+      ],
+      "final_digest": "d509c3952dec443a0914282588ef5842a3fbce7a721ee7440523a710ad5b6722"
+    },
+    {
+      "item_id": "DIAG-MID-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "25",
+          "options": [
+            "-7",
+            "7",
+            "25",
+            "-25"
+          ],
+          "computed": "25",
+          "digest": "2a6b49e5e4e9a75a7f192d5c11ce4312097bdc7694849f217d0eddb5bb620a64",
+          "reasons": []
+        }
+      ],
+      "final_digest": "2a6b49e5e4e9a75a7f192d5c11ce4312097bdc7694849f217d0eddb5bb620a64"
+    },
+    {
+      "item_id": "DIAG-POST-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "k = -6 or k = 6",
+          "options": [
+            "k = -6 or k = 6",
+            "k = 6",
+            "-6 < k < 6",
+            "k = 3 or k = -3"
+          ],
+          "computed": "{-6, 6}",
+          "digest": "dc63833572c60007bb1c87158e4da102c756c9ca6beb0436343aeed33fc2ac47",
+          "reasons": []
+        }
+      ],
+      "final_digest": "dc63833572c60007bb1c87158e4da102c756c9ca6beb0436343aeed33fc2ac47"
+    }
+  ],
+  "usage": {
+    "calls": 0,
+    "cost_usd": 0,
+    "total_tokens": 0
+  },
+  "activity_bindings": [],
+  "warnings": [
+    "Teacher review pending for item content and curriculum links.",
+    "Review of the complete lesson and graph is pending."
+  ],
+  "layout": {
+    "slide_count": 12,
+    "editable_text_boxes": 153,
+    "picture_shapes": 1,
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  },
+  "trace": [
+    {
+      "server": "curriculum",
+      "tool": "search_curriculum_nodes",
+      "ms": 1260
+    },
+    {
+      "server": "curriculum",
+      "tool": "search_curriculum_nodes",
+      "ms": 4
+    },
+    {
+      "server": "curriculum",
+      "tool": "search_curriculum_nodes",
+      "ms": 3
+    },
+    {
+      "server": "planner",
+      "tool": "generate_lesson_blueprint",
+      "ms": 1291
+    },
+    {
+      "server": "planner",
+      "tool": "audit_pedagogical_coverage",
+      "ms": 5
+    },
+    {
+      "server": "assessment",
+      "tool": "generate_assessment_items",
+      "ms": 1334
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 1267
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 13
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 3
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 206
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 7
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 4
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 32
+    },
+    {
+      "server": "curriculum",
+      "tool": "build_curriculum_mapping",
+      "ms": 1487
+    },
+    {
+      "server": "pptx",
+      "tool": "generate_subject_visuals",
+      "ms": 1874
+    },
+    {
+      "server": "pptx",
+      "tool": "compile_editable_pptx",
+      "ms": 2141
+    },
+    {
+      "server": "pptx",
+      "tool": "audit_pptx_layout_tool",
+      "ms": 59
+    }
+  ]
+}

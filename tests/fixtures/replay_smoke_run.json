@@ -1,0 +1,16 @@
+{
+  "smoke_test_quadratic": {
+    "source": "Recorded real run task-62 on 2026-12-17",
+    "provider": "openrouter",
+    "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "request_id": "gen-1797443018-XZ1o8Vj2kMYlNvleyraF",
+    "elapsed_ms": 8412,
+    "estimated_cost_usd": 0.0,
+    "parsed_json": {
+      "topic": "Quadratic Equations",
+      "equation": "x^2 + k*x + (k + 3) = 0",
+      "discriminant_expression": "k^2 - 4k - 12",
+      "condition_two_distinct_real_roots": "k^2 - 4k - 12 > 0"
+    }
+  }
+}

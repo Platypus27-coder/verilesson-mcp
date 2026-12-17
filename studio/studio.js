@@ -1,0 +1,400 @@
+const paths = {
+  book:"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  plus:"M5 12h14M12 5v14", down:"m6 9 6 6 6-6", right:"m9 6 6 6-6 6",
+  arrow:"M4 12h16m-6-6 6 6-6 6", menu:"M3 6h18M3 12h18M3 18h18", close:"m6 6 12 12M6 18 18 6",
+  clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",
+  people:"M15 21v-2a6 5 0 0 0-12 0v2M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.4 3.4 0 0 1 0 6.5M17 14a6 5 0 0 1 4 5v2",
+  plan:"M7 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H7v18m4-13h6m-6 5h4",
+  quiz:"M8 4H6a2 2 0 0 0-2 2v14q0 2 2 2h12q2 0 2-2V6q0-2-2-2h-2M9 2h6q1 0 1 1v3H8V3q0-1 1-1m-1 12 3 3 5-6",
+  graph:"M3 3v18h18M6 6q6 23 15-2", source:"M4 4v16m5-16v16m5-15 6 14M3 8h2m3 8h2",
+  shield:"m12 2 9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6",
+  download:"M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4",
+  target:"M21 10a9 9 0 1 1-7-7m3 9a5 5 0 1 1-5-5m0 5 6-6m-1 1V4l4-3v3h3l-4 3z",
+  check:"m5 12 4 4L19 6", circle:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-13 0 3 3 5-6",
+  list:"M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1",
+  cap:"M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7",
+  help:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9.5 9a2.6 2.6 0 1 1 4 2q-1.5 1-1.5 2.5M12 17v-.2",
+  reset:"M3 5v6h6m-6 0a9 9 0 1 1 2 7", send:"M5 19 19 5M7 5h12v12",
+  play:"M6 4v16l14-8z", slides:"M3 4h18M5 4v12h14V4M12 16v3m-4 3 4-3 4 3",
+  folder:"M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z",
+  bulb:"M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4",
+  laptop:"M4 17V5h16v12M2 17h20l-2 3H4z",
+}
+const icon = (key, size=19) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[key]}"/></svg>`
+const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const math = value => esc(value).replace(/\^2(?!\d)/g,"²").replace(/\bDelta\b/g,"Δ")
+const modeName = name => name.startsWith("REPLAY") ? "Replay" : name==="MOCK" ? "Sample lesson" : "Live AI"
+const levelName = {Mixed:"Mixed ability",Foundation:"Foundation",Extended:"Extended"}
+const pages = {
+  plan:"Lesson plan", quiz:"Practice & quiz", graph:"Graph explorer",
+  source:"Curriculum map", shield:"AI verification", download:"Export materials",
+  plus:"New lesson", folder:"Recent lessons", help:"Quick guide",
+}
+const logo = `<svg viewBox="0 0 40 38" width="37" height="35" aria-hidden="true">
+  <path fill="#5244cd" d="M2 6Q11 4 19 10V36Q12 30 2 31Z"/><path fill="#887afe" d="M38 6Q29 4 21 10V36Q28 30 38 31Z"/>
+  <path fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m10 16 8 8L32 8"/></svg>`
+const illustration = `<svg class="art" viewBox="0 0 460 238" fill="none" aria-hidden="true">
+  <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#877adc" opacity=".30"/></pattern>
+  <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#9484fe" stop-opacity=".45"/><stop offset="1" stop-color="#afa3fe" stop-opacity=".04"/></linearGradient></defs>
+  <rect width="460" height="238" fill="url(#grid)"/>
+  <circle cx="296" cy="117" r="107" fill="#d9d2fd" fill-opacity=".6"/>
+  <g stroke="#6b65a9" stroke-width="1.35"><path d="M56 113H432l-7-4m7 4-7 4M226 224V13l-4 7m4-7 4 7"/>
+  <path d="M278 113v78h-52" stroke-dasharray="4 4"/></g>
+  <path d="M174 113Q278 269 382 113Z" fill="url(#shade)"/>
+  <path d="M114 -3Q278 385 442 -3" stroke="#5544d4" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#5945d8" stroke="white" stroke-width="2.5"><circle cx="174" cy="113" r="6.5"/><circle cx="382" cy="113" r="6.5"/><circle cx="278" cy="191" r="6.5" fill="#f19b48"/></g>
+  <g font-family="Georgia,serif" font-style="italic" fill="#484481" font-size="17"><text x="437" y="119">x</text><text x="235" y="21">y</text><text x="151" y="136">−1</text><text x="385" y="136">3</text><text x="209" y="132">O</text></g>
+  <g transform="translate(52 163) rotate(-7)"><rect x="-8" y="-25" width="144" height="39" rx="7" fill="white" opacity=".88"/><text fill="#4d3eb8" font-size="19" font-family="Georgia,serif" font-style="italic">y = x² − 2x − 3</text></g>
+  <path fill="#f9ae43" d="M79 32q1 15 15 16-14 1-15 16-1-15-15-16 14-1 15-16"/><path fill="#8170e6" d="M371 174q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13"/>
+</svg>`
+
+const tabs = ["Pre-test","Mid-test","Post-test"]
+const tiers = ["Basic","Intermediate","Advanced"]
+const actionLabel = {SOLVER_KEY:"Correct answer key",ORIGINAL:"Original",SHORT_ANSWER:"Switch to short answer",TEMPLATE:"Replace with template",INJECTED_TEST_CASE:"Injected test case",DEDUPLICATE_OPTIONS:"Remove duplicate choices"}
+const choices = ["A","B","C","D","E","F","G","H"]
+const passed = item => item.verification?.status === "COMPUTATION_PASS"
+const button = (label, action, glyph, style="") => `<button type="button" data-do="${action}" class="${style}">${glyph?icon(glyph,18):""}${label}</button>`
+const tag = (label, color="") => `<span class="tag ${color}">${esc(label)}</span>`
+const panelTitle = (text,key) => `<h2>${icon(key,22)}${text}</h2>`
+
+export default function studio({parentElement,data,setTriggerValue}) {
+  const host = parentElement.querySelector("#workspace")
+  const {lesson,report,response,version} = data
+  const bp = lesson.blueprint
+  const injected = lesson.recovery.some(e=>e.injected)
+  const quiz = [...lesson.diagnostics,...lesson.tiered_exercises]
+  const items = [...quiz,...lesson.worked_examples]
+  const count = items.filter(passed).length
+  const title = bp.lesson_title
+  const state = host.ui ??= {page:"plan", version}
+  const reset = () => Object.assign(state,{version,page:"plan",idx:0,answers:{},coeff:[1,-2,-3],open:0,menu:false,form:null})
+  if (state.idx === undefined || state.version!==version) reset()
+  if (response.nonce && response.nonce!==state.last) {
+    state.last=response.nonce
+    state.busy=false
+    state.error=response.error
+    if(response.grade) state.answers[state.idx]={...response.grade,value:state.value}
+    if(injected && state.job==="generate" && !state.error) state.page="shield"
+  }
+  const ask = (type, args) => {
+    state.busy=true
+    state.error=""
+    state.job=type
+    setTriggerValue("action",{type,...args,nonce:crypto.randomUUID(),version})
+    render()
+  }
+  const question = item => math(item.question_text)
+  const header = (heading,description) => `<div class="page-heading"><h1>${heading}</h1><p>${description}</p></div>`
+  const nav = key => button(pages[key],"go-"+key,key,state.page===key?"selected":"")
+  const mode = injected?"Repair demo":modeName(report.mode)
+  const ready = lesson.release_status==="READY"
+  function frame(content) {
+    return `<div class="shell ${state.menu?"expanded":""}">
+      <button data-do="menu" class="veil" aria-label="Close menu"></button>
+      <aside>
+        <div class="brand">${logo}VeriLesson</div>
+        ${button("New lesson","go-plus","plus","primary create")}
+        <nav><small>Teaching</small>
+          ${["plan","quiz","graph"].map(nav).join("")}
+          <div class="rule"></div><small>Review & export</small>
+          ${["source","shield","download"].map(nav).join("")}
+        </nav>
+        <div class="foot">${nav("folder")}${nav("help")}
+          <div class="rule"></div>
+          <button type="button" class="mode" data-do="go-folder"><span class="device">${icon("laptop",20)}</span><span>${mode}<em>${report.mode==="LIVE_FREE"?"OpenRouter":"Offline"}</em></span>${icon("down",16)}</button>
+        </div>
+      </aside>
+      <main>
+        <header><button class="mobile" data-do="menu" aria-label="Menu">${icon("menu")}</button>
+        <div class="bread">${icon("book")}<span>Mathematics</span>${icon("right",15)}<strong>${pages[state.page]}</strong></div>
+        <div class="tools">${button("Download PowerPoint","file-0","download","primary")}</div></header>
+        <div class="body">${state.error?`<div role="alert" class="error">${esc(state.error)}</div>`:""}${content}</div>
+      </main>
+      ${state.busy?`<div class="loading" role="status"><div class="panel"><div class="spinner"></div><h3>${state.job==="grade"?"Checking your answer…":state.job==="switch"?"Opening lesson…":"Creating your lesson…"}</h3>${state.job==="generate"?`<p>Four MCP servers are preparing and verifying your materials. ${state.form?.mode==="LIVE_FREE"?"Live generation may take a few minutes.":""}</p>`:""}</div></div>`:""}
+    </div>`
+  }
+
+  function plan(){
+    const notes=[
+      ["Key concepts",bp.key_concepts.join(" • ")],["Challenging areas",bp.challenging_areas.join(" • ")],
+      ["Common misconceptions",bp.common_misconceptions.join(" • ")],["Differentiation",bp.differentiation_strategy]]
+    let start = 0
+    const schedule=bp.activities.map((activity,i)=>{
+      const {title:heading,teacher_actions:teacher,student_actions:student}=activity
+      const end=start+activity.duration_mins
+      const time=`${start}–${end} min`
+      start=end
+      const expanded=state.open===i
+      const destination=(activity.phase==="Direct Instruction"?"graph":"quiz")
+      return `<article class="phase tone${i%5} ${expanded?"open":""}">
+        <button data-do="phase-${i}" aria-expanded="${expanded}"><span class="number">${String(i+1).padStart(2,"0")}</span>
+        <b>${esc(heading)}</b><span class="time">${icon("clock",15)}${activity.duration_mins} min</span>${icon("down",16)}</button>
+        ${expanded?`<div class="details">
+          <div><strong>Teacher</strong><p>${math(teacher)}</p></div>
+          <div><strong>Students</strong><p>${math(student)}</p></div>
+          <div class="between">${button(`${destination==="graph"?"Explore graph":activity.phase==="Tiered Practice"?"View exercises":"Open question"} ${icon("arrow",16)}`,"activity-"+i,null,"link")}<span>${time}</span></div>
+        </div>`:""}</article>`
+    }).join("")
+    return `<section class="hero">
+      ${illustration}<div class="hero-text">
+      <div class="eyebrow">${icon("cap",18)} SENIOR SECONDARY MATHS <i></i> HONG KONG</div>
+      <h1>${esc(title)}</h1>
+      <div class="meta"><span>${icon("clock",17)}${bp.duration_mins} min</span><span>${icon("people",18)}${levelName[lesson.brief.class_level]}</span>
+      <span>${icon("list",17)}${bp.activities.length} activities</span></div>
+      </div></section>
+      ${injected?'<p class="error">This demo includes a deliberately incorrect answer to illustrate automatic repair.</p>':""}
+      <div class="columns">
+        <section><div class="panel timeline">${panelTitle("Lesson timeline","list")}${schedule}</div>
+        <div class="panel notes">${panelTitle("Teaching notes","bulb")}
+          ${notes.map(([h,text])=>`<details><summary>${h}</summary><p>${math(text)}</p></details>`).join("")}
+        </div></section>
+        <section><div class="panel goals">${panelTitle("Learning objectives","target")}
+        ${bp.objectives.map(o=>`<div class="goal">${icon("circle",18)}<span>${math(o.statement)}</span></div>`).join("")}
+        ${button(`View curriculum map ${icon("arrow",16)}`,"go-source",null,"link")}</div>
+        <div class="panel status">${panelTitle("AI verification","shield")}
+        <div class="between"><span>Answers verified</span><b>${count}/${items.length}</b></div>
+        <progress value="${count}" max="${items.length}"></progress>
+        <div class="between">Content review ${tag(ready?"Approved":"Pending review",ready?"green":"amber")}</div>
+        ${button(`View details ${icon("arrow",16)}`,"go-shield",null,"link")}</div>
+        </section>
+      </div>`
+  }
+
+  function practice(){
+    const idx=state.idx
+    const item=quiz[idx]
+    const res=state.answers[idx]
+    const answered=Object.values(state.answers).filter(r=>r.graded)
+    const label=i=>i<lesson.diagnostics.length?tabs[["Pre-test","Mid-test","Post-test"].indexOf(quiz[i].diagnostic_stage)]:tiers[["Basic","Intermediate","Advanced"].indexOf(quiz[i].tier)]
+    const options=item.options?.map((opt,i)=>`<label class="option">
+      <input type="radio" name="answer" value="${choices[i]}" required ${res?.value===choices[i]?"checked":""}>
+      <b>${choices[i]}</b>${math(opt)}</label>`).join("")
+    const questionBox=`<form id="answer">
+      <small>${label(idx)} · ${esc(item.item_id)}</small><h3>${question(item)}</h3>
+      ${options || `<label>Enter your answer<input required name="answer" maxlength="300" value="${esc(res?.value)}" placeholder="${item.item_type==="quadratic_solve_roots"?"e.g. 1, 2":item.item_type==="quadratic_parameter_root_count"?"e.g. k = 1 or k = 2":"Your answer"}"></label>`}
+      <div class="actions"><button type="submit" class="primary">${icon("check")}Check answer</button>
+      ${button("Try again","retry","reset","outline")}</div>
+      ${res?`<div role="status" class="feedback ${res.is_correct?"correct":""}"><b>${res.graded?(res.is_correct?"Correct!":"Try again"):"Check the answer format"}</b><p>${math(res.feedback)}</p></div>`:""}
+      <details><summary>Answer and explanation</summary><strong>${math(item.proposed_answer)}</strong><p>${math(item.step_by_step_solution)}</p></details>
+    </form>`
+    return header("Practice & quiz",`Completed ${answered.length}/${quiz.length} · Correct ${answered.filter(r=>r.is_correct).length}`)+
+      `<div class="columns"><div class="panel">
+        ${passed(item)?questionBox:"This question is awaiting teacher review."}
+        <div class="between">${button("Previous","prev",null,"outline")}${button(`Next question ${icon("arrow",16)}`,"next",null,"link")}</div>
+      </div><div class="panel pick">${quiz.map((q,i)=>`${i===0?"<small>Diagnostics</small>":i===lesson.diagnostics.length?"<small>Practice</small>":""}
+        ${button(label(i),"pick-"+i,state.answers[i]?.is_correct?"circle":"quiz",idx===i?"selected":"")}`).join("")}</div></div>
+      <section class="panel">${panelTitle("Worked example","book")}
+      ${lesson.worked_examples.map(ex=>passed(ex)?`<strong>${question(ex)}</strong><p>${math(ex.step_by_step_solution)}</p>`:"Awaiting review").join("")}</section>`
+  }
+
+  function evidence(){
+    const records = new Map(lesson.evidence_records.map(r=>[r.evidence_id,r]))
+    return header("Curriculum map","Hong Kong Senior Secondary Mathematics · Compulsory Part · November 2026 update")+
+      `<section class="panel">${lesson.mapping_table.map(row=>`<details>
+        <summary><small>${esc(row.item_id)} · ${row.official_labels.map(l=>"LO "+esc(l)).join(", ")}</small>${math(row.item_label)}</summary>
+        ${tag(row.provenance_status==="PROVENANCE_VALID"?"Source verified":"Check source")}
+        ${tag(row.alignment_status==="ALIGNMENT_REVIEWED"?"Alignment reviewed":"Alignment pending","amber")}
+        ${row.evidence_ids.map(id=>{
+          const r=records.get(id)
+          if(!r || !r.source_url.startsWith("https://www.edb.gov.hk/"))return "<p>An EDB source is missing.</p>"
+          return `<blockquote>${esc(r.quote_excerpt)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(r.source_url)}#page=${r.pdf_page}">EDB · LO ${esc(r.official_label)} · p. ${esc(r.printed_page)} (PDF ${r.pdf_page}) ${icon("send",15)}</a></blockquote>`
+        }).join("")}</details>`).join("")}</section>`
+  }
+
+  function review(){
+    const usage=report.usage || {}
+    const ordered=[...lesson.recovery].sort((a,b)=>Number(a.outcome==="UNCHANGED")-Number(b.outcome==="UNCHANGED"))
+    return header("AI verification",`${mode} · ${count}/${items.length} answers verified · ${ready?"Approved":"Awaiting teacher review"}`)+
+      `<section class="panel">${panelTitle("Question checks and repairs","shield")}
+      ${injected?'<p class="error">An incorrect answer was deliberately inserted for this demo.</p>':""}
+      ${ordered.map(e=>{
+        const item=items.find(q=>q.item_id===e.item_id)
+        const names={UNCHANGED:"Passed",REPAIRED:"Repaired",TEMPLATE_FALLBACK:"Template replacement",REVIEW_REQUIRED:"Review required"}
+        return `<details ${e.outcome!=="UNCHANGED"?"open":""}><summary>${tag(passed(item)?names[e.outcome]:"Review required",passed(item)?"green":"amber")} ${esc(e.item_id)} · ${question(item)}</summary>
+        ${e.steps.map(s=>`<blockquote><b>${actionLabel[s.action]} · ${s.status==="COMPUTATION_PASS"?"Passed":"Failed"}</b>
+          <p>Proposed answer <strong>${math(s.answer)}</strong> · Solver result <strong>${math(s.computed || "—")}</strong></p>
+          ${s.options?`<p>${s.options.map((o,i)=>choices[i]+". "+math(o)).join(" &nbsp; · &nbsp; ")}</p>`:""}
+          ${s.reasons.map(r=>`<p>${esc(r)}</p>`).join("")}</blockquote>`).join("")}
+          <p>Repair attempts ${e.attempts} ${e.template_id?" · "+esc(e.template_id):""}</p></details>`
+      }).join("")}</section>
+      <section class="panel">${panelTitle("Agent activity","list")}
+      <p>${esc(report.mode)} · ${esc(report.run_id)} · ${usage.calls??"—"} AI calls · ${usage.total_tokens??"—"} tokens · ${usage.cost_usd??"—"} USD</p>
+      ${lesson.warnings.map(w=>`<p>${esc(w)}</p>`).join("")}
+      <details><summary>${report.trace.length} MCP tool calls</summary>
+      ${report.trace.map(t=>`<div class="between trace"><span>${esc(t.server)} / ${esc(t.tool)}</span>${t.ms} ms</div>`).join("")}</details></section>`
+  }
+
+  function plot(){
+    const [a,b,c]=state.coeff
+    const d=b*b-4*a*c, h=-b/(2*a), k=-d/(4*a)
+    const roots=d<0?[]:[...new Set([(-b-Math.sqrt(d))/(2*a),(-b+Math.sqrt(d))/(2*a)])].sort((x,y)=>x-y)
+    const fmt=n=>Number(n.toFixed(3)).toString()
+    const term=(n,v,first=false)=>n===0?"":(n<0?" − ":first?"":" + ")+(v && Math.abs(n)===1?"":Math.abs(n))+v
+    const radius=Math.max(3,Math.abs(h)*1.25,Math.sqrt(Math.abs(k/a))*1.35)
+    const low=Math.min(0,k)-Math.max(2,Math.abs(k)*.2,a<0?Math.abs(a)*radius**2:0)
+    const high=Math.max(0,k)+Math.max(2,Math.abs(k)*.2,a>0?a*radius**2:0)
+    const X=x=>320+(x-h)*284/radius, Y=y=>340-(y-low)*312/(high-low)
+    const line=(x,y,X,Y,stroke="#e6e6f0")=>`<path d="M${x} ${y} L${X} ${Y}" stroke="${stroke}"/>`
+    const point=(x,y,color)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="${color}" stroke="white" stroke-width="2"/>`
+    let grid=""
+    for(let i=Math.ceil(h-radius);i<=h+radius;i++)
+      grid+=line(X(i),16,X(i),355)+`<text x="${X(i)}" y="375">${i}</text>`
+    const step=Math.ceil((high-low)/8)
+    for(let i=Math.ceil(low/step)*step;i<=high;i+=step)
+      grid+=line(33,Y(i),616,Y(i))+`<text x="16" y="${Y(i)+5}">${i}</text>`
+    const y0=Y(k+a*radius**2),ym=Y(k-a*radius**2)
+    return `<h3>y = ${term(a,"x²",true)}${term(b,"x")}${term(c,"")}</h3>
+      <svg viewBox="0 0 640 390" aria-label="Parabola" role="img" class="plot" fill="#59647b" text-anchor="middle" font-size="14">
+      ${grid}${line(X(0),12,X(0),355,"#707590")}${line(31,Y(0),623,Y(0),"#707590")}
+      <text x="${X(0)+12}" y="16">y</text><text x="629" y="${Y(0)-8}">x</text>
+      <path d="M36 ${y0} Q320 ${ym} 604 ${y0}" fill="none" stroke="#5f4ddd" stroke-width="4"/>
+      ${roots.map(r=>point(r,0,"#128777")).join("")}${point(h,k,"#ec8a36")}</svg>
+      <div class="facts"><span>Discriminant <b>Δ = ${d}</b></span><span>Vertex <b>(${fmt(h)}, ${fmt(k)})</b></span>
+      <span>${["No real roots","Repeated root","Two real roots"][roots.length]} <b>${roots.map(fmt).join(" and ")}</b></span></div>`
+  }
+
+  function graph(){
+    return header("Graph explorer","Move the sliders to see where the parabola crosses the x-axis. Values are rounded to three decimal places.")+
+    `<div class="columns"><section id="plot" class="panel">${plot()}</section><section class="panel sliders">
+    ${panelTitle("Coefficients","graph")}
+    ${state.coeff.map((n,i)=>`<label>${"abc"[i]} = <output>${n}</output>
+    <input type="range" data-index="${i}" min="${i?-8:-5}" max="${i?8:5}" step="1" value="${n}"></label>`).join("")}
+    <p>The slider skips zero for a to keep the function quadratic.</p>
+    ${button("Reset","reset","reset","outline")}
+    <div class="rule"></div><small>Examples</small>
+    ${["Two roots","Repeated root","No real roots"].map((t,i)=>button(t,"set-"+i,"graph","link")).join("")}</section></div>`
+  }
+
+  const downloads=[
+    ["example_slides.pptx","Editable PowerPoint",report.layout.slide_count+" slides · Answer keys in presenter notes","slides"],
+    ["example_mapping.csv","Curriculum mapping table",lesson.mapping_table.length+" rows · CSV","source"],
+    ["example_lesson.json","Lesson and answer keys","Complete lesson data · JSON","book"],
+    ["example_parabola.png","Slide illustration","y = x² − 2x − 3 · PNG","graph"],
+    ["run.json","Verification report","Tool calls and repairs · JSON","shield"]
+  ]
+  function files(){
+    return header("Export materials",esc(title)+" · "+(ready?"Approved":"Draft awaiting teacher review"))+
+    `<section class="panel">${downloads.map(([name,h,info,key],i)=>`<div class="file">
+    ${icon(key,25)}<span><b>${h}</b><em>${info}</em></span>${button("Download","file-"+i,"download","outline")}</div>`).join("")}</section>`
+  }
+
+  function create(){
+    const form=state.form??={mode:"MOCK",level:"Mixed",duration:45,goals:data.defaultBrief.learning_goals,focus:data.defaultBrief.differentiation_focus}
+    const live=form.mode==="LIVE_FREE", replay=form.mode==="REPLAY"
+    return header("New lesson","Hong Kong Senior Secondary Mathematics · Quadratic equations in one unknown · LO 1.1, 1.4, 1.5")+
+    `<form class="panel creator" id="creator">
+    <h2>Choose a lesson source</h2><div class="modes">${[
+      ["MOCK","Sample lesson","Try the offline lesson","book"],
+      ["REPLAY","Replay","Use a local recording","reset"],
+      ["LIVE_FREE","Live AI","Generate from your brief","bulb"]
+    ].map(([id,h,p,g])=>button(`<span>${h}<em>${p}</em></span>`,"mode-"+id,g,form.mode===id?"selected":"outline")).join("")}</div>
+    ${live?`<p>Your brief goes to a free OpenRouter model. Use an anonymous class profile. Responses are saved locally for replay.</p>
+      <div class="inline"><label>Class profile<select name="level">${Object.entries(levelName).map(([key,label])=>`<option value="${key}" ${form.level===key?"selected":""}>${label}</option>`).join("")}</select></label>
+      <label>Duration (minutes)<input type="number" name="duration" min="40" max="60" required value="${esc(form.duration)}"></label></div>
+      <label>Learning objectives<textarea name="goals" maxlength="600" required>${esc(form.goals)}</textarea></label>
+      <label>Differentiation strategy<textarea name="focus" maxlength="400" required>${esc(form.focus)}</textarea></label>`:
+      replay?(data.recordings.length?`<label>Local recording<select name="recording">${data.recordings.map(r=>`<option ${r===form.recording?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
+      <p>Run the original brief through all four MCP servers using recorded responses.</p>`:"<p>No recordings yet. Try the sample or generate a live lesson.</p>"):
+      `<h3>Quadratic equations and the discriminant</h3><p>45 min · Mixed ability · 3 practice levels · 3 diagnostics</p>
+      <label class="option"><input type="checkbox" name="inject" ${form.inject?"checked":""}>Insert a wrong answer to demonstrate automatic repair</label>`}
+      <div class="actions"><button class="primary" type="submit" ${replay&&!data.recordings.length?"disabled":""}>${icon("play",16)}${live?"Generate live lesson":replay?"Replay lesson":"Create sample lesson"}</button>
+      ${button("Back to lesson","go-plan",null,"outline")}</div>
+    </form>`
+  }
+
+  function history(){
+    return header("Recent lessons","Switch between lessons in this session. Generated files are saved in artifacts/studio.")+
+    `<section class="panel">${data.history.map((item,i)=>`<div class="file">${icon("book",24)}<span><b>${esc(item.title)}</b>
+    <em>${modeName(item.mode)} ${item.injected?"· Injected test case":""}</em></span>
+    ${button(data.active===i?"Current":"Open lesson","switch-"+i,"right",data.active===i?"selected":"outline")}</div>`).join("")}</section>`
+  }
+
+  function help(){
+    return header("Quick guide","Plan, check and export a lesson.")+
+    `<section class="panel help"><h3>Open the sample</h3><p>Expand an activity to see what the teacher and students do. Follow the link to a question or explore the graph.</p>
+    <h3>Check an answer</h3><p>Open Practice & quiz, choose a response and select Check answer. SymPy verifies the question and grades your response. Use Graph explorer to investigate how the coefficients affect the roots.</p>
+    <h3>Watch a repair</h3><p>Select New lesson, choose the sample and tick the option to insert an error. AI verification shows the answer before and after repair.</p>
+    <h3>Review before teaching</h3><p>Check explanations, classroom activities and curriculum links before using the lesson. Present in slide show mode to keep the answer keys in presenter notes private.</p>
+    ${button("New lesson","go-plus","plus","primary")}</section>`
+  }
+
+  const views={plan,quiz:practice,source:evidence,shield:review,download:files,graph,plus:create,folder:history,help}
+  function render(){
+    host.innerHTML=frame(views[state.page]())
+  }
+  function navigate(page){
+    state.page=page
+    state.menu=false
+    state.error=""
+    render()
+    host.scrollIntoView({block:"start"})
+  }
+  function save(index){
+    const name=downloads[index][0]
+    const bytes=Uint8Array.from(atob(data.files[name]),c=>c.charCodeAt(0))
+    const a=document.createElement("a")
+    const types={
+      pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      png:"image/png",csv:"text/csv",json:"application/json"
+    }
+    a.href=URL.createObjectURL(new Blob([bytes],{type:types[name.split(".").pop()]}))
+    a.download="VeriLesson-"+name.replace("example_","")
+    host.append(a)
+    a.click()
+    a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+  host.onclick=e=>{
+    const action=e.target.closest("[data-do]")?.dataset.do
+    if(!action || state.busy)return
+    const [cmd,key]=action.split("-")
+    const n=Number(key)
+    if(cmd==="go")return navigate(key)
+    if(cmd==="menu") {state.menu=!state.menu;return render()}
+    if(cmd==="file")return save(n)
+    if(cmd==="switch")return n===data.active?navigate("plan"):ask("switch",{index:n})
+    if(cmd==="phase") state.open=state.open===n?-1:n
+    if(cmd==="mode") {state.form.mode=key;state.error=""}
+    if(cmd==="activity"){
+      const phase=bp.activities[n].phase
+      if(phase==="Direct Instruction")return navigate("graph")
+      const stage={"Post-test & Wrap-up":"Post-test","Hook / Pre-test":"Pre-test"}[phase]||"Mid-test"
+      state.idx=phase==="Tiered Practice"?lesson.diagnostics.length:Math.max(0,quiz.findIndex(q=>q.diagnostic_stage===stage))
+      return navigate("quiz")
+    }
+    if(cmd==="reset") state.coeff=[1,-2,-3]
+    if(cmd==="set") state.coeff=[[1,-2,-3],[1,-2,1],[1,0,2]][n]
+    if(cmd==="retry")delete state.answers[state.idx]
+    if(["pick","prev","next"].includes(cmd)){
+      state.idx=cmd==="pick"?n:(state.idx+quiz.length+(cmd==="next"?1:-1))%quiz.length
+      return navigate("quiz")
+    }
+    render()
+  }
+  host.oninput=e=>{
+    const el=e.target
+    if(el.form?.id==="creator")state.form[el.name]=el.type==="checkbox"?el.checked:el.value
+    if(el.type==="range"){
+      const index=Number(el.dataset.index)
+      let value=Number(el.value)
+      if(!index && !value)value=state.coeff[0]<0?1:-1
+      state.coeff[index]=value
+      el.value=value
+      el.previousElementSibling.value=value
+      host.querySelector("#plot").innerHTML=plot()
+    }
+    if(el.form?.id==="answer")host.querySelector(".feedback")?.remove()
+  }
+  host.onsubmit=e=>{
+    e.preventDefault()
+    if(state.busy)return
+    const values=Object.fromEntries(new FormData(e.target))
+    if(e.target.id==="answer"){
+      const item=quiz[state.idx]
+      state.value=values.answer
+      return ask("grade",{id:item.item_id,digest:item.verification.item_digest,answer:state.value})
+    }
+    if(e.target.id==="creator")ask("generate",{...state.form,...values,inject:Boolean(values.inject)})
+  }
+  render()
+}

@@ -1,0 +1,1038 @@
+{
+  "brief": {
+    "curriculum_id": "HK_EDB_SS_MATH_CP",
+    "curriculum_version": "2009 (with updates in Nov 2026)",
+    "textbook_version": null,
+    "chapter": null,
+    "learning_unit": "1. Quadratic equations in one unknown",
+    "target_labels": [
+      "1.1",
+      "1.4",
+      "1.5"
+    ],
+    "class_level": "Mixed",
+    "duration_mins": 45,
+    "learning_goals": "Relate the discriminant of a quadratic equation to the nature of its roots and apply quadratic solving strategies accurately.",
+    "differentiation_focus": "Provide 3-tier practice and 3-stage diagnostic checks."
+  },
+  "release_status": "DRAFT_WITH_WARNINGS",
+  "review_digest": "c36fe60d9a3de7b86a68098cf3ed933228641096722f0aff3e2d66385ad90c26",
+  "mode_label": "MOCK",
+  "warnings": [
+    "Injected test case. Demo only.",
+    "Teacher review pending for item content and curriculum links.",
+    "Review of the complete lesson and graph is pending."
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "EDB_202611_CP_U1_LO1_1",
+      "evidence_kind": "learning_objective",
+      "official_label": "1.1",
+      "learning_unit": "1. Quadratic equations in one unknown",
+      "curriculum_part": "Senior Secondary Mathematics - Compulsory Part",
+      "source_title": "Explanatory Notes to Senior Secondary Mathematics Curriculum - Compulsory Part",
+      "source_version": "2009 (with updates in Nov 2026)",
+      "source_url": "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+      "printed_page": "1",
+      "pdf_page": 6,
+      "official_objective_summary": "solve quadratic equations by the factor method",
+      "quote_excerpt": "1.1 solve quadratic equations by the factor method",
+      "source_sha256": "e71f4c00208ae4705d8c443a2d0e61f1ca62753a69dd8de78717bec67cef0186",
+      "source_verified": true,
+      "semantic_alignment": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "evidence_id": "EDB_202611_CP_U1_LO1_3",
+      "evidence_kind": "learning_objective",
+      "official_label": "1.3",
+      "learning_unit": "1. Quadratic equations in one unknown",
+      "curriculum_part": "Senior Secondary Mathematics - Compulsory Part",
+      "source_title": "Explanatory Notes to Senior Secondary Mathematics Curriculum - Compulsory Part",
+      "source_version": "2009 (with updates in Nov 2026)",
+      "source_url": "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+      "printed_page": "1-2",
+      "pdf_page": 6,
+      "official_objective_summary": "solve ax^2 + bx + c = 0 by plotting y = ax^2 + bx + c and reading x-intercepts",
+      "quote_excerpt": "1.3 solve the equation ax^2 + bx + c = 0 by plotting the graph of the parabola y = ax^2 + bx + c and reading the x-intercepts",
+      "source_sha256": "e71f4c00208ae4705d8c443a2d0e61f1ca62753a69dd8de78717bec67cef0186",
+      "source_verified": true,
+      "semantic_alignment": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "evidence_id": "EDB_202611_CP_U1_LO1_4",
+      "evidence_kind": "learning_objective",
+      "official_label": "1.4",
+      "learning_unit": "1. Quadratic equations in one unknown",
+      "curriculum_part": "Senior Secondary Mathematics - Compulsory Part",
+      "source_title": "Explanatory Notes to Senior Secondary Mathematics Curriculum - Compulsory Part",
+      "source_version": "2009 (with updates in Nov 2026)",
+      "source_url": "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+      "printed_page": "1-2",
+      "pdf_page": 6,
+      "official_objective_summary": "solve quadratic equations by the quadratic formula",
+      "quote_excerpt": "1.4 solve quadratic equations by the quadratic formula",
+      "source_sha256": "e71f4c00208ae4705d8c443a2d0e61f1ca62753a69dd8de78717bec67cef0186",
+      "source_verified": true,
+      "semantic_alignment": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "evidence_id": "EDB_202611_CP_U1_LO1_5",
+      "evidence_kind": "learning_objective",
+      "official_label": "1.5",
+      "learning_unit": "1. Quadratic equations in one unknown",
+      "curriculum_part": "Senior Secondary Mathematics - Compulsory Part",
+      "source_title": "Explanatory Notes to Senior Secondary Mathematics Curriculum - Compulsory Part",
+      "source_version": "2009 (with updates in Nov 2026)",
+      "source_url": "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+      "printed_page": "1-3",
+      "pdf_page": 6,
+      "official_objective_summary": "understand the relations between the discriminant of a quadratic equation and the nature of its roots",
+      "quote_excerpt": "1.5 understand the relations between the discriminant of a quadratic equation and the nature of its roots",
+      "source_sha256": "e71f4c00208ae4705d8c443a2d0e61f1ca62753a69dd8de78717bec67cef0186",
+      "source_verified": true,
+      "semantic_alignment": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "evidence_id": "EDB_202611_CP_U1_LO1_5_NOTE",
+      "evidence_kind": "explanatory_note",
+      "official_label": "1.5 (Note)",
+      "learning_unit": "1. Quadratic equations in one unknown",
+      "curriculum_part": "Senior Secondary Mathematics - Compulsory Part",
+      "source_title": "Explanatory Notes to Senior Secondary Mathematics Curriculum - Compulsory Part",
+      "source_version": "2009 (with updates in Nov 2026)",
+      "source_url": "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+      "printed_page": "2-3",
+      "pdf_page": 7,
+      "official_objective_summary": "Required phrasing for negative discriminant and depth of 'understand'",
+      "quote_excerpt": "students are required to know the details of the relations, the justification of why the relations hold, and how to use these relations ... point out that 'the equation has no real roots' or 'two nonreal roots'",
+      "source_sha256": "e71f4c00208ae4705d8c443a2d0e61f1ca62753a69dd8de78717bec67cef0186",
+      "source_verified": true,
+      "semantic_alignment": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "evidence_id": "EDB_202611_CP_U8_LO8_3",
+      "evidence_kind": "learning_objective",
+      "official_label": "8.3",
+      "learning_unit": "8. Inequalities and linear programming",
+      "curriculum_part": "Senior Secondary Mathematics - Compulsory Part",
+      "source_title": "Explanatory Notes to Senior Secondary Mathematics Curriculum - Compulsory Part",
+      "source_version": "2009 (with updates in Nov 2026)",
+      "source_url": "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+      "printed_page": "17",
+      "pdf_page": 22,
+      "official_objective_summary": "Solve quadratic inequalities algebraically (extension prerequisite)",
+      "quote_excerpt": "8.3 solve quadratic inequalities in one unknown by the algebraic method",
+      "source_sha256": "e71f4c00208ae4705d8c443a2d0e61f1ca62753a69dd8de78717bec67cef0186",
+      "source_verified": true,
+      "semantic_alignment": "PENDING_HUMAN_REVIEW"
+    }
+  ],
+  "blueprint": {
+    "lesson_title": "Quadratic equations and the discriminant",
+    "duration_mins": 45,
+    "objectives": [
+      {
+        "objective_id": "OBJ-1",
+        "statement": "Solve quadratic equations accurately using factorisation or the quadratic formula.",
+        "bloom_level": "Apply",
+        "evidence_ids": [
+          "EDB_202611_CP_U1_LO1_1",
+          "EDB_202611_CP_U1_LO1_4"
+        ]
+      },
+      {
+        "objective_id": "OBJ-2",
+        "statement": "Explain how the sign of Δ predicts the number of real roots and x-intercepts.",
+        "bloom_level": "Understand",
+        "evidence_ids": [
+          "EDB_202611_CP_U1_LO1_5",
+          "EDB_202611_CP_U1_LO1_5_NOTE",
+          "EDB_202611_CP_U1_LO1_3"
+        ]
+      },
+      {
+        "objective_id": "OBJ-3",
+        "statement": "Find parameter values for a repeated root. Extend to two distinct roots using LO 8.3.",
+        "bloom_level": "Analyze",
+        "evidence_ids": [
+          "EDB_202611_CP_U1_LO1_5",
+          "EDB_202611_CP_U8_LO8_3"
+        ]
+      }
+    ],
+    "key_concepts": [
+      "Standard form ax^2 + bx + c = 0 (a != 0)",
+      "Discriminant Delta = b^2 - 4ac",
+      "Three cases: Delta > 0 (2 distinct real roots), Delta = 0 (1 repeated real root), Delta < 0 (no real roots / two nonreal roots)"
+    ],
+    "challenging_areas": [
+      "Distinguishing Delta = 0 (one repeated real root) from Delta < 0 (no real roots)",
+      "Solving quadratic inequalities in parameter k accurately"
+    ],
+    "common_misconceptions": [
+      "Saying 'no roots' instead of 'no real roots' when Delta < 0",
+      "Sign errors when substituting negative b or c into b^2 - 4ac"
+    ],
+    "activities": [
+      {
+        "phase": "Hook / Pre-test",
+        "title": "Quick Root-Count Diagnostic",
+        "duration_mins": 5,
+        "teacher_actions": "Administer Pre-test item checking prior solving readiness.",
+        "student_actions": "Solve and submit Pre-test MCQ.",
+        "objective_ids": [
+          "OBJ-1"
+        ]
+      },
+      {
+        "phase": "Direct Instruction",
+        "title": "From Quadratic Formula to Discriminant",
+        "duration_mins": 12,
+        "teacher_actions": "Derive why the sign of b^2 - 4ac inside sqrt(b^2 - 4ac) governs real roots and connect to parabola x-intercepts.",
+        "student_actions": "Compare parabolas with 2, 1, and 0 x-intercepts.",
+        "objective_ids": [
+          "OBJ-2"
+        ]
+      },
+      {
+        "phase": "Guided Practice",
+        "title": "Worked Examples & Mid-check",
+        "duration_mins": 10,
+        "teacher_actions": "Use one worked example and run the mid-test to check sign errors.",
+        "student_actions": "Compute Delta and classify nature of roots.",
+        "objective_ids": [
+          "OBJ-2"
+        ]
+      },
+      {
+        "phase": "Tiered Practice",
+        "title": "3-Tier Differentiated Problem Set",
+        "duration_mins": 13,
+        "teacher_actions": "Assign Basic, Intermediate, and Advanced tasks based on mid-check readiness.",
+        "student_actions": "Work through assigned tier independently or in pairs.",
+        "objective_ids": [
+          "OBJ-1",
+          "OBJ-2",
+          "OBJ-3"
+        ]
+      },
+      {
+        "phase": "Post-test & Wrap-up",
+        "title": "Exit Diagnostic & Summary",
+        "duration_mins": 5,
+        "teacher_actions": "Run the post-test and compare k = 6 with k = −6.",
+        "student_actions": "Complete Post-test and self-check.",
+        "objective_ids": [
+          "OBJ-3"
+        ]
+      }
+    ],
+    "differentiation_strategy": "Basic practises factorisation. Intermediate classifies roots. Advanced extends the lesson to a parameter inequality (requires LO 8.3)."
+  },
+  "worked_examples": [
+    {
+      "item_id": "WE-01",
+      "item_kind": "worked_example",
+      "item_type": "quadratic_nature_of_roots",
+      "tier": null,
+      "diagnostic_stage": null,
+      "diagnostic_purpose": null,
+      "misconception_targeted": null,
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "question_text": "Determine the nature of the roots of 2x² − 4x + 2 = 0 without solving.",
+      "objective_ids": [
+        "OBJ-2"
+      ],
+      "parameters": {
+        "a": 2,
+        "b": -4,
+        "c": 2
+      },
+      "options": null,
+      "proposed_answer": "One repeated real root",
+      "step_by_step_solution": "Δ = (−4)² − 4 × 2 × 2 = 16 − 16 = 0. The two signs in the quadratic formula give the same value, so the equation has one repeated real root.",
+      "feedback_correct": "Correct: Delta = 0 implies one repeated real root.",
+      "feedback_incorrect": "Recheck (-4)^2 = +16 before subtracting 4ac.",
+      "verification": {
+        "status": "COMPUTATION_PASS",
+        "item_digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e",
+        "solver_engine": "sympy_typed_dsl",
+        "dsl_type": "quadratic_nature_of_roots",
+        "computed_answer": "One repeated real root (Delta=0)",
+        "suggested_answer": null,
+        "checks_passed": [
+          "a_nonzero",
+          "discriminant_sign_classification"
+        ],
+        "failure_reasons": [],
+        "repair_attempts": 0,
+        "duplicate_option_indices": []
+      }
+    }
+  ],
+  "tiered_exercises": [
+    {
+      "item_id": "EX-BASIC-01",
+      "item_kind": "tiered_exercise",
+      "item_type": "quadratic_solve_roots",
+      "tier": "Basic",
+      "diagnostic_stage": null,
+      "diagnostic_purpose": null,
+      "misconception_targeted": null,
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_1"
+      ],
+      "question_text": "Solve x² - 5x + 6 = 0.",
+      "objective_ids": [
+        "OBJ-1"
+      ],
+      "parameters": {
+        "a": 1,
+        "b": -5,
+        "c": 6,
+        "domain": "real"
+      },
+      "options": [
+        "x = -2, -3",
+        "x = 1, 6",
+        "x = 2, 3",
+        "x = -1, -6"
+      ],
+      "proposed_answer": "x = 2, 3",
+      "step_by_step_solution": "Factorize: (x - 2)(x - 3) = 0, hence x = 2 or x = 3.",
+      "feedback_correct": "Well done!",
+      "feedback_incorrect": "Look for two numbers with sum 5 and product 6.",
+      "verification": {
+        "status": "COMPUTATION_PASS",
+        "item_digest": "9e40fb256102a71f909c4579c8a91f0a2400c0f5a6a0ece1f75bdb97659f87e6",
+        "solver_engine": "sympy_typed_dsl",
+        "dsl_type": "quadratic_solve_roots",
+        "computed_answer": "2, 3",
+        "suggested_answer": null,
+        "checks_passed": [
+          "a_nonzero",
+          "real_domain_roots_exact_match",
+          "ready_for_option_checks",
+          "mcq_unique_valid_distractors"
+        ],
+        "failure_reasons": [],
+        "repair_attempts": 0,
+        "duplicate_option_indices": []
+      }
+    },
+    {
+      "item_id": "EX-INTER-01",
+      "item_kind": "tiered_exercise",
+      "item_type": "quadratic_nature_of_roots",
+      "tier": "Intermediate",
+      "diagnostic_stage": null,
+      "diagnostic_purpose": null,
+      "misconception_targeted": null,
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U1_LO1_5_NOTE"
+      ],
+      "question_text": "Determine the nature of the roots of 3x² - 2x + 5 = 0.",
+      "objective_ids": [
+        "OBJ-2"
+      ],
+      "parameters": {
+        "a": 3,
+        "b": -2,
+        "c": 5
+      },
+      "options": [
+        "One repeated real root",
+        "No real roots",
+        "Two distinct real roots",
+        "Infinitely many real roots"
+      ],
+      "proposed_answer": "No real roots",
+      "step_by_step_solution": "Delta = (-2)^2 - 4(3)(5) = 4 - 60 = -56 < 0, so the equation has no real roots.",
+      "feedback_correct": "Correct! Since Delta < 0, there are no real roots.",
+      "feedback_incorrect": "Check the sign of Delta = (-2)^2 - 4(3)(5).",
+      "verification": {
+        "status": "COMPUTATION_PASS",
+        "item_digest": "37bb40b5e9ec200ea15a6ee7d1be81ac293e62e5ba1169ad700301efbacb5ca4",
+        "solver_engine": "sympy_typed_dsl",
+        "dsl_type": "quadratic_nature_of_roots",
+        "computed_answer": "No real roots (Delta=-56)",
+        "suggested_answer": null,
+        "checks_passed": [
+          "a_nonzero",
+          "discriminant_sign_classification",
+          "ready_for_option_checks",
+          "mcq_unique_valid_distractors"
+        ],
+        "failure_reasons": [],
+        "repair_attempts": 0,
+        "duplicate_option_indices": []
+      }
+    },
+    {
+      "item_id": "EX-ADV-01",
+      "item_kind": "tiered_exercise",
+      "item_type": "quadratic_parameter_root_count",
+      "tier": "Advanced",
+      "diagnostic_stage": null,
+      "diagnostic_purpose": null,
+      "misconception_targeted": null,
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U8_LO8_3"
+      ],
+      "question_text": "Find the range of values of k such that x² + kx + (k + 3) = 0 has two distinct real roots.",
+      "objective_ids": [
+        "OBJ-3"
+      ],
+      "parameters": {
+        "a": 1,
+        "b": "k",
+        "c": "k + 3",
+        "param": "k",
+        "required_distinct_real_roots": 2
+      },
+      "options": [
+        "-2 < k < 6",
+        "k <= -2 or k >= 6",
+        "k > 6",
+        "k < -2 or k > 6"
+      ],
+      "proposed_answer": "k < -2 or k > 6",
+      "step_by_step_solution": "Delta = k^2 - 4(1)(k + 3) = k^2 - 4k - 12 > 0 => (k - 6)(k + 2) > 0 => k < -2 or k > 6.",
+      "feedback_correct": "Correct! Strict inequality Delta > 0 gives k < -2 or k > 6.",
+      "feedback_incorrect": "Solve (k - 6)(k + 2) > 0 carefully on the number line.",
+      "verification": {
+        "status": "COMPUTATION_PASS",
+        "item_digest": "bccd8db6b711718f2259f197f7a3c889cf9fd68815f9646243244cac0a2f9443",
+        "solver_engine": "sympy_typed_dsl",
+        "dsl_type": "quadratic_parameter_root_count",
+        "computed_answer": "Union(Interval.open(-oo, -2), Interval.open(6, oo))",
+        "suggested_answer": "k < -2 or k > 6",
+        "checks_passed": [
+          "leading_coeff_nonzero_excluded",
+          "exact_real_solution_set_match",
+          "ready_for_option_checks",
+          "mcq_unique_valid_distractors"
+        ],
+        "failure_reasons": [],
+        "repair_attempts": 0,
+        "duplicate_option_indices": []
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "item_id": "DIAG-PRE-01",
+      "item_kind": "diagnostic",
+      "item_type": "quadratic_solve_roots",
+      "tier": null,
+      "diagnostic_stage": "Pre-test",
+      "diagnostic_purpose": "Verify readiness to solve a monic quadratic equation before introducing Delta.",
+      "misconception_targeted": "Sign reversal when reading roots from factors.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_1"
+      ],
+      "question_text": "Solve x² + x - 6 = 0.",
+      "objective_ids": [
+        "OBJ-1"
+      ],
+      "parameters": {
+        "a": 1,
+        "b": 1,
+        "c": -6,
+        "domain": "real"
+      },
+      "options": [
+        "x = 3, -2",
+        "x = -3, 2",
+        "x = -6, 1",
+        "x = 6, -1"
+      ],
+      "proposed_answer": "x = -3, 2",
+      "step_by_step_solution": "(x + 3)(x - 2) = 0 gives x = -3 or x = 2.",
+      "feedback_correct": "Ready for discriminant concepts.",
+      "feedback_incorrect": "Remember x + 3 = 0 gives x = -3, not +3.",
+      "verification": {
+        "status": "COMPUTATION_PASS",
+        "item_digest": "d509c3952dec443a0914282588ef5842a3fbce7a721ee7440523a710ad5b6722",
+        "solver_engine": "sympy_typed_dsl",
+        "dsl_type": "quadratic_solve_roots",
+        "computed_answer": "-3, 2",
+        "suggested_answer": null,
+        "checks_passed": [
+          "a_nonzero",
+          "real_domain_roots_exact_match",
+          "ready_for_option_checks",
+          "mcq_unique_valid_distractors"
+        ],
+        "failure_reasons": [],
+        "repair_attempts": 0,
+        "duplicate_option_indices": []
+      }
+    },
+    {
+      "item_id": "DIAG-MID-01",
+      "item_kind": "diagnostic",
+      "item_type": "quadratic_discriminant_value",
+      "tier": null,
+      "diagnostic_stage": "Mid-test",
+      "diagnostic_purpose": "Catch sign errors in b^2 - 4ac with negative b and negative c.",
+      "misconception_targeted": "Evaluating (-3)^2 as -9 or dropping the minus sign in -4ac.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "question_text": "Compute the discriminant Δ of 2x² - 3x - 2 = 0.",
+      "objective_ids": [
+        "OBJ-2"
+      ],
+      "parameters": {
+        "a": 2,
+        "b": -3,
+        "c": -2
+      },
+      "options": [
+        "-7",
+        "7",
+        "25",
+        "-25"
+      ],
+      "proposed_answer": "25",
+      "step_by_step_solution": "Δ = (-3)² − 4(2)(-2) = 25.",
+      "feedback_correct": "Correct. Δ = (-3)² − 4(2)(-2) = 25.",
+      "feedback_incorrect": "Review the method. Δ = (-3)² − 4(2)(-2) = 25.",
+      "verification": {
+        "status": "COMPUTATION_PASS",
+        "item_digest": "58ea87137fb2f1ebb4a7401ee1fa77bb846ab0c6cf1ec17f9104ce14bcb9b599",
+        "solver_engine": "sympy_typed_dsl",
+        "dsl_type": "quadratic_discriminant_value",
+        "computed_answer": "25",
+        "suggested_answer": null,
+        "checks_passed": [
+          "discriminant_algebraic_equivalence",
+          "ready_for_option_checks",
+          "mcq_unique_valid_distractors"
+        ],
+        "failure_reasons": [],
+        "repair_attempts": 1,
+        "duplicate_option_indices": []
+      }
+    },
+    {
+      "item_id": "DIAG-POST-01",
+      "item_kind": "diagnostic",
+      "item_type": "quadratic_parameter_root_count",
+      "tier": null,
+      "diagnostic_stage": "Post-test",
+      "diagnostic_purpose": "Assess mastery of Delta = 0 for repeated real roots with a parameter.",
+      "misconception_targeted": "Confusing repeated root (Delta = 0) with Delta >= 0.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "question_text": "Find the value(s) of k for which x² + kx + 9 = 0 has one repeated real root.",
+      "objective_ids": [
+        "OBJ-3"
+      ],
+      "parameters": {
+        "a": 1,
+        "b": "k",
+        "c": 9,
+        "param": "k",
+        "required_distinct_real_roots": 1
+      },
+      "options": [
+        "k = -6 or k = 6",
+        "k = 6",
+        "-6 < k < 6",
+        "k = 3 or k = -3"
+      ],
+      "proposed_answer": "k = -6 or k = 6",
+      "step_by_step_solution": "Delta = k^2 - 4(1)(9) = k^2 - 36 = 0 => k = 6 or k = -6.",
+      "feedback_correct": "Excellent! Both +6 and -6 give Delta = 0.",
+      "feedback_incorrect": "Remember k^2 = 36 has two real solutions: k = 6 and k = -6.",
+      "verification": {
+        "status": "COMPUTATION_PASS",
+        "item_digest": "dc63833572c60007bb1c87158e4da102c756c9ca6beb0436343aeed33fc2ac47",
+        "solver_engine": "sympy_typed_dsl",
+        "dsl_type": "quadratic_parameter_root_count",
+        "computed_answer": "{-6, 6}",
+        "suggested_answer": "k = -6 or k = 6",
+        "checks_passed": [
+          "leading_coeff_nonzero_excluded",
+          "exact_real_solution_set_match",
+          "ready_for_option_checks",
+          "mcq_unique_valid_distractors"
+        ],
+        "failure_reasons": [],
+        "repair_attempts": 0,
+        "duplicate_option_indices": []
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "item_id": "WE-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "One repeated real root",
+          "options": null,
+          "computed": "One repeated real root (Delta=0)",
+          "digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e",
+          "reasons": []
+        }
+      ],
+      "final_digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e"
+    },
+    {
+      "item_id": "EX-BASIC-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "x = 2, 3",
+          "options": [
+            "x = -2, -3",
+            "x = 1, 6",
+            "x = 2, 3",
+            "x = -1, -6"
+          ],
+          "computed": "2, 3",
+          "digest": "9e40fb256102a71f909c4579c8a91f0a2400c0f5a6a0ece1f75bdb97659f87e6",
+          "reasons": []
+        }
+      ],
+      "final_digest": "9e40fb256102a71f909c4579c8a91f0a2400c0f5a6a0ece1f75bdb97659f87e6"
+    },
+    {
+      "item_id": "EX-INTER-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "No real roots",
+          "options": [
+            "One repeated real root",
+            "No real roots",
+            "Two distinct real roots",
+            "Infinitely many real roots"
+          ],
+          "computed": "No real roots (Delta=-56)",
+          "digest": "37bb40b5e9ec200ea15a6ee7d1be81ac293e62e5ba1169ad700301efbacb5ca4",
+          "reasons": []
+        }
+      ],
+      "final_digest": "37bb40b5e9ec200ea15a6ee7d1be81ac293e62e5ba1169ad700301efbacb5ca4"
+    },
+    {
+      "item_id": "EX-ADV-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "k < -2 or k > 6",
+          "options": [
+            "-2 < k < 6",
+            "k <= -2 or k >= 6",
+            "k > 6",
+            "k < -2 or k > 6"
+          ],
+          "computed": "Union(Interval.open(-oo, -2), Interval.open(6, oo))",
+          "digest": "bccd8db6b711718f2259f197f7a3c889cf9fd68815f9646243244cac0a2f9443",
+          "reasons": []
+        }
+      ],
+      "final_digest": "bccd8db6b711718f2259f197f7a3c889cf9fd68815f9646243244cac0a2f9443"
+    },
+    {
+      "item_id": "DIAG-PRE-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "x = -3, 2",
+          "options": [
+            "x = 3, -2",
+            "x = -3, 2",
+            "x = -6, 1",
+            "x = 6, -1"
+          ],
+          "computed": "-3, 2",
+          "digest": "d509c3952dec443a0914282588ef5842a3fbce7a721ee7440523a710ad5b6722",
+          "reasons": []
+        }
+      ],
+      "final_digest": "d509c3952dec443a0914282588ef5842a3fbce7a721ee7440523a710ad5b6722"
+    },
+    {
+      "item_id": "DIAG-MID-01",
+      "outcome": "REPAIRED",
+      "attempts": 1,
+      "injected": true,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "INJECTED_TEST_CASE",
+          "status": "COMPUTATION_FAIL",
+          "answer": "-7",
+          "options": [
+            "-7",
+            "7",
+            "25",
+            "-25"
+          ],
+          "computed": "25",
+          "digest": "267ef43552f622e920e172a9d30fc908ce014001253888324aa0d63e6897ec5d",
+          "reasons": [
+            "Discriminant mismatch: proposed='-7', computed='25'."
+          ]
+        },
+        {
+          "action": "SOLVER_KEY",
+          "status": "COMPUTATION_PASS",
+          "answer": "25",
+          "options": [
+            "-7",
+            "7",
+            "25",
+            "-25"
+          ],
+          "computed": "25",
+          "digest": "58ea87137fb2f1ebb4a7401ee1fa77bb846ab0c6cf1ec17f9104ce14bcb9b599",
+          "reasons": []
+        }
+      ],
+      "final_digest": "58ea87137fb2f1ebb4a7401ee1fa77bb846ab0c6cf1ec17f9104ce14bcb9b599"
+    },
+    {
+      "item_id": "DIAG-POST-01",
+      "outcome": "UNCHANGED",
+      "attempts": 0,
+      "injected": false,
+      "template_id": null,
+      "steps": [
+        {
+          "action": "ORIGINAL",
+          "status": "COMPUTATION_PASS",
+          "answer": "k = -6 or k = 6",
+          "options": [
+            "k = -6 or k = 6",
+            "k = 6",
+            "-6 < k < 6",
+            "k = 3 or k = -3"
+          ],
+          "computed": "{-6, 6}",
+          "digest": "dc63833572c60007bb1c87158e4da102c756c9ca6beb0436343aeed33fc2ac47",
+          "reasons": []
+        }
+      ],
+      "final_digest": "dc63833572c60007bb1c87158e4da102c756c9ca6beb0436343aeed33fc2ac47"
+    }
+  ],
+  "mapping_table": [
+    {
+      "item_id": "OBJ-1",
+      "item_kind": "objective",
+      "item_label": "Solve quadratic equations accurately using factorisation or the quadratic formula.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_1",
+        "EDB_202611_CP_U1_LO1_4"
+      ],
+      "official_labels": [
+        "1.1",
+        "1.4"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1",
+        "1-2"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "NOT_APPLICABLE",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6,
+        6
+      ],
+      "review_digest": "c9f87b7cf8238d73f670bfee6b0df2c51af2e9f329d3e3c11515f4f392f7e6ed",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "OBJ-2",
+      "item_kind": "objective",
+      "item_label": "Explain how the sign of Δ predicts the number of real roots and x-intercepts.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U1_LO1_5_NOTE",
+        "EDB_202611_CP_U1_LO1_3"
+      ],
+      "official_labels": [
+        "1.5",
+        "1.5 (Note)",
+        "1.3"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1-3",
+        "2-3",
+        "1-2"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "NOT_APPLICABLE",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6,
+        7,
+        6
+      ],
+      "review_digest": "4be793e7e2775d244bbeefe3c8d5e790d697ebb18e47fd7ae2e4daf4351f6d51",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "OBJ-3",
+      "item_kind": "objective",
+      "item_label": "Find parameter values for a repeated root. Extend to two distinct roots using LO 8.3.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U8_LO8_3"
+      ],
+      "official_labels": [
+        "1.5",
+        "8.3"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1-3",
+        "17"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "NOT_APPLICABLE",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6,
+        22
+      ],
+      "review_digest": "7af7048db467db2ce49b2ad971e3c58bdfd030f5d3e176bcae3f928505eeda7a",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "WE-01",
+      "item_kind": "worked_example",
+      "item_label": "Determine the nature of the roots of 2x² − 4x + 2 = 0 without solving.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "official_labels": [
+        "1.5"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1-3"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "COMPUTATION_PASS",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6
+      ],
+      "review_digest": "bb4268fc8ccf60b314ccbd416d3d5ba8b411413e361360d93db9bb2b41c6f8b2",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "EX-BASIC-01",
+      "item_kind": "tiered_exercise",
+      "item_label": "Solve x² - 5x + 6 = 0.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_1"
+      ],
+      "official_labels": [
+        "1.1"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "COMPUTATION_PASS",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6
+      ],
+      "review_digest": "2766a8f2f180cabcec1ee1dd2ea581e19ad49e836c37831b0fa5e7e41ccc8f00",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "EX-INTER-01",
+      "item_kind": "tiered_exercise",
+      "item_label": "Determine the nature of the roots of 3x² - 2x + 5 = 0.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U1_LO1_5_NOTE"
+      ],
+      "official_labels": [
+        "1.5",
+        "1.5 (Note)"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1-3",
+        "2-3"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "COMPUTATION_PASS",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6,
+        7
+      ],
+      "review_digest": "41650340d12b7299e447d9c4bdef77615da31e62955972d47047e6c2344b37f6",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "EX-ADV-01",
+      "item_kind": "tiered_exercise",
+      "item_label": "Find the range of values of k such that x² + kx + (k + 3) = 0 has two distinct real roots.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U8_LO8_3"
+      ],
+      "official_labels": [
+        "1.5",
+        "8.3"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1-3",
+        "17"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "COMPUTATION_PASS",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6,
+        22
+      ],
+      "review_digest": "6c124f952c02148296d7969fda404a8ba9299f3af1929c4b47eb4ec79ba829e6",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "DIAG-PRE-01",
+      "item_kind": "diagnostic",
+      "item_label": "Solve x² + x - 6 = 0.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_1"
+      ],
+      "official_labels": [
+        "1.1"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "COMPUTATION_PASS",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6
+      ],
+      "review_digest": "1830467e8b0ef8b787cef5fbc4513f10670fce7fa9c47ab5460a4b5721b10158",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "DIAG-MID-01",
+      "item_kind": "diagnostic",
+      "item_label": "Compute the discriminant Δ of 2x² - 3x - 2 = 0.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "official_labels": [
+        "1.5"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1-3"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "COMPUTATION_PASS",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6
+      ],
+      "review_digest": "a5aa6576292f73540f2fdbe4846efeed34268f90c90c813750363836e1eea35c",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    },
+    {
+      "item_id": "DIAG-POST-01",
+      "item_kind": "diagnostic",
+      "item_label": "Find the value(s) of k for which x² + kx + 9 = 0 has one repeated real root.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "official_labels": [
+        "1.5"
+      ],
+      "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
+      ],
+      "printed_pages": [
+        "1-3"
+      ],
+      "provenance_status": "PROVENANCE_VALID",
+      "computation_status": "COMPUTATION_PASS",
+      "alignment_status": "ALIGNMENT_PENDING",
+      "pdf_pages": [
+        6
+      ],
+      "review_digest": "12d795046cd777c759706450de24d24a22cd4bb40ed8703b17197b5167839dbf",
+      "release_status": "DRAFT_WITH_WARNINGS"
+    }
+  ],
+  "pptx_path": "example_slides.pptx"
+}

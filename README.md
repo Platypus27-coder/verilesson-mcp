@@ -1,0 +1,89 @@
+# VeriLesson MCP
+
+Hong Kong AI Agents Challenge · Scenario 13 · HK Senior Secondary Mathematics
+
+The offline workflow builds a 45-minute lesson on quadratic equations through four MCP stdio servers. The sample contains three objectives, one worked example, three levels of practice, three diagnostics and an editable deck. It remains **DRAFT_WITH_WARNINGS** pending teacher review.
+
+## Run the English teacher workspace on Windows
+
+If the Conda environment already exists, start with the activation step.
+
+```powershell
+conda create -y -n verilesson python=3.11
+conda activate verilesson
+python -m pip install -r requirements.lock
+python -m streamlit run app.py
+```
+
+Open [VeriLesson](http://127.0.0.1:8501) in a browser on the same computer. The initial lesson is a 45-minute offline sample. Choose **Open question** to try the pre-test, or use **Graph explorer** to change the coefficients and inspect the roots. **Curriculum map** links each objective and question to its EDB source. The PowerPoint contains answers in presenter notes.
+
+Under **New lesson**, select **Sample lesson** and tick the repair demonstration to see the verifier catch an incorrect answer. **Replay** needs a matching local recording. **Live AI** sends the class profile, duration, objectives and differentiation strategy to OpenRouter and saves a recording. The current topic is quadratic equations in one unknown. Only use synthetic profiles. See the cloud setup below.
+
+**Recent lessons** covers the current session. Files generated in the studio are stored locally in `artifacts/studio`. The app binds to localhost. Stop it with Ctrl+C in the terminal that started it.
+
+## Run offline checks and regenerate the CLI sample
+
+```powershell
+python -m pytest -q
+python -m docs.review_g0
+python -m orchestrator.workflow --mode MOCK
+```
+
+The lock targets Windows. Tests, MOCK and the diagnostic require no API key. The workflow replaces the sample files under [artifacts](artifacts/). Use `--output path/to/new-folder` to keep a previous run.
+
+- [Lesson JSON](artifacts/example_lesson.json) contains current proofs, review hashes and teacher feedback.
+- [Mapping CSV](artifacts/example_mapping.csv) includes source URLs, printed pages and PDF page numbers.
+- [Slides](artifacts/example_slides.pptx) include editable text, a replaceable graph, teacher notes and source links. Presenter notes contain the quiz keys. Share a projection or stripped copy with students.
+- [Trace](artifacts/run.json) includes tool names, elapsed times, model usage, layout checks, warnings and per-question recovery steps.
+
+## Reproduce a repair
+
+```powershell
+python -m orchestrator.workflow --mode MOCK --inject-test-error --run-id demo-repair --output artifacts/repair_demo
+```
+
+This offline demo deliberately changes the mid-test key to `-7`. The solver computes `25`, replaces the key and feedback, then verifies the resulting question. The slide and trace identify the injection. The release gate blocks approval of this demo.
+
+The [recovery loop](orchestrator/recovery.py) runs locally in all three modes. The YAML limit is 0–2 attempts per item. Zero disables substitution too. Each candidate is rechecked by the assessment server. Equivalent options can be removed, and unusable multiple-choice sets can become short answers. If a computation still fails, the workflow can try one unused [template](curriculum/quadratic_templates.json) matching the task type and evidence IDs. A replacement is a different question and gets its own proof and review digest. Unsupported questions, solver timeouts and unresolved errors require review. Invalid generation schemas stop the batch before repair.
+
+In `run.json`, inspect `recovery[].steps` for keys, options, failure reasons and content hashes. A template is logged separately from the attempt counter. For generated lessons, the workflow links the pre-test, mid-check, tiered practice and exit ticket to the checked items, then audits the revised plan. The original activity descriptions are in `activity_bindings`. Review any additional examples in the remaining teacher notes separately.
+
+When all three generated diagnostic keys occupy the same position, the workflow rotates options deterministically before verification if the keys match literally and the position checks permit it. Compare the original and new lists in `option_rotations`. The final proof, grading and slides all use the new order. Check any references to positions in free text during teacher review.
+
+## Independent MCP calls
+
+Start each server with `python -m mcp_servers.<name>.server` from this directory. Use an MCP client for initialization, tools/list and tools/call. All tools return JSON text. See [the workflow](orchestrator/workflow.py) and [diagnostic](docs/review_g0.py) for examples.
+
+| Name | Tools and inputs |
+|---|---|
+| curriculum | `search_curriculum_nodes(query, limit)`, `validate_curriculum_references(reference_ids)`, `build_curriculum_mapping(items_json)`. Pass the combined list of objectives, examples, exercises and diagnostics. |
+| planner | `generate_lesson_blueprint(teacher_brief_json, mode, run_id, record)`, `audit_pedagogical_coverage(blueprint_json, required_evidence_ids, teacher_brief_json)` |
+| assessment | `generate_assessment_items(mode, run_id, teacher_brief_json, blueprint_json, record)` returns one batch. `generate_tiered_exercises` and `generate_three_stage_diagnostics` accept that batch as `batch_json`. `verify_stem_item(item_json)` returns the current digest. `grade_interactive_response(student_response=..., item_id=..., item_digest=...)` uses the verified version in the same session. A standalone `item_json` is rechecked before grading. |
+| pptx | `generate_subject_visuals(a,b,c,output_path)`, `compile_editable_pptx(bundle_json,parabola_png_path,output_path)`, `audit_pptx_layout_tool(pptx_path)` |
+
+## Release and review
+
+The gate reloads trusted curriculum records, reconstructs the mapping and recomputes answers. A proof covers supported computations and checks equations in the supported template. Free prose, worked reasoning, alignment, visual layout and classroom suitability require human review. A changed digest invalidates the matching review. An invalid question is withheld from slides and grading. An absent graph blocks export.
+
+The local reviewer checks each mapping row with its source, the corresponding text, solution, feedback, then the full lesson and graph. After actual approval, the local file `curriculum/reviews.json` can contain a JSON array of records with fields `reviewer`, `decision` (value `approved`) and `digest`. Use each row's `review_digest` and the top-level `review_digest` from the same lesson. Never accept these decisions from model output. No approvals are shipped. Run the same input again to re-evaluate. Reviewers should recheck the final rendering before classroom use.
+
+## Cloud and replay
+
+Only use synthetic or public briefs. There is no automatic personal-data filter. Verify the account, billing, model and quota before opting into LIVE_FREE. Copy `.env.example` only if `.env` does not exist. Keep the key local. The baseline configuration is MOCK. Cloud requests use only the configured OpenRouter free model, up to six attempts per run ID with one in flight per run. Missing or nonzero reported cost, model mismatch, HTTP errors and timeouts stop the run. The local check cannot guarantee provider billing behavior.
+
+```powershell
+# Optional, uses cloud quota and records responses locally
+python -m orchestrator.workflow --mode LIVE_FREE --record --run-id demo01 --output artifacts/live
+# Offline, requires a completed matching recording
+python -m orchestrator.workflow --mode REPLAY --run-id demo01 --output artifacts/replay
+```
+
+The CLI checks the public model catalogue before LIVE generation and requests zero price caps. Use a new ID for each new lesson. REPLAY uses the same prompts, schema, model, run ID and two local responses. New captures carry a checksum for accidental edits. Older captures require matching receipts in `logs/quota.sqlite`. Keep `logs/replays` local. The repository ships only a smoke record. Missing records stop the workflow. Use `--brief` with a TeacherBrief JSON document for custom runs. MOCK is a fixed fixture and rejects mismatched durations.
+
+On the machine with the 17 December pilot recording, reproduce the checked deck offline using
+
+```powershell
+python -m orchestrator.workflow --mode REPLAY --run-id phase1-01 --output artifacts/replay/phase1-01
+```
+
+See [V3.2](plan_v3_zero_budget.md) for pilot results and remaining work on the teacher UI and held-out evaluation.

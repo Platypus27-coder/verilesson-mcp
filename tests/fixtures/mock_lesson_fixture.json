@@ -1,0 +1,314 @@
+{
+  "blueprint": {
+    "lesson_title": "Quadratic equations and the discriminant",
+    "duration_mins": 45,
+    "objectives": [
+      {
+        "objective_id": "OBJ-1",
+        "statement": "Solve quadratic equations accurately using factorisation or the quadratic formula.",
+        "bloom_level": "Apply",
+        "evidence_ids": [
+          "EDB_202611_CP_U1_LO1_1",
+          "EDB_202611_CP_U1_LO1_4"
+        ]
+      },
+      {
+        "objective_id": "OBJ-2",
+        "statement": "Explain how the sign of Δ predicts the number of real roots and x-intercepts.",
+        "bloom_level": "Understand",
+        "evidence_ids": [
+          "EDB_202611_CP_U1_LO1_5",
+          "EDB_202611_CP_U1_LO1_5_NOTE",
+          "EDB_202611_CP_U1_LO1_3"
+        ]
+      },
+      {
+        "objective_id": "OBJ-3",
+        "statement": "Find parameter values for a repeated root. Extend to two distinct roots using LO 8.3.",
+        "bloom_level": "Analyze",
+        "evidence_ids": [
+          "EDB_202611_CP_U1_LO1_5",
+          "EDB_202611_CP_U8_LO8_3"
+        ]
+      }
+    ],
+    "key_concepts": [
+      "Standard form ax^2 + bx + c = 0 (a != 0)",
+      "Discriminant Delta = b^2 - 4ac",
+      "Three cases: Delta > 0 (2 distinct real roots), Delta = 0 (1 repeated real root), Delta < 0 (no real roots / two nonreal roots)"
+    ],
+    "challenging_areas": [
+      "Distinguishing Delta = 0 (one repeated real root) from Delta < 0 (no real roots)",
+      "Solving quadratic inequalities in parameter k accurately"
+    ],
+    "common_misconceptions": [
+      "Saying 'no roots' instead of 'no real roots' when Delta < 0",
+      "Sign errors when substituting negative b or c into b^2 - 4ac"
+    ],
+    "activities": [
+      {
+        "phase": "Hook / Pre-test",
+        "title": "Quick Root-Count Diagnostic",
+        "duration_mins": 5,
+        "teacher_actions": "Administer Pre-test item checking prior solving readiness.",
+        "student_actions": "Solve and submit Pre-test MCQ.",
+        "objective_ids": [
+          "OBJ-1"
+        ]
+      },
+      {
+        "phase": "Direct Instruction",
+        "title": "From Quadratic Formula to Discriminant",
+        "duration_mins": 12,
+        "teacher_actions": "Derive why the sign of b^2 - 4ac inside sqrt(b^2 - 4ac) governs real roots and connect to parabola x-intercepts.",
+        "student_actions": "Compare parabolas with 2, 1, and 0 x-intercepts.",
+        "objective_ids": [
+          "OBJ-2"
+        ]
+      },
+      {
+        "phase": "Guided Practice",
+        "title": "Worked Examples & Mid-check",
+        "duration_mins": 10,
+        "teacher_actions": "Use one worked example and run the mid-test to check sign errors.",
+        "student_actions": "Compute Delta and classify nature of roots.",
+        "objective_ids": [
+          "OBJ-2"
+        ]
+      },
+      {
+        "phase": "Tiered Practice",
+        "title": "3-Tier Differentiated Problem Set",
+        "duration_mins": 13,
+        "teacher_actions": "Assign Basic, Intermediate, and Advanced tasks based on mid-check readiness.",
+        "student_actions": "Work through assigned tier independently or in pairs.",
+        "objective_ids": [
+          "OBJ-1",
+          "OBJ-2",
+          "OBJ-3"
+        ]
+      },
+      {
+        "phase": "Post-test & Wrap-up",
+        "title": "Exit Diagnostic & Summary",
+        "duration_mins": 5,
+        "teacher_actions": "Run the post-test and compare k = 6 with k = −6.",
+        "student_actions": "Complete Post-test and self-check.",
+        "objective_ids": [
+          "OBJ-3"
+        ]
+      }
+    ],
+    "differentiation_strategy": "Basic practises factorisation. Intermediate classifies roots. Advanced extends the lesson to a parameter inequality (requires LO 8.3)."
+  },
+  "worked_examples": [
+    {
+      "item_id": "WE-01",
+      "item_kind": "worked_example",
+      "item_type": "quadratic_nature_of_roots",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "question_text": "Determine the nature of the roots of 2x² − 4x + 2 = 0 without solving.",
+      "parameters": {
+        "a": 2,
+        "b": -4,
+        "c": 2
+      },
+      "options": null,
+      "proposed_answer": "One repeated real root",
+      "step_by_step_solution": "Δ = (−4)² − 4 × 2 × 2 = 16 − 16 = 0. The two signs in the quadratic formula give the same value, so the equation has one repeated real root.",
+      "feedback_correct": "Correct: Delta = 0 implies one repeated real root.",
+      "feedback_incorrect": "Recheck (-4)^2 = +16 before subtracting 4ac.",
+      "objective_ids": [
+        "OBJ-2"
+      ]
+    }
+  ],
+  "tiered_exercises": [
+    {
+      "item_id": "EX-BASIC-01",
+      "item_kind": "tiered_exercise",
+      "item_type": "quadratic_solve_roots",
+      "tier": "Basic",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_1"
+      ],
+      "question_text": "Solve x² - 5x + 6 = 0.",
+      "parameters": {
+        "a": 1,
+        "b": -5,
+        "c": 6,
+        "domain": "real"
+      },
+      "options": [
+        "x = -2, -3",
+        "x = 1, 6",
+        "x = 2, 3",
+        "x = -1, -6"
+      ],
+      "proposed_answer": "x = 2, 3",
+      "step_by_step_solution": "Factorize: (x - 2)(x - 3) = 0, hence x = 2 or x = 3.",
+      "feedback_correct": "Well done!",
+      "feedback_incorrect": "Look for two numbers with sum 5 and product 6.",
+      "objective_ids": [
+        "OBJ-1"
+      ]
+    },
+    {
+      "item_id": "EX-INTER-01",
+      "item_kind": "tiered_exercise",
+      "item_type": "quadratic_nature_of_roots",
+      "tier": "Intermediate",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U1_LO1_5_NOTE"
+      ],
+      "question_text": "Determine the nature of the roots of 3x² - 2x + 5 = 0.",
+      "parameters": {
+        "a": 3,
+        "b": -2,
+        "c": 5
+      },
+      "options": [
+        "One repeated real root",
+        "No real roots",
+        "Two distinct real roots",
+        "Infinitely many real roots"
+      ],
+      "proposed_answer": "No real roots",
+      "step_by_step_solution": "Delta = (-2)^2 - 4(3)(5) = 4 - 60 = -56 < 0, so the equation has no real roots.",
+      "feedback_correct": "Correct! Since Delta < 0, there are no real roots.",
+      "feedback_incorrect": "Check the sign of Delta = (-2)^2 - 4(3)(5).",
+      "objective_ids": [
+        "OBJ-2"
+      ]
+    },
+    {
+      "item_id": "EX-ADV-01",
+      "item_kind": "tiered_exercise",
+      "item_type": "quadratic_parameter_root_count",
+      "tier": "Advanced",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5",
+        "EDB_202611_CP_U8_LO8_3"
+      ],
+      "question_text": "Find the range of values of k such that x² + kx + (k + 3) = 0 has two distinct real roots.",
+      "parameters": {
+        "a": 1,
+        "b": "k",
+        "c": "k + 3",
+        "param": "k",
+        "required_distinct_real_roots": 2
+      },
+      "options": [
+        "-2 < k < 6",
+        "k <= -2 or k >= 6",
+        "k > 6",
+        "k < -2 or k > 6"
+      ],
+      "proposed_answer": "k < -2 or k > 6",
+      "step_by_step_solution": "Delta = k^2 - 4(1)(k + 3) = k^2 - 4k - 12 > 0 => (k - 6)(k + 2) > 0 => k < -2 or k > 6.",
+      "feedback_correct": "Correct! Strict inequality Delta > 0 gives k < -2 or k > 6.",
+      "feedback_incorrect": "Solve (k - 6)(k + 2) > 0 carefully on the number line.",
+      "objective_ids": [
+        "OBJ-3"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "item_id": "DIAG-PRE-01",
+      "item_kind": "diagnostic",
+      "item_type": "quadratic_solve_roots",
+      "diagnostic_stage": "Pre-test",
+      "diagnostic_purpose": "Verify readiness to solve a monic quadratic equation before introducing Delta.",
+      "misconception_targeted": "Sign reversal when reading roots from factors.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_1"
+      ],
+      "question_text": "Solve x² + x - 6 = 0.",
+      "parameters": {
+        "a": 1,
+        "b": 1,
+        "c": -6,
+        "domain": "real"
+      },
+      "options": [
+        "x = 3, -2",
+        "x = -3, 2",
+        "x = -6, 1",
+        "x = 6, -1"
+      ],
+      "proposed_answer": "x = -3, 2",
+      "step_by_step_solution": "(x + 3)(x - 2) = 0 gives x = -3 or x = 2.",
+      "feedback_correct": "Ready for discriminant concepts.",
+      "feedback_incorrect": "Remember x + 3 = 0 gives x = -3, not +3.",
+      "objective_ids": [
+        "OBJ-1"
+      ]
+    },
+    {
+      "item_id": "DIAG-MID-01",
+      "item_kind": "diagnostic",
+      "item_type": "quadratic_discriminant_value",
+      "diagnostic_stage": "Mid-test",
+      "diagnostic_purpose": "Catch sign errors in b^2 - 4ac with negative b and negative c.",
+      "misconception_targeted": "Evaluating (-3)^2 as -9 or dropping the minus sign in -4ac.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "question_text": "Compute the discriminant Δ of 2x² - 3x - 2 = 0.",
+      "parameters": {
+        "a": 2,
+        "b": -3,
+        "c": -2
+      },
+      "options": [
+        "-7",
+        "7",
+        "25",
+        "-25"
+      ],
+      "proposed_answer": "25",
+      "step_by_step_solution": "Delta = (-3)^2 - 4(2)(-2) = 9 + 16 = 25.",
+      "feedback_correct": "Great! (-3)^2 = 9 and -4(2)(-2) = +16.",
+      "feedback_incorrect": "Check both signs: (-3)^2 = +9 and -4(2)(-2) = +16.",
+      "objective_ids": [
+        "OBJ-2"
+      ]
+    },
+    {
+      "item_id": "DIAG-POST-01",
+      "item_kind": "diagnostic",
+      "item_type": "quadratic_parameter_root_count",
+      "diagnostic_stage": "Post-test",
+      "diagnostic_purpose": "Assess mastery of Delta = 0 for repeated real roots with a parameter.",
+      "misconception_targeted": "Confusing repeated root (Delta = 0) with Delta >= 0.",
+      "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_5"
+      ],
+      "question_text": "Find the value(s) of k for which x² + kx + 9 = 0 has one repeated real root.",
+      "parameters": {
+        "a": 1,
+        "b": "k",
+        "c": 9,
+        "param": "k",
+        "required_distinct_real_roots": 1
+      },
+      "options": [
+        "k = -6 or k = 6",
+        "k = 6",
+        "-6 < k < 6",
+        "k = 3 or k = -3"
+      ],
+      "proposed_answer": "k = -6 or k = 6",
+      "step_by_step_solution": "Delta = k^2 - 4(1)(9) = k^2 - 36 = 0 => k = 6 or k = -6.",
+      "feedback_correct": "Excellent! Both +6 and -6 give Delta = 0.",
+      "feedback_incorrect": "Remember k^2 = 36 has two real solutions: k = 6 and k = -6.",
+      "objective_ids": [
+        "OBJ-3"
+      ]
+    }
+  ]
+}

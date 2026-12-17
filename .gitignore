@@ -1,0 +1,33 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases, logs & raw outputs
+*.db
+*.sqlite
+*.sqlite3
+logs/
+curriculum/reviews.json
+artifacts/live/
+artifacts/replay/
+artifacts/studio/
+.streamlit/secrets.toml
+*Participant*Handbook*.pdf
+eval/results/*
+!eval/results/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

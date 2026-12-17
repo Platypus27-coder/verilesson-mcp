@@ -1,0 +1,30 @@
+# VeriLesson MCP V3 — Zero-Budget LLM Configuration
+# Strictly enforces free-tier allowlisted models only; no paid fallback.
+
+llm:
+  mode: MOCK               # LIVE_FREE | MOCK | REPLAY
+  allow_paid: false
+  max_paid_spend_usd: 0.0
+  preferred_provider: openrouter
+  providers:
+    openrouter:
+      enabled: true
+      model_id: nvidia/nemotron-3-ultra-550b-a55b:free
+      base_url: https://openrouter.ai/api/v1
+      require_free_suffix: true
+    groq:
+      enabled: false            # enable only after smoke test verification
+      model_id: SET_VERIFIED_FREE_MODEL_ID
+    gemini:
+      enabled: false            # enable only after smoke test verification
+      model_id: SET_VERIFIED_FREE_MODEL_ID
+  max_calls_per_lesson: 6
+  max_output_tokens_per_lesson: 24576
+  max_repair_attempts_per_item: 2
+  max_concurrent_requests: 1
+  request_timeout_seconds: 45
+  failure_policy: STOP_OR_REPLAY  # never switch to paid
+
+privacy:
+  send_real_student_data: false
+  log_prompt_contents: false

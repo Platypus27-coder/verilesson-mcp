@@ -1,0 +1,156 @@
+[
+  {
+    "template_id": "factor-01",
+    "item_type": "quadratic_solve_roots",
+    "evidence_ids": [
+      "EDB_202611_CP_U1_LO1_1"
+    ],
+    "question_text": "Solve x^2 - x - 12 = 0.",
+    "parameters": {
+      "a": 1,
+      "b": -1,
+      "c": -12
+    },
+    "proposed_answer": "-3, 4",
+    "options": [
+      "-4, 3",
+      "-3, 4",
+      "-6, 2",
+      "-2, 6"
+    ],
+    "step_by_step_solution": "Factor as (x + 3)(x - 4) = 0. One factor must be zero, so x = -3 or x = 4.",
+    "feedback_incorrect": "Check the signs when reading roots from factors."
+  },
+  {
+    "template_id": "formula-01",
+    "item_type": "quadratic_solve_roots",
+    "evidence_ids": [
+      "EDB_202611_CP_U1_LO1_4"
+    ],
+    "question_text": "Solve 2x^2 + 3x - 2 = 0.",
+    "parameters": {
+      "a": 2,
+      "b": 3,
+      "c": -2
+    },
+    "proposed_answer": "-2, 1/2",
+    "options": [
+      "2, -1/2",
+      "-2, 1/2",
+      "-1, 2",
+      "1, -2"
+    ],
+    "step_by_step_solution": "The discriminant is 9 + 16 = 25. The formula gives (-3 ± 5)/4, so x = -2 or x = 1/2.",
+    "feedback_incorrect": "Divide both terms of the numerator by 2a."
+  },
+  {
+    "template_id": "delta-01",
+    "item_type": "quadratic_discriminant_value",
+    "evidence_ids": [
+      "EDB_202611_CP_U1_LO1_5"
+    ],
+    "question_text": "Compute the discriminant of 2x^2 + 5x - 3 = 0.",
+    "parameters": {
+      "a": 2,
+      "b": 5,
+      "c": -3
+    },
+    "proposed_answer": "49",
+    "options": [
+      "1",
+      "-49",
+      "49",
+      "-1"
+    ],
+    "step_by_step_solution": "Δ = 5² − 4 × 2 × (−3) = 25 + 24 = 49.",
+    "feedback_incorrect": "Substitute c with its sign before multiplying."
+  },
+  {
+    "template_id": "delta-02",
+    "item_type": "quadratic_discriminant_value",
+    "evidence_ids": [
+      "EDB_202611_CP_U1_LO1_4"
+    ],
+    "question_text": "Find the discriminant of 3x^2 - 2x - 1 = 0 for the quadratic formula.",
+    "parameters": {
+      "a": 3,
+      "b": -2,
+      "c": -1
+    },
+    "proposed_answer": "16",
+    "options": [
+      "-8",
+      "16",
+      "8",
+      "-16"
+    ],
+    "step_by_step_solution": "The expression under the square root is (−2)² − 4 × 3 × (−1) = 16.",
+    "feedback_incorrect": "Square the entire coefficient b."
+  },
+  {
+    "template_id": "nature-01",
+    "item_type": "quadratic_nature_of_roots",
+    "evidence_ids": [
+      "EDB_202611_CP_U1_LO1_5"
+    ],
+    "question_text": "Classify the roots of 2x^2 + 4x + 5 = 0.",
+    "parameters": {
+      "a": 2,
+      "b": 4,
+      "c": 5
+    },
+    "proposed_answer": "No real roots",
+    "options": [
+      "Two distinct real roots",
+      "One repeated real root",
+      "No real roots"
+    ],
+    "step_by_step_solution": "Δ = 16 − 40 = −24. A negative discriminant means no real roots.",
+    "feedback_incorrect": "Distinguish a negative discriminant from zero."
+  },
+  {
+    "template_id": "parameter-01",
+    "item_type": "quadratic_parameter_root_count",
+    "evidence_ids": [
+      "EDB_202611_CP_U1_LO1_5"
+    ],
+    "question_text": "Find k so that x^2 + kx + 16 = 0 has one repeated real root.",
+    "parameters": {
+      "a": 1,
+      "b": "k",
+      "c": 16,
+      "param": "k",
+      "required_distinct_real_roots": 1
+    },
+    "proposed_answer": "k = -8 or k = 8",
+    "options": [
+      "k = 8",
+      "k = -8",
+      "k = 0",
+      "k = -8 or k = 8"
+    ],
+    "step_by_step_solution": "A repeated root requires Δ = k² − 64 = 0. Hence k = −8 or k = 8.",
+    "feedback_incorrect": "Include both signs of a nonzero square root."
+  },
+  {
+    "template_id": "form-01",
+    "item_type": "quadratic_form_equation_from_roots",
+    "evidence_ids": [
+      "EDB_202611_CP_U1_LO1_2"
+    ],
+    "question_text": "Form a monic quadratic with roots 1 and 5.",
+    "parameters": {
+      "r1": 1,
+      "r2": 5,
+      "leading_coeff": 1
+    },
+    "proposed_answer": "x^2-6x+5=0",
+    "options": [
+      "x^2+6x+5=0",
+      "x^2-6x+5=0",
+      "x^2-6x-5=0"
+    ],
+    "step_by_step_solution": "Expand (x − 1)(x − 5) = 0 to obtain x² − 6x + 5 = 0.",
+    "feedback_incorrect": "Subtract each root in its factor."
+  }
+]

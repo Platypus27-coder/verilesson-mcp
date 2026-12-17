@@ -1,0 +1,23 @@
+[project]
+name = "verilesson-mcp"
+version = "0.1.0"
+description = "Evidence-Carrying Lesson Pipeline with 4 stdio MCP servers and deterministic SymPy Typed-DSL verification."
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.0.0",
+  "sympy>=1.13",
+  "pydantic>=2.10",
+  "python-pptx>=1.0",
+  "matplotlib>=3.9",
+  "pyyaml>=6.0",
+  "requests>=2.32",
+  "pypdf>=5.0",
+  "streamlit==1.68.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
