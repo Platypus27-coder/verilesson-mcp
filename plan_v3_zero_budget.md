@@ -34,6 +34,7 @@ Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng lu�
 | Phase 3D | Bổ sung chín bài khoa học có chấm quiz và xuất tài liệu. Đối chiếu mã nguồn theo từng môn. |
 | Phase 4 | Chạy benchmark có đối chứng về đáp án, liên kết chương trình và thời gian tạo bản nháp. Đánh giá thời gian chỉnh sửa với giáo viên ở đợt thử riêng. |
 | Phase 5 | Đã chuẩn bị bộ pilot giáo viên, proposal PowerPoint tiếng Anh 14 slide và kịch bản demo 3:30. Còn chạy pilot, xác nhận thông tin đội và quay video. |
+| Duyệt bài trong Studio | Giáo viên duyệt riêng tổng quan, hoạt động, hình minh hoạ, mục tiêu, câu hỏi và từng slide. Chỉ bản được duyệt đủ mới mở tải PowerPoint dùng để dạy. |
 
 Các mục P0 bên dưới ghi thiết kế ban đầu cho bài phương trình bậc hai. Các mốc mới ở trên cập nhật thứ tự triển khai.
 
@@ -238,7 +239,7 @@ PASS | FAIL | UNSUPPORTED | REVIEW_REQUIRED
     ↓
 Đối chiếu đủ ID, nguồn, brief, kiểm duyệt từng dòng, nội dung và ảnh
     ↓
-Kiểm tra file tạm → READY hoặc DRAFT_WITH_WARNINGS. Thiếu ảnh hoặc lỗi layout thì dừng xuất.
+Kiểm tra file tạm → bản nháp DRAFT_WITH_WARNINGS để review. Thiếu ảnh hoặc lỗi layout thì dừng tạo file. Studio xuất PowerPoint READY sau khi duyệt đủ nội dung và từng slide.
 ```
 
 ### 5.1. Evidence schema (mẫu có nguồn, không bịa mã)
@@ -314,9 +315,11 @@ Kiểm tra file tạm → READY hoặc DRAFT_WITH_WARNINGS. Thiếu ảnh hoặc
 - `UNSUPPORTED`: không có checker thích hợp; **không được gọi là VERIFIED**.
 - `REVIEW_REQUIRED`: phát biểu tự do, wording, distractor logic, nguồn hoặc pedagogy chưa đủ căn cứ.
 - `NOT_APPLICABLE` cho mục tiêu sư phạm không cần chứng minh toán.
-- `READY` chỉ được xét trong `curriculum/gate.py` khi đã đối chiếu nội dung hiện thời, tổng thời gian với brief, nguồn và phiên bản, không trùng ID, đủ ví dụ, ba tầng và ba mốc, đủ liên kết mục tiêu và mọi phép tính bắt buộc đều đạt. Phải có review cục bộ gắn với digest từng dòng và digest toàn bài gồm cả ảnh. File chỉ được ghi sau khi audit đạt.
+- `curriculum/gate.py` đối chiếu nội dung hiện thời, thời lượng với brief, nguồn và phiên bản, ID, ví dụ, ba tầng, ba mốc, liên kết mục tiêu và các phép tính bắt buộc. Studio ghi quyết định cho từng mục duyệt trong SQLite cục bộ. Mã phiên bản gắn với yêu cầu bài, nguồn, nội dung, hình, slide và ghi chú. `courseware/release.py` kiểm lại các điều kiện và quyết định của đúng phiên bản khi phát hành PowerPoint `READY`.
 
-**Khi có lỗi.** Tính lại proof tại mapping, chấm và xuất. Thay đổi câu, lời giải, feedback, liên kết, ảnh hoặc lịch sử sửa sẽ ảnh hưởng đến digest duyệt bài. Bài chưa duyệt được xuất dưới dạng DRAFT có cảnh báo. Câu không đạt bị ẩn khi trình chiếu. Bộ kiểm tra đối chiếu phương trình tường minh theo mẫu tiếng Anh và tham số. Giáo viên duyệt lời giải tự do và tính phù hợp sư phạm. Tiến trình solver tại biên MCP có timeout 8 giây mỗi tác vụ.
+**Khi có lỗi.** Tính lại proof tại mapping, chấm và xuất. Thay đổi câu, lời giải, feedback, liên kết, ảnh hoặc slide làm mất hiệu lực review của phiên bản cũ. Trong Studio, yêu cầu chỉnh sửa ở bất kỳ mục nào sẽ khoá tải PowerPoint dùng để dạy. CLI và MCP vẫn tạo bản nháp có cảnh báo cho quy trình kiểm tra và demo. Câu không đạt bị ẩn khỏi slide. Tiến trình solver tại biên MCP có timeout 8 giây mỗi tác vụ. Giáo viên xác nhận lời giải tự do, độ phù hợp sư phạm và hình thức trình bày. Tên hoặc mã người duyệt tự khai trên Studio cục bộ.
+
+**Kiểm tra luồng duyệt.** Trong phiên thử nghiệm trình duyệt dùng danh tính giả, bài mẫu có 17 mục nội dung và 12 slide. Tải bị khoá khi còn thiếu phê duyệt. Sau khi duyệt đủ, tệp tải về có 12 slide `READY` và qua kiểm tra bố cục. Yêu cầu sửa một slide khoá lại nút tải. Quyết định vẫn còn khi tải lại trang. Các quyết định thử nghiệm không phải phê duyệt sư phạm.
 
 **Sửa cục bộ trong [orchestrator/recovery.py](orchestrator/recovery.py).** Chỉ xử lý COMPUTATION_FAIL. Giới hạn 0–2 lần mỗi câu. Có thể sửa đáp án và giải thích từ kết quả solver, bỏ phương án tương đương hoặc chuyển sang tự luận ngắn. Mỗi lần đều gọi lại verifier. Khi chưa đạt, có thể thử riêng một trong [7 mẫu](curriculum/quadratic_templates.json) chưa dùng, cùng loại câu và tập nguồn. Câu thay thế phải qua verifier và được ghi TEMPLATE_FALLBACK. Đặt giới hạn 0 để tắt cả sửa và thay mẫu. Lỗi schema dừng trước bước này. Timeout và UNSUPPORTED chuyển sang duyệt.
 

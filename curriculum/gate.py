@@ -1,8 +1,7 @@
 """Build canonical evidence rows and decide lesson release locally."""
 from collections import Counter
+from collections.abc import Collection
 from contextlib import closing
-import json
-from pathlib import Path
 
 from curriculum.store import CurriculumEvidenceStore
 from schemas.assessment import ItemSpec
@@ -12,16 +11,9 @@ from verifier.answer_checks import digest
 from verifier.worker import solver
 from topics.registry import DEFAULT_ID, topic_for_brief
 
-REVIEW_PATH = Path(__file__).with_name("reviews.json")
 DRAFT = Status.DRAFT_WITH_WARNINGS
-
-
-def _reviews() -> set[str]:
-    if not REVIEW_PATH.exists():
-        return set()
-    entries = json.loads(REVIEW_PATH.read_text("utf-8"))
-    return {entry["digest"] for entry in entries if entry.get("reviewer", "").strip()
-            and entry.get("decision") == "approved"}
+CONTENT_REVIEW_PENDING = "Teacher review pending for item content and curriculum links."
+LESSON_REVIEW_PENDING = "Review of the complete lesson and graph is pending."
 
 
 def audit_blueprint(bp: LessonBlueprint, required_ids: list[str], brief: TeacherBrief | None = None):
@@ -66,8 +58,8 @@ def audit_blueprint(bp: LessonBlueprint, required_ids: list[str], brief: Teacher
                 unknown_objective_ids=sorted(activity_ids - set(ids)))
 
 
-def build_rows(objects: list[LessonObjective | ItemSpec], store: CurriculumEvidenceStore):
-    reviews = _reviews()
+def build_rows(objects: list[LessonObjective | ItemSpec], store: CurriculumEvidenceStore,
+               reviews: Collection[str] = ()):
     rows = []
     for obj in objects:
         refs = obj.evidence_ids
@@ -95,8 +87,9 @@ def build_rows(objects: list[LessonObjective | ItemSpec], store: CurriculumEvide
     return rows
 
 
-def evaluate_bundle(source: LessonBundle, visual_digest: str = "") -> LessonBundle:
-    """Discard client proofs and reconstruct all mandatory rows from the source objects."""
+def evaluate_bundle(source: LessonBundle, visual_digest: str = "",
+                    reviews: Collection[str] = ()) -> LessonBundle:
+    """Recompute content and source checks. Only the courseware release can mark a PPTX ready."""
     bundle = LessonBundle.model_validate(source.model_dump(mode="json"))
     bp = bundle.blueprint
     groups = [("worked_example", bundle.worked_examples), ("tiered_exercise", bundle.tiered_exercises),
@@ -151,7 +144,7 @@ def evaluate_bundle(source: LessonBundle, visual_digest: str = "") -> LessonBund
                                                  item.feedback_correct, item.feedback_incorrect]):
                 issues.append(f"{item.item_id}: incomplete diagnostic feedback.")
     with closing(CurriculumEvidenceStore()) as store:
-        rows = build_rows([*bp.objectives, *items], store)
+        rows = build_rows([*bp.objectives, *items], store, reviews)
         refs = {eid for r in rows for eid in r.evidence_ids}
         bundle.evidence_records = [r for k, r in store.records.items() if k in refs]
         for record in bundle.evidence_records:
@@ -187,18 +180,17 @@ def evaluate_bundle(source: LessonBundle, visual_digest: str = "") -> LessonBund
     for row in rows:
         if row.provenance_status != Status.PROVENANCE_VALID:
             issues.append(f"{row.item_id}: invalid source.")
+        if any(record.semantic_alignment == "REJECTED" for record in bundle.evidence_records
+               if record.evidence_id in row.evidence_ids):
+            issues.append(f"{row.item_id}: curriculum alignment was rejected.")
         if row.computation_status not in {Status.COMPUTATION_PASS, Status.NOT_APPLICABLE}:
             issues.append(f"{row.item_id}: {row.computation_status.value}.")
     if any(r.alignment_status != Status.ALIGNMENT_REVIEWED for r in rows):
-        issues.append("Teacher review pending for item content and curriculum links.")
+        issues.append(CONTENT_REVIEW_PENDING)
     bundle.review_digest = digest([bundle.brief.model_dump(), bp.model_dump(), bundle.mode_label,
                                    [r.review_digest for r in rows], visual_digest,
                                    [event.model_dump(mode="json") for event in bundle.recovery]])
-    if not visual_digest or bundle.review_digest not in _reviews():
-        issues.append("Review of the complete lesson and graph is pending.")
+    if not visual_digest or bundle.review_digest not in reviews:
+        issues.append(LESSON_REVIEW_PENDING)
     bundle.warnings = list(dict.fromkeys(issues))
-    if not issues:
-        bundle.release_status = Status.READY
-        for row in rows:
-            row.release_status = Status.READY
     return bundle

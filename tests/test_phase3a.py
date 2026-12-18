@@ -96,7 +96,7 @@ def test_order_time_and_combined_midcheck(lesson):
     assert len(gate.audit_blueprint(bp, [], lesson.brief)["issues"]) == 3
 
 
-def test_approval_does_not_override_pedagogical_issues(lesson, monkeypatch):
+def test_approval_does_not_override_pedagogical_issues(lesson):
     first = lesson.diagnostics[0]
     first.objective_ids = ["OBJ-2"]
     first.parameters = lesson.tiered_exercises[0].parameters
@@ -105,8 +105,8 @@ def test_approval_does_not_override_pedagogical_issues(lesson, monkeypatch):
     first.options = None
     first.tier = "Basic"
     checked = gate.evaluate_bundle(lesson, "visual")
-    monkeypatch.setattr(gate, "_reviews", lambda: {checked.review_digest, *(r.review_digest for r in checked.mapping_table)})
-    result = gate.evaluate_bundle(checked, "visual")
+    approvals = {checked.review_digest, *(row.review_digest for row in checked.mapping_table)}
+    result = gate.evaluate_bundle(checked, "visual", approvals)
     assert result.release_status == "DRAFT_WITH_WARNINGS"
     for problem in ["Diagnostics must cover", "evidence does not match", "repeats the equation", "misplaced tier"]:
         assert any(problem in w for w in result.warnings)

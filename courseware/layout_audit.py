@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from pathlib import Path
 import textwrap
-from typing import Any
+from typing import Any, BinaryIO
 
 from pptx import Presentation
 from pptx.enum.shapes import PP_PLACEHOLDER
 
 
-def audit_pptx_layout(pptx_path: Path) -> dict[str, Any]:
+def audit_pptx_layout(pptx_path: Path | BinaryIO) -> dict[str, Any]:
     """Inspect slide bounds, shape overlaps, text box editability, and image presence."""
-    prs = Presentation(str(pptx_path))
+    prs = Presentation(str(pptx_path) if isinstance(pptx_path, Path) else pptx_path)
     slide_w = prs.slide_width
     slide_h = prs.slide_height
 

@@ -7,11 +7,13 @@ import subprocess
 import sys
 from uuid import uuid4
 
+from courseware.release import ReleaseBlocked, prepare_review, release_courseware
 from curriculum.gate import evaluate_bundle
 from schemas.lesson import LessonBundle, TeacherBrief
 from verifier.answer_checks import item_digest
 from verifier.worker import solver
 from topics.registry import DEFAULT_ID, TOPICS, topic_for_brief
+from studio.reviews import approvals, decisions, review_store, save_decision, slide_previews
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"
@@ -133,3 +135,57 @@ def grade(current, event):
     if not isinstance(answer, str) or len(answer) > 350:
         raise StudioError("Enter a response of up to 350 characters.")
     return solver.run(question, answer)
+
+
+def _review(current):
+    if "_review" not in current:
+        lesson = LessonBundle.model_validate(current["lesson"])
+        package = prepare_review(lesson, current["files"]["example_parabola.png"])
+        current.update(_slides=slide_previews(package), _review=package)
+    return current["_review"]
+
+
+def review_data(current):
+    package = _review(current)
+    with review_store() as db:
+        records = decisions(db, package.scope)
+    return dict(scope=package.scope, slides=current["_slides"], blockers=package.blockers,
+                decisions=records, ready=package.complete(approvals(records)))
+
+
+def _current_review(current, event):
+    package = _review(current)
+    if event.get("version") != current["version"] or event.get("scope") != package.scope:
+        raise StudioError("This review belongs to an earlier version. Reopen the current review.")
+    return package
+
+
+def review_content(current, event):
+    package = _current_review(current, event)
+    target, decision = event.get("target"), event.get("decision")
+    if (not isinstance(target, str) or target not in (*package.content, *package.slides)
+            or decision not in ("approved", "changes")):
+        raise StudioError("Select an item or slide and record a review decision.")
+    if decision == "approved" and package.blockers:
+        raise StudioError("Resolve the verification warnings before approving this lesson.")
+    reviewer, note = event.get("reviewer"), event.get("note", "")
+    if not isinstance(reviewer, str) or not 1 <= len(reviewer.strip()) <= 80:
+        raise StudioError("Enter your name or reviewer ID, up to 80 characters.")
+    if not isinstance(note, str) or len(note.strip()) > 600 or (decision == "changes" and not note.strip()):
+        raise StudioError("Add a reason for requesting changes, up to 600 characters.")
+    with review_store(write=True) as db:
+        save_decision(db, package.scope, target, reviewer.strip(), decision, note.strip())
+
+
+def teaching_download(current, event):
+    package = _current_review(current, event)
+    try:
+        # Serialize release with review changes and read the trusted record anew on every download.
+        with review_store(write=True) as db:
+            signed = approvals(decisions(db, package.scope))
+            if not package.complete(signed):
+                raise ReleaseBlocked("Complete the content and slide reviews before downloading.")
+            lesson = LessonBundle.model_validate(current["lesson"])
+            return release_courseware(lesson, current["files"]["example_parabola.png"], package.scope, signed)
+    except ReleaseBlocked as exc:
+        raise StudioError(str(exc)) from exc

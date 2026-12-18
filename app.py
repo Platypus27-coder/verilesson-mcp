@@ -1,18 +1,20 @@
 """Local teacher workspace. Start with python -m streamlit run app.py."""
+from base64 import b64encode
 from pathlib import Path
+import sqlite3
 import subprocess
 
 import streamlit as st
 
 from schemas.lesson import TeacherBrief
-from studio.service import ARTIFACTS, RECORDINGS, StudioError, generate, grade, open_lesson, recordings
+from studio.service import (ARTIFACTS, RECORDINGS, StudioError, generate, grade, open_lesson, recordings,
+                            review_content, review_data, teaching_download)
 from topics.registry import catalog, TOPICS, topic_for_brief
 from topics.visuals import COMPARISONS
 
 UI = Path(__file__).parent / "studio"
 MEDIA_TYPES = {
     ".csv": "text/csv",
-    ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     ".json": "application/json",
     ".png": "image/png",
 }
@@ -20,13 +22,16 @@ MEDIA_TYPES = {
 
 def download_links(files):
     """Use Streamlit's session-managed media route for real attachment downloads."""
+    attachments = {name: content for name, content in files.items() if Path(name).suffix in MEDIA_TYPES}
+    if not attachments:
+        return {}
     manager = st.runtime.get_instance().media_file_mgr
     return {
         name: manager.add(content, MEDIA_TYPES[Path(name).suffix], f"lesson-{name}",
                           file_name=("VeriLesson-subject-visual.png" if name == "example_parabola.png"
                                      else "VeriLesson-" + name.removeprefix("example_")),
                           is_for_static_download=True)
-        for name, content in files.items()
+        for name, content in attachments.items()
     }
 
 
@@ -67,8 +72,15 @@ def handle_action():
                 state.active = index
         elif event["type"] == "grade":
             result["grade"] = grade(state.lessons[state.active], event)
+        elif event["type"] == "review":
+            review_content(state.lessons[state.active], event)
+        elif event["type"] == "export":
+            content = teaching_download(state.lessons[state.active], event)
+            result["download"] = b64encode(content).decode("ascii")
     except StudioError as exc:
         result["error"] = str(exc)
+    except sqlite3.Error:
+        result["error"] = "The local review records are unavailable. Try again before exporting."
     except (ValueError, KeyError, OSError, subprocess.SubprocessError):
         result["error"] = "Could not complete this action. Check your input and try again."
     state.response = result
@@ -106,10 +118,16 @@ def main():
 
     current = state.lessons[state.active]
     topic = TOPICS[current["topic"]["id"]]
+    try:
+        review = review_data(current)
+    except (sqlite3.Error, OSError, ValueError):
+        st.error("The review preview or local records could not be opened. Reopen Studio or regenerate this lesson.")
+        return
     visual_url = st.runtime.get_instance().media_file_mgr.add(
         current["files"]["example_parabola.png"], "image/png", "subject-explorer")
     render(key="studio", on_action_change=handle_action, data={
-        **current, "files": download_links(current["files"]),
+        "lesson": current["lesson"], "topic": current["topic"], "report": current["report"],
+        "version": current["version"], "files": download_links(current["files"]), "teacherReview": review,
         "response": state.response, "recordings": recording_choices(),
         "defaultBrief": TeacherBrief().model_dump(), "active": state.active,
         "catalog": catalog(), "comparison": COMPARISONS.get(topic.visual, []),

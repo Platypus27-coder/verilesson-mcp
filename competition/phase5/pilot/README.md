@@ -12,7 +12,7 @@ The pilot measures elapsed time until a teacher accepts a lesson and independent
 | Condition | Teacher may use |
 |---|---|
 | BASELINE | One initial AI draft request using the common brief and source. Teacher may edit manually and use additional requests. Record the number of calls. |
-| VERILESSON | New lesson, Live AI, the same brief and source, verification tools and export. Teacher may edit manually or regenerate. Record generation attempts. |
+| VERILESSON | New lesson, Live AI, the same brief and source, verification tools, Teacher review and teaching PowerPoint export. Record generation attempts and include all review time. If a draft has an issue, request changes and regenerate as needed. |
 
 ## Assignment
 

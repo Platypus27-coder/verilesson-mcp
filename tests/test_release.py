@@ -119,18 +119,17 @@ def test_curriculum_queries_and_objectives(bundle):
     assert all(r["computation_status"] == "NOT_APPLICABLE" for r in result["rows"])
 
 
-def test_gate_requires_current_content_and_review(bundle, monkeypatch):
+def test_content_gate_checks_current_content_and_review(bundle):
     assert bundle.release_status != "READY"
-    monkeypatch.setattr(gate, "_reviews", lambda: set())
     draft = gate.evaluate_bundle(bundle, "graph")
     assert len(draft.mapping_table) == 10 and all(r.release_status != "READY" for r in draft.mapping_table)
     approved = {draft.review_digest, *(r.review_digest for r in draft.mapping_table)}
-    monkeypatch.setattr(gate, "_reviews", lambda: approved)
-    ready = gate.evaluate_bundle(bundle, "graph")
-    assert ready.release_status == "READY", ready.warnings
-    assert gate.evaluate_bundle(ready, "other graph").release_status != "READY"
-    ready.diagnostics[1].step_by_step_solution = "Wrong text"
-    assert gate.evaluate_bundle(ready, "graph").release_status != "READY"
+    checked = gate.evaluate_bundle(bundle, "graph", approved)
+    assert not checked.warnings
+    assert checked.release_status != "READY"  # Slides must be reviewed before issuing READY.
+    assert gate.LESSON_REVIEW_PENDING in gate.evaluate_bundle(checked, "other graph", approved).warnings
+    checked.diagnostics[1].step_by_step_solution = "Wrong text"
+    assert gate.CONTENT_REVIEW_PENDING in gate.evaluate_bundle(checked, "graph", approved).warnings
 
 
 @pytest.mark.parametrize("mutate,reason", [

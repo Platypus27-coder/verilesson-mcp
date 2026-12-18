@@ -27,7 +27,7 @@ const modeName = name => name.startsWith("REPLAY") ? "Replay" : name==="MOCK" ? 
 const levelName = {Mixed:"Mixed ability",Foundation:"Foundation",Extended:"Extended"}
 const pages = {
   plan:"Lesson plan", quiz:"Practice & quiz", graph:"Graph explorer", library:"Knowledge library",
-  source:"Curriculum map", shield:"AI verification", download:"Export materials",
+  source:"Curriculum map", shield:"AI verification", teacher:"Teacher review", download:"Export materials",
   plus:"New lesson", folder:"Recent lessons", help:"Quick guide",
 }
 const logo = `<svg viewBox="0 0 40 38" width="37" height="35" aria-hidden="true">
@@ -57,7 +57,7 @@ const panelTitle = (text,key) => `<h2>${icon(key,22)}${text}</h2>`
 
 export default function studio({parentElement,data,setTriggerValue}) {
   const host = parentElement.querySelector("#workspace")
-  const {lesson,report,response,version,topic,catalog,comparison} = data
+  const {lesson,report,response,version,topic,catalog,comparison,teacherReview} = data
   const quadratic = topic.id === "quadratics"
   const pageLabel = key => key === "graph" && !quadratic ? "Subject explorer" : pages[key]
   const bp = lesson.blueprint
@@ -71,13 +71,16 @@ export default function studio({parentElement,data,setTriggerValue}) {
   const count = items.filter(passed).length
   const title = bp.lesson_title
   const state = host.ui ??= {page:"plan", version}
-  const reset = () => Object.assign(state,{version,page:"plan",idx:0,answers:{},coeff:[1,-2,-3],open:0,menu:false,form:null,caseIndex:0})
+  const reset = () => Object.assign(state,{version,page:"plan",idx:0,answers:{},coeff:[1,-2,-3],open:0,menu:false,form:null,caseIndex:0,
+    reviewType:"content",reviewTarget:"lesson",reviewNote:""})
   if (state.idx === undefined || state.version!==version) reset()
   if (response.nonce && response.nonce!==state.last) {
     state.last=response.nonce
     state.busy=false
     state.error=response.error
     if(response.grade) state.answers[state.idx]={...response.grade,value:state.value}
+    if(response.download && state.job==="export") saveTeachingCopy(response.download)
+    if(!state.error && state.job==="review") state.reviewNote=""
     if(injected && state.job==="generate" && !state.error) state.page="shield"
   }
   const ask = (type, args) => {
@@ -89,9 +92,26 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
   const question = item => math(item.question_text)
   const header = (heading,description) => `<div class="page-heading"><h1>${heading}</h1><p>${description}</p></div>`
-  const nav = key => button(pageLabel(key),"go-"+key,key==="library"?"book":key,state.page===key?"selected":"")
+  const nav = key => button(pageLabel(key),"go-"+key,{library:"book",teacher:"check"}[key]||key,state.page===key?"selected":"")
   const mode = injected?"Repair demo":modeName(report.mode)
-  const ready = lesson.release_status==="READY"
+  const ready = teacherReview.ready
+  const classroomButton = () => ready
+    ? button("Download teaching PowerPoint","export","download","primary")
+    : button("Review for classroom use","go-teacher","check","primary")
+  const jobs={grade:"Checking your answer…",switch:"Opening lesson…",generate:"Creating your lesson…",
+    review:"Saving review…",export:"Checking approvals and preparing PowerPoint…"}
+  function saveTeachingCopy(encoded){
+    const type="application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0))
+    const url=URL.createObjectURL(new Blob([bytes],{type}))
+    const link=document.createElement("a")
+    link.href=url
+    link.download="VeriLesson-teaching-READY.pptx"
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),10000)
+  }
   function frame(content) {
     return `<div class="shell ${state.menu?"expanded":""}">
       <button data-do="menu" class="veil" aria-label="Close menu"></button>
@@ -101,7 +121,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
         <nav><small>Teaching</small>
           ${["plan","quiz","graph","library"].map(nav).join("")}
           <div class="rule"></div><small>Review & export</small>
-          ${["source","shield","download"].map(nav).join("")}
+          ${["source","shield","teacher","download"].map(nav).join("")}
         </nav>
         <div class="foot">${nav("folder")}${nav("help")}
           <div class="rule"></div>
@@ -111,10 +131,10 @@ export default function studio({parentElement,data,setTriggerValue}) {
       <main>
         <header><button class="mobile" data-do="menu" aria-label="Menu">${icon("menu")}</button>
         <div class="bread">${icon("book")}<span>${esc(topic.subject)}</span>${icon("right",15)}<strong>${pageLabel(state.page)}</strong></div>
-        <div class="tools">${downloadLink("example_slides.pptx","Download PowerPoint","primary")}</div></header>
+        <div class="tools">${classroomButton()}</div></header>
         <div class="body">${state.error?`<div role="alert" class="error">${esc(state.error)}</div>`:""}${content}</div>
       </main>
-      ${state.busy?`<div class="loading" role="status"><div class="panel"><div class="spinner"></div><h3>${state.job==="grade"?"Checking your answer…":state.job==="switch"?"Opening lesson…":"Creating your lesson…"}</h3>${state.job==="generate"?`<p>Four MCP servers are preparing and verifying your materials. ${state.form?.mode==="LIVE_FREE"?"Live generation may take a few minutes.":""}</p>`:""}</div></div>`:""}
+      ${state.busy?`<div class="loading" role="status"><div class="panel"><div class="spinner"></div><h3>${jobs[state.job]}</h3>${state.job==="generate"?`<p>Four MCP servers are preparing and verifying your materials. ${state.form?.mode==="LIVE_FREE"?"Live generation may take a few minutes.":""}</p>`:""}</div></div>`:""}
     </div>`
   }
 
@@ -195,11 +215,12 @@ export default function studio({parentElement,data,setTriggerValue}) {
   function evidence(){
     const records = new Map(lesson.evidence_records.map(r=>[r.evidence_id,r]))
     const reference = label => (topic.subject==="Mathematics"?"LO ":"")+esc(label)
+    const alignmentReviewed = row => teacherReview.decisions["item:"+row.item_id]?.decision==="approved"
     return header("Curriculum map",`Hong Kong Senior Secondary ${esc(topic.subject)} · ${esc(lesson.brief.curriculum_version)}`)+
       `<section class="panel">${lesson.mapping_table.map(row=>`<details>
         <summary><small>${esc(row.item_id)} · ${row.official_labels.map(reference).join(", ")}</small>${math(row.item_label)}</summary>
         ${tag(row.provenance_status==="PROVENANCE_VALID"?"Source verified":"Check source")}
-        ${tag(row.alignment_status==="ALIGNMENT_REVIEWED"?"Alignment reviewed":"Alignment pending","amber")}
+        ${tag(alignmentReviewed(row)?"Alignment reviewed":"Alignment pending",alignmentReviewed(row)?"green":"amber")}
         ${row.evidence_ids.map(id=>{
           const r=records.get(id)
           if(!r || !r.source_url.startsWith("https://www.edb.gov.hk/"))return "<p>An EDB source is missing.</p>"
@@ -277,16 +298,93 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
 
   const downloads=[
-    ["example_slides.pptx","Editable PowerPoint",report.layout.slide_count+" slides · Answer keys in presenter notes","slides"],
     ["example_mapping.csv","Curriculum mapping table",lesson.mapping_table.length+" rows · CSV","source"],
     ["example_lesson.json","Lesson and answer keys","Complete lesson data · JSON","book"],
     ["example_parabola.png","Slide illustration",topic.title+" · PNG","graph"],
     ["run.json","Verification report","Tool calls and repairs · JSON","shield"]
   ]
   function files(){
-    return header("Export materials",esc(title)+" · "+(ready?"Approved":"Draft awaiting teacher review"))+
-    `<section class="panel">${downloads.map(([name,h,info,key])=>`<div class="file">
+    return header("Export materials",esc(title)+" · "+(ready?"Approved for classroom use":"Classroom export locked"))+
+    `<section class="panel"><div class="file">
+      ${icon("slides",25)}<span><b>Teaching PowerPoint</b><em>${ready?"Editable slides with answer keys in the presenter notes.":"Approve every content item and slide to unlock."}</em></span>${classroomButton()}</div></section>
+    <section class="panel"><h2>Review materials</h2>${downloads.map(([name,h,info,key])=>`<div class="file">
     ${icon(key,25)}<span><b>${h}</b><em>${info}</em></span>${downloadLink(name,"Download","outline")}</div>`).join("")}</section>`
+  }
+
+  function reviewLesson(){
+    const content=[{id:"lesson",label:"Lesson overview"},
+      ...bp.activities.map((entry,i)=>({id:"activity:"+i,label:entry.title,activity:entry})),
+      {id:"visual",label:"Lesson illustration"},
+      ...lesson.mapping_table.map(row=>({id:"item:"+row.item_id,label:row.item_id+" · "+row.item_label,row}))]
+    const entries=state.reviewType==="slides"
+      ? teacherReview.slides.map((slide,i)=>({id:slide.id,label:`Slide ${i+1} · ${slide.heading}`}))
+      : content
+    const selected=entries.find(entry=>entry.id===state.reviewTarget) || entries[0]
+    const record=teacherReview.decisions[selected.id]
+    const status=entry=>({approved:"Approved",changes:"Changes requested"}[teacherReview.decisions[entry.id]?.decision]||"Pending")
+    const completed=entries.filter(entry=>status(entry)==="Approved").length
+    const position=entries.indexOf(selected)
+    const slide=teacherReview.slides.find(entry=>entry.id===selected.id)
+    const field=(label,value)=>value?`<div><dt>${esc(label)}</dt><dd>${math(value)}</dd></div>`:""
+    const references=row=>row.source_urls.map((url,i)=>`<li><a href="${esc(url)}#page=${esc(row.pdf_pages[i])}"
+      target="_blank" rel="noopener noreferrer">${esc(row.official_labels[i])} · page ${esc(row.printed_pages[i])}</a></li>`).join("")
+    const plan=()=>`<h2>Lesson overview</h2><dl class="review-fields">
+      ${field("Title",title)}${field("Class profile",`${levelName[lesson.brief.class_level]} · ${bp.duration_mins} minutes`)}
+      ${field("Key concepts",bp.key_concepts.join("\n"))}${field("Challenging areas",bp.challenging_areas.join("\n"))}
+      ${field("Common misconceptions",bp.common_misconceptions.join("\n"))}${field("Differentiation",bp.differentiation_strategy)}</dl>`
+    const reviewActivity=activity=>`<h2>${esc(activity.title)}</h2><dl class="review-fields">
+      ${field("Timing",`${activity.phase} · ${activity.duration_mins} minutes`)}
+      ${field("Learning objectives",activity.objective_ids.join(", "))}
+      ${field("Teacher",activity.teacher_actions)}${field("Students",activity.student_actions)}</dl>`
+    const reviewVisual=()=>`<h2>Lesson illustration</h2>
+      <img class="subject-visual" src="${esc(data.visualUrl)}" alt="Lesson illustration">`
+    const reviewItem=row=>{
+      const objective=bp.objectives.find(obj=>obj.objective_id===row.item_id)
+      const item=items.find(entry=>entry.item_id===row.item_id)
+      return `<h2>${esc(row.item_id)} · ${esc(row.item_kind.replaceAll("_"," "))}</h2>
+        <dl class="review-fields">${objective
+          ? field("Learning objective",objective.statement)+field("Cognitive level",objective.bloom_level)
+          : field("Question",item.question_text)+field("Choices",item.options?.join("\n"))+
+            field("Answer",item.proposed_answer)+field("Worked reasoning",item.step_by_step_solution)+
+            field("Diagnostic purpose",item.diagnostic_purpose)+field("Misconception",item.misconception_targeted)+
+            field("Feedback for a correct response",item.feedback_correct)+field("Feedback for an incorrect response",item.feedback_incorrect)}
+        </dl><h3>Curriculum evidence</h3><ul>${references(row)}</ul>`
+    }
+    const preview=()=>`<h2>Slide ${position+1} · ${esc(slide.heading)}</h2>
+      <div class="slide-preview" style="background-color:#${esc(slide.background)}" aria-label="Slide ${position+1} preview">
+        ${slide.shapes.map(shape=>{
+          const box=`left:${shape.left}%;top:${shape.top}%;width:${shape.width}%;height:${shape.height}%`
+          return shape.image?`<img style="${box}" src="${esc(data.visualUrl)}" alt="Lesson illustration">`
+            : `<div style="${box};font-size:${shape.size}cqw;color:#${esc(shape.color)};font-weight:${shape.bold?700:400}">${esc(shape.text)}</div>`
+        }).join("")}</div>
+      <h3>Presenter notes</h3><div class="review-notes">${esc(slide.notes || "No presenter notes.")}</div>`
+    return header("Teacher review","Check the accuracy, curriculum fit and teaching suitability of each item. Inspect each slide and its presenter notes.")+
+      `${teacherReview.blockers.length?`<div class="error" role="alert"><strong>Classroom release is blocked</strong>
+        <ul>${teacherReview.blockers.map(reason=>`<li>${esc(reason)}</li>`).join("")}</ul></div>`:""}
+      <section class="panel review-toolbar">
+        <label>Reviewer name or ID<input id="reviewer" maxlength="80" value="${esc(state.reviewer || "")}" autocomplete="off"></label>
+        <div class="actions" aria-label="Review sections">
+          ${button("Lesson content","reviewtab-content","plan",state.reviewType==="content"?"selected":"outline")}
+          ${button("Slides","reviewtab-slides","slides",state.reviewType==="slides"?"selected":"outline")}
+        </div>
+      </section>
+      <section class="panel">
+        <div class="review-nav"><label>${state.reviewType==="slides"?"Slide":"Content item"}
+          <select id="review-target">${entries.map(entry=>`<option value="${esc(entry.id)}" ${entry.id===selected.id?"selected":""}>${esc(entry.label)} · ${status(entry)}</option>`).join("")}</select></label>
+          <div class="actions">${position>0?button("Previous","reviewstep-prev",null,"outline"):""}
+          ${position+1<entries.length?button("Next","reviewstep-next","right","outline"):""}</div>
+        </div>
+        <p role="status">${completed}/${entries.length} approved in this section · ${tag(status(selected),record?.decision==="approved"?"green":"amber")}
+          ${record?`<span>by ${esc(record.reviewer)}</span>`:""}</p>
+        ${slide?preview():selected.activity?reviewActivity(selected.activity):selected.row?reviewItem(selected.row):
+          selected.id==="visual"?reviewVisual():plan()}
+        ${record?.note?`<p class="review-notes">${esc(record.note)}</p>`:""}
+        <label>Review note<input id="review-note" maxlength="600" value="${esc(state.reviewNote || "")}" placeholder="Required when requesting changes"></label>
+        <div class="actions">
+          ${teacherReview.blockers.length?"":button("Approve this "+(slide?"slide":"content item"),"decision-approved","check","primary")}
+          ${button("Request changes","decision-changes",null,"outline")}
+        </div>
+      </section>`
   }
 
   function fillTeachingDefaults(topicId){
@@ -379,7 +477,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
     ${button("New lesson","go-plus","plus","primary")}</section>`
   }
 
-  const views={plan,library,quiz:practice,source:evidence,shield:review,download:files,graph,plus:create,folder:history,help}
+  const views={plan,library,quiz:practice,source:evidence,shield:review,teacher:reviewLesson,download:files,graph,plus:create,folder:history,help}
   function render(){
     host.innerHTML=frame(views[state.page]())
     if(state.page==="library") filterLibrary()
@@ -402,6 +500,19 @@ export default function studio({parentElement,data,setTriggerValue}) {
     const [cmd,key]=action.split("-")
     const n=Number(key)
     if(cmd==="go")return navigate(key)
+    if(cmd==="export")return ask("export",{scope:teacherReview.scope})
+    if(cmd==="decision")return ask("review",{scope:teacherReview.scope,target:host.querySelector("#review-target").value,
+      reviewer:state.reviewer || "",note:state.reviewNote || "",decision:key})
+    if(cmd==="reviewtab"){
+      state.reviewType=key
+      state.reviewTarget=key==="slides"?teacherReview.slides[0].id:"lesson"
+      state.reviewNote=""
+    }
+    if(cmd==="reviewstep"){
+      const select=host.querySelector("#review-target")
+      state.reviewTarget=select.options[select.selectedIndex+(key==="next"?1:-1)].value
+      state.reviewNote=""
+    }
     if(cmd==="menu") {state.menu=!state.menu;return render()}
     if(cmd==="switch")return n===data.active?navigate("plan"):ask("switch",{index:n})
     if(cmd==="phase") state.open=state.open===n?-1:n
@@ -445,6 +556,8 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
   host.oninput=e=>{
     const el=e.target
+    if(el.id==="reviewer")state.reviewer=el.value
+    if(el.id==="review-note")state.reviewNote=el.value
     if(el.id==="library-search") {
       state.librarySearch=el.value
       filterLibrary()
@@ -472,6 +585,12 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
   host.onchange=e=>{
     const el=e.target
+    if(el.id==="review-target"){
+      state.reviewTarget=el.value
+      state.reviewNote=""
+      render()
+      host.querySelector("#review-target")?.focus()
+    }
     if(el.name==="topic" && el.form?.id==="creator") {
       state.form.topic=el.value
       fillTeachingDefaults(el.value)

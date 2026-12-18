@@ -221,3 +221,15 @@ input[type=checkbox]{width:18px;height:18px}
 .subject-visual {display:block;width:100%;height:auto}
 .topic-hero {position:absolute;right:0;top:0;width:42%;height:100%;object-fit:contain;padding:12px;opacity:.85}
 @media (max-width:670px) {.library-filters {grid-template-columns:1fr}.topic-hero{display:none}}
+
+.review-toolbar,.review-nav{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+.review-toolbar label,.review-nav label,#review-note{flex:1;min-width:min(100%,16rem)}
+.review-toolbar .actions,.review-nav .actions{margin:0}
+.review-fields{display:grid;gap:12px}
+.review-fields dt{font-weight:700}
+.review-fields dd,.review-notes{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-notes{background:#f5f4fb;border-radius:8px;padding:12px}
+.slide-preview{position:relative;aspect-ratio:16/9;container-type:inline-size;border-radius:10px;overflow:hidden}
+.slide-preview>div,.slide-preview>img{position:absolute}
+.slide-preview>div{display:flex;align-items:center;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;font-family:Calibri,Arial,sans-serif}
+.slide-preview>img{object-fit:contain}

@@ -194,8 +194,7 @@ def test_injected_flow_is_visible_and_cannot_be_approved(tmp_path, monkeypatch):
     assert any("SOLVER_KEY" in s.notes_slide.notes_text_frame.text for s in prs.slides)
     draft = gate.evaluate_bundle(bundle, "graph")
     approvals = {draft.review_digest, *(r.review_digest for r in draft.mapping_table)}
-    monkeypatch.setattr(gate, "_reviews", lambda: approvals)
-    assert gate.evaluate_bundle(bundle, "graph").release_status != "READY"
+    assert "Injected test case. Demo only." in gate.evaluate_bundle(bundle, "graph", approvals).warnings
     bundle.diagnostics[1].proposed_answer = "-7"
     changed = gate.evaluate_bundle(bundle, "graph")
     assert any("outdated" in s for s in changed.warnings)

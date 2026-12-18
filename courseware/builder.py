@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from hashlib import sha256
+from typing import BinaryIO
 from tempfile import TemporaryDirectory
 from math import isfinite
 
@@ -118,7 +119,7 @@ def _text(slide, text, x, y, w, h, size=19, color=INK, bold=False, url=None):
     return box
 
 
-def _render(bundle: LessonBundle, image: Path, path: Path):
+def _render(bundle: LessonBundle, image: Path | BinaryIO, path: Path | BinaryIO, *, preview=False):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13+1/3), Inches(7.5)
     bp = bundle.blueprint
@@ -142,8 +143,11 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
         _text(slide, section.upper(), .72, .36, 11.9, .36, 13, accent, True)
         _text(slide, heading, .72, 1.35 if cover else .79, 11.9, 2.3 if cover else .88,
               41 if cover else 30, "FFFFFF" if cover else INK, True)
-        _text(slide, f"VeriLesson    /    {bundle.mode_label}    /    {bundle.release_status.value}",
-              .72, 6.89, 10.6, .28, 11, accent, True)
+        status = "REVIEW PREVIEW" if preview else bundle.release_status.value
+        footer = _text(slide, f"VeriLesson    /    {bundle.mode_label}    /    {status}",
+                       .72, 6.89, 10.6, .28, 11, accent, True)
+        if preview:
+            footer.name = "VeriLesson release status"
         _text(slide, f"{len(prs.slides):02d}", 12.03, 6.89, .5, .28, 12, accent, True)
         return slide
 
@@ -209,7 +213,7 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
     quadratic = topic.id == DEFAULT_ID
     slide = page("Graphical method    /    LO 1.3 and 1.5" if quadratic else "Subject explorer",
                  "Where does the curve meet the x-axis?" if quadratic else VISUALS[topic.visual][0], graph=True)
-    pic = next(iter(slide.placeholders)).insert_picture(str(image))
+    pic = next(iter(slide.placeholders)).insert_picture(str(image) if isinstance(image, Path) else image)
     iw, ih = pic.image.size
     scale = min(7.05/iw, 4.75/ih)
     pic.width, pic.height = Inches(iw*scale), Inches(ih*scale)
@@ -237,12 +241,15 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
                 width = 5.65 / len(row.official_labels)
                 _text(slide, f"{reference(label)} · p. {printed}", 3.25+j*width, y, width-.08, .8, 13,
                       TEAL, url=f"{url}#page={pdf}")
-            _text(slide, f"{row.computation_status.value}\n{row.alignment_status.value}",
+            mapping_status = row.computation_status.value
+            if not preview:
+                mapping_status += "\n" + row.alignment_status.value
+            _text(slide, mapping_status,
                   9.05, y, 3.65, .8, 12, MUTED)
         slide.notes_slide.notes_text_frame.text = "\n".join(
             f"{row.item_id} — {row.item_label} — {row.provenance_status.value}"
             for row in bundle.mapping_table[start:start+5])
-    prs.save(str(path))
+    prs.save(str(path) if isinstance(path, Path) else path)
 
 
 def compile_courseware(bundle: LessonBundle, output_path: Path, image: Path) -> LessonBundle:

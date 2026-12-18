@@ -15,7 +15,7 @@ python -m pip install -r requirements.lock
 python -m streamlit run app.py
 ```
 
-Open [VeriLesson](http://127.0.0.1:8501) in a browser on the same computer. The initial lesson is a 45-minute offline sample. Choose **Open question** to try the pre-test, or use **Graph explorer** to change the coefficients and inspect the roots. **Curriculum map** links each objective and question to its EDB source. The PowerPoint contains answers in presenter notes.
+Open [VeriLesson](http://127.0.0.1:8501) in a browser on the same computer. The initial lesson is a 45-minute offline sample. Choose **Open question** to try the pre-test, or use **Graph explorer** to change the coefficients and inspect the roots. **Curriculum map** links each objective and question to its EDB source. Open **Teacher review** to see the slides and their presenter notes.
 
 Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Extended and set 40–60 minutes. Optionally tick the repair demonstration to see the verifier catch an incorrect answer. **Replay** needs a matching local recording. **Live AI** sends the class profile, duration, objectives and differentiation strategy to OpenRouter and saves a recording. Seven mathematics topics offer Live AI. For the six newer topics, AI proposes fresh numerical inputs for the local assessment templates. The answers and curriculum links are produced locally. Only use synthetic profiles for Live AI. See the cloud setup below.
 
@@ -81,9 +81,11 @@ Start each server with `python -m mcp_servers.<name>.server` from this directory
 
 ## Release and review
 
-The gate reloads trusted curriculum records, reconstructs the mapping and recomputes answers. A proof covers supported computations and checks equations in the supported template. Free prose, worked reasoning, alignment, visual layout and classroom suitability require human review. A changed digest invalidates the matching review. An invalid question is withheld from slides and grading. An absent graph blocks export.
+In **Teacher review**, enter your name or reviewer ID. Approve the overview, each activity, the illustration, and each objective, example, exercise and diagnostic. Check sources, reasoning and feedback in the item view. Under **Slides**, inspect and approve each slide and its presenter notes. Use **Request changes** with a note to block release of a questionable item or slide.
 
-The local reviewer checks each mapping row with its source, the corresponding text, solution, feedback, then the full lesson and graph. After actual approval, the local file `curriculum/reviews.json` can contain a JSON array of records with fields `reviewer`, `decision` (value `approved`) and `digest`. Use each row's `review_digest` and the top-level `review_digest` from the same lesson. Never accept these decisions from model output. No approvals are shipped. Run the same input again to re-evaluate. Reviewers should recheck the final rendering before classroom use.
+**Download teaching PowerPoint** becomes available when every review is approved and technical checks pass. Each request checks the current lesson, source records, answer verification, review decisions and the exact generated slide parts. A content, image or slide change requires a fresh review. The exported copy preserves the approved slide content and marks it `READY`. The in-browser preview uses the PowerPoint's text, positions and image, while PowerPoint applies its own font rendering.
+
+Decisions persist on the local machine in `logs/studio-reviews.sqlite3` under the reviewer's self-entered name or ID. Studio is a localhost workspace without separate school user accounts. The previous manual approval file and inbound model or file status cannot issue a teaching copy. CLI and MCP lesson generation produce marked draft courseware for review. If you edit the downloaded file in an external editor, review that changed copy before teaching.
 
 ## Cloud and replay
 
