@@ -33,7 +33,7 @@ Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng lu�
 | Phase 3C | Đã bổ sung tám bài Toán và kiểm tra sáu chủ đề Live AI mới. Tập nghiệm bất phương trình được chấm theo tập hợp. Nghiệm thu sư phạm độc lập ở Phase 4. |
 | Phase 3D | Bổ sung chín bài khoa học có chấm quiz và xuất tài liệu. Đối chiếu mã nguồn theo từng môn. |
 | Phase 4 | Chạy benchmark có đối chứng về đáp án, liên kết chương trình và thời gian tạo bản nháp. Đánh giá thời gian chỉnh sửa với giáo viên ở đợt thử riêng. |
-| Phase 5 | Đã chuẩn bị bộ pilot giáo viên, proposal PowerPoint tiếng Anh 14 slide và kịch bản demo 3:30. Còn chạy pilot, xác nhận thông tin đội và quay video. |
+| Phase 5 | Đã chuẩn bị kit pilot, proposal PowerPoint tiếng Anh 14 slide và video demo có phụ đề tiếng Anh. Còn chạy pilot và xác nhận thông tin đội. |
 | Duyệt bài trong Studio | Giáo viên duyệt riêng tổng quan, hoạt động, hình minh hoạ, mục tiêu, câu hỏi và từng slide. Chỉ bản được duyệt đủ mới mở tải PowerPoint dùng để dạy. |
 
 Các mục P0 bên dưới ghi thiết kế ban đầu cho bài phương trình bậc hai. Các mốc mới ở trên cập nhật thứ tự triển khai.
@@ -421,7 +421,7 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 | **22–24/12** | Tích hợp UI với REPLAY, lịch sử sửa và thao tác LIVE chủ động | Quiz, đồ thị tương tác, lớp Foundation và Extended | **G2:** kiểm tra trọn luồng trên giao diện, báo riêng offline và LIVE |
 | **25–26/12** | Khóa prompt, gold, model, tách held-out | Review chéo và video dự phòng | **G3:** freeze P0 trước đo chính thức |
 | **27–29/12** | Benchmark A/B/C theo quota đo được | Proposal và pilot giáo viên nếu được | **G4:** báo n/N, lỗi và giới hạn |
-| **30–31/12** | Kiểm proposal và demo trên thiết bị ghi hình | Proposal và kịch bản đã có. Xác nhận thông tin đội, quay video và kiểm tra link chia sẻ | **G5:** hồ sơ có thể nộp hoàn chỉnh |
+| **30–31/12** | Kiểm proposal, video và khả năng mở link chia sẻ | Proposal và video đã có. Còn xác nhận thông tin đội và mã đăng ký | **G5:** hồ sơ có thể nộp hoàn chỉnh |
 | **01–02/01** | End-to-end rehearsal, export raw artifacts | Nộp trước hạn nội bộ **02/01**, kiểm link incognito/email/application no. | **G6:** đã gửi và lưu bằng chứng gửi |
 | **03/01** | Buffer hỗ trợ nộp, không thêm tính năng | Kiểm tra tiếp nhận nếu có | Deadline BTC |
 
@@ -529,11 +529,11 @@ verilesson/
 
 [PowerPoint chỉnh sửa được](competition/phase5/VeriLesson-Pitch.pptx) gồm vấn đề đối chiếu đáp án, quy trình giáo viên, bốn MCP server, nguồn EDB LO 1.5, ca sửa lỗi có chủ đích, minh hoạ đồ thị, benchmark, thời gian, quy tắc duyệt và pilot. Ghi chú trình bày nêu nguồn cùng giới hạn của các số đo. Slide cuối có chỗ để điền tên và mã đăng ký sau khi đội xác nhận. Xem [nguồn và tài nguyên sử dụng](competition/phase5/resources.md).
 
-### Video 3 phút 30 (độ dài **đề xuất nội bộ**, không gán là quy định BTC)
+### Video demo tiếng Anh
 
-[Kịch bản tiếng Anh](competition/phase5/demo-script.md) có lời thoại, mốc thời gian, các thao tác theo nhãn hiện tại và file dự phòng. Demo chính dùng mẫu offline với câu giữa bài được chèn sai có chủ đích. CLI trong môi trường Conda `verilesson` xác nhận số sai −7 được sửa thành 25, xuất 12 slide và giữ trạng thái `DRAFT_WITH_WARNINGS`.
+[Video demo](competition/phase5/VeriLesson-Competition-Demo.mp4) dài 3 phút 34 giây, ghi lại hai lượt Studio chạy trong Conda `verilesson`. Lượt chèn sai có chủ đích xác minh và sửa −7 thành 25, chấm quiz đúng và giữ khoá xuất. Lượt sạch dùng danh tính người duyệt giả lập, ghi từng phê duyệt cho 17 mục nội dung và 12 slide, rồi tải PowerPoint `READY`. Yêu cầu sửa slide cuối khoá lại lần tải tiếp theo. [Lời dẫn và mốc thời gian](competition/phase5/demo-script.md) và [phụ đề tiếng Anh](competition/phase5/VeriLesson-Competition-Demo.en.srt) đi cùng video.
 
-**Trạng thái G5.** Bộ tài liệu đã có. Còn điền thông tin đội, quay và kiểm tra link video. Kit pilot có thể dùng độc lập với việc quay. Đối chiếu yêu cầu nộp ở [thông báo công khai của Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) và hướng dẫn dành cho đội đã đăng ký. Lượt pytest Phase 5 trong Conda qua 195/195.
+**Trạng thái G5.** Bộ tài liệu và video đã có. Còn điền thông tin đội, mã đăng ký và xác nhận quyền phát của liên kết dùng để nộp. Kit pilot có thể dùng độc lập với việc quay. Đối chiếu yêu cầu nộp ở [thông báo công khai của Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) và hướng dẫn dành cho đội đã đăng ký. Lượt pytest Phase 5 trong Conda qua 195/195.
 
 **Nguyên tắc video:** phản hồi chạy thật; nếu chỉnh thời gian hoặc dùng replay phải ghi. Không tự tạo số liệu “95%, 90s, 0.15$” rồi nói đã đạt. Đóng góp chính là kiểm chứng nguồn + solver + workflow có thể dùng, không phải chuyện có nhiều model miễn phí.
 

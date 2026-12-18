@@ -1,0 +1,145 @@
+1
+00:00:00,520 --> 00:00:06,054
+VeriLesson helps Hong Kong teachers prepare lessons they can verify before class.
+
+2
+00:00:08,520 --> 00:00:11,144
+This is the teacher’s workspace.
+
+3
+00:00:11,204 --> 00:00:18,104
+The sample combines a timed lesson, curriculum links, practice questions and editable teaching
+slides.
+
+4
+00:00:19,440 --> 00:00:24,930
+I choose quadratic equations for a mixed-ability class and a forty-five-minute lesson.
+
+5
+00:00:24,990 --> 00:00:31,489
+I turn on the offline error injection to show how VeriLesson verifies an answer and controls
+release.
+
+6
+00:00:36,440 --> 00:00:43,020
+The midpoint question asks for the discriminant of two x squared minus three x minus two equals
+zero.
+
+7
+00:00:43,080 --> 00:00:50,914
+The inserted key is minus seven. The solver computes twenty-five, repairs the key and verifies
+it again.
+
+8
+00:00:53,440 --> 00:00:59,535
+The curriculum map links the question to Hong Kong’s Education Bureau objective one point five.
+
+9
+00:00:59,594 --> 00:01:02,174
+The link opens the official guide.
+
+10
+00:01:03,520 --> 00:01:06,810
+In the quiz, I choose twenty-five.
+
+11
+00:01:06,870 --> 00:01:12,059
+VeriLesson marks the answer correct and shows how the discriminant was calculated.
+
+12
+00:01:13,520 --> 00:01:17,494
+The repaired answer does not clear the injected-error warning.
+
+13
+00:01:17,554 --> 00:01:23,509
+Teacher review flags the sample, and Studio keeps the classroom PowerPoint locked.
+
+14
+00:01:25,520 --> 00:01:31,764
+For the release demonstration, I create a separate offline lesson with injection switched off.
+
+15
+00:01:31,824 --> 00:01:36,704
+This clean version still needs review before I can download a teaching copy.
+
+16
+00:01:38,040 --> 00:01:42,004
+In Teacher review I enter a demonstration reviewer name.
+
+17
+00:01:42,064 --> 00:01:50,674
+I inspect the wording, answer, reasoning, feedback and source for each assessment, as well as
+the lesson activities and illustration.
+
+18
+00:01:53,040 --> 00:01:57,974
+Studio records individual decisions across seventeen content items.
+
+19
+00:01:58,034 --> 00:02:04,274
+These are synthetic approvals for the demonstration. Classroom export is still locked.
+
+20
+00:02:05,640 --> 00:02:09,944
+Next I open Slides to inspect the layout and presenter notes.
+
+21
+00:02:10,004 --> 00:02:14,009
+I review the opening slide and learning objectives separately.
+
+22
+00:02:14,069 --> 00:02:17,079
+Every slide has its own review decision.
+
+23
+00:02:22,640 --> 00:02:28,034
+For the worked example, I compare the question with the reasoning shown on the slide.
+
+24
+00:02:28,094 --> 00:02:30,969
+I continue through the deck and its notes.
+
+25
+00:02:31,029 --> 00:02:36,243
+At eleven of twelve slide approvals, classroom export is still locked.
+
+26
+00:02:39,640 --> 00:02:43,660
+I approve the final slide and open Export materials.
+
+27
+00:02:43,720 --> 00:02:46,839
+I click Download teaching PowerPoint.
+
+28
+00:02:46,899 --> 00:02:51,678
+Studio rechecks the current version and approvals before issuing the file.
+
+29
+00:02:54,640 --> 00:02:57,934
+This is the downloaded editable PowerPoint.
+
+30
+00:02:57,995 --> 00:03:02,699
+It contains twelve slides, the presenter notes and a Ready label.
+
+31
+00:03:02,759 --> 00:03:06,744
+These synthetic approvals demonstrate the release workflow.
+
+32
+00:03:08,640 --> 00:03:14,810
+When I request a change to the final slide, Studio locks the next classroom download.
+
+33
+00:03:14,870 --> 00:03:17,969
+Any changed version needs a fresh review.
+
+34
+00:03:19,640 --> 00:03:28,830
+On twelve fixed briefs, VeriLesson matched eighty-four of eighty-four answer keys and one
+hundred and twenty of one hundred and twenty curriculum links.
+
+35
+00:03:28,890 --> 00:03:33,399
+The next step is to measure preparation time and errors with teachers.

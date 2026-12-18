@@ -4,13 +4,14 @@
 |---|---|
 | [Teacher pilot](pilot/README.md) | Run a paired comparison against a general AI workflow. Use the two task cards, CSV templates and analysis script. |
 | [VeriLesson pitch](VeriLesson-Pitch.pptx) | Editable English proposal with 14 slides, presenter notes and evidence references. |
-| [English demo script](demo-script.md) | Record a 3:30 walkthrough from the offline repair to the benchmark and pilot. |
+| [English demo video](VeriLesson-Competition-Demo.mp4) | Studio walkthrough of lesson generation, error repair, individual teacher-review decisions and the READY PowerPoint download. |
+| [English script](demo-script.md) and [captions](VeriLesson-Competition-Demo.en.srt) | Narration, timecodes and replay details. |
 | [Resource disclosures](resources.md) | Sources, AI-assisted artwork, live dependencies and boundaries of the available evidence. |
 
 ## Before submission
 
 - Confirm contributor names and the application reference. Replace the bracketed fields on slide 14 and confirm the roles.
-- Record the demo in the English Studio. Open and play the share link as a signed-out viewer.
+- Use the video in the submission and check that the intended audience can open the shared copy. The recorded approvals are synthetic and the pilot remains pending.
 - Check the submission instructions and any registration email. The [organiser’s public notice](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) lists an English or Chinese PowerPoint proposal and a demo video with a shareable link.
 - Keep teacher records private. If a pilot takes place before submission, add only approved, anonymised aggregate results and the number of teachers in each analysis.
 

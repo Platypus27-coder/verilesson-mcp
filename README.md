@@ -52,7 +52,7 @@ Run `python -m eval.stress` offline. Use `python -m eval.benchmark --live --id p
 
 ## Phase 5 teacher pilot and competition materials
 
-Use the [teacher pilot kit](competition/phase5/pilot/README.md) to measure time and errors when preparing a lesson with VeriLesson and with a general AI tool. The [competition package](competition/phase5/README.md) also contains the English PowerPoint pitch, a timed demo script and resource disclosures.
+Use the [teacher pilot kit](competition/phase5/pilot/README.md) to measure time and errors when preparing a lesson with VeriLesson and with a general AI tool. The [competition package](competition/phase5/README.md) contains the English pitch, recorded Studio demo, captions and resource disclosures.
 
 ## Reproduce a repair
 
