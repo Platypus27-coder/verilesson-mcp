@@ -44,6 +44,12 @@ The [Phase 3A review](docs/review_phase3a.md) covers the teacher workflow, four 
 - [Slides](artifacts/example_slides.pptx) include editable text, a replaceable graph, teacher notes and source links. Presenter notes contain the quiz keys. Share a projection or stripped copy with students.
 - [Trace](artifacts/run.json) includes tool names, elapsed times, model usage, layout checks, warnings and per-question recovery steps.
 
+## Reproduce the Phase 4 benchmark
+
+The [Phase 4 report](docs/review_phase4.md) compares a one-shot AI, AI with curriculum retrieval hints, and VeriLesson's local verification and assembly using fixed assessment tasks. It reports exact numerical answers, curriculum references and measured draft times.
+
+Run `python -m eval.stress` offline. Use `python -m eval.benchmark --live --id phase4-repeat` to opt in to the configured free model. Raw results stay in the ignored `eval/results/` directory.
+
 ## Reproduce a repair
 
 ```powershell

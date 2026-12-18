@@ -32,7 +32,7 @@ Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng lu�
 | Phase 3B | Dùng chung bốn MCP cho nhiều chủ đề và hai môn tạo bài. Đối chiếu nguồn theo từng chương trình và gắn bộ xác minh theo dạng bài. |
 | Phase 3C | Đã bổ sung tám bài Toán và kiểm tra sáu chủ đề Live AI mới. Tập nghiệm bất phương trình được chấm theo tập hợp. Nghiệm thu sư phạm độc lập ở Phase 4. |
 | Phase 3D | Bổ sung chín bài khoa học có chấm quiz và xuất tài liệu. Đối chiếu mã nguồn theo từng môn. |
-| Phase 4 | Đánh giá hiệu quả với giáo viên và benchmark giữ riêng, đo thời gian soạn, lỗi còn sót và mức độ phù hợp chương trình. |
+| Phase 4 | Chạy benchmark có đối chứng về đáp án, liên kết chương trình và thời gian tạo bản nháp. Đánh giá thời gian chỉnh sửa với giáo viên ở đợt thử riêng. |
 | Phase 5 | Nghiệm thu thiết bị demo và chuẩn bị hồ sơ tiếng Anh. |
 
 Các mục P0 bên dưới ghi thiết kế ban đầu cho bài phương trình bậc hai. Các mốc mới ở trên cập nhật thứ tự triển khai.
@@ -354,6 +354,8 @@ Studio mở sẵn bài phương trình bậc hai để dùng thử. Từ Phase 3
 
 ## 7. Benchmark cho bài thi và paper-friendly evidence
 
+**Triển khai Phase 4.** Bộ đối chứng gồm 12 đề thuộc sáu chủ đề của Toán, Vật lý, Hóa học và Sinh học. A/B chạy cùng model miễn phí và bộ đáp án chuẩn. C ghép cặp với B, dùng quy tắc VeriLesson để dựng và kiểm lại bài từ dữ kiện đã giao. Kết quả thời gian của C gồm thời gian tạo nháp ở B và bước làm việc cục bộ. Thời gian xuất PowerPoint báo riêng. Độ bám chương trình được đo qua mười liên kết đích trên mỗi đề. Thời gian giáo viên chỉnh sửa và duyệt chưa đo. Trên 12 đề, A/B/C đạt 72/84, 78/84 và 84/84 đáp án chính xác, cùng 107/120, 120/120 và 120/120 liên kết khớp. A có một phản hồi không đọc được dưới dạng JSON. Phép đo thời gian ghép cặp chưa cho thấy C nhanh hơn A. Xem [phương pháp và kết quả Phase 4](docs/review_phase4.md).
+
 ### 7.1. Nguyên tắc nghiên cứu
 
 So sánh **A/B/C** cùng model **được pin**, prompt constraints tương đương, cùng curriculum brief, cùng data và output target; có output schema audit giống nhau. **Không trộn Gemini cho C và Groq cho A** rồi kết luận verifier tốt hơn. Ghi exact prompt, model ID, ngày chạy, temperature/settings nếu provider hỗ trợ, token, mode, retries, latency và failure rate. Cache của debug không tính vào live generation latency benchmark.
@@ -430,7 +432,7 @@ Ngày 17/12/2026, chạy toàn bộ pytest trên Windows đạt **88/88** trong 
 - [x] Có kiểm thử giới hạn sửa, đáp án trùng, mẫu thay thế, phiên bản proof và chặn duyệt ca chèn lỗi.
 - [x] PPTX có hộp văn bản và picture placeholder. Bản sao REPLAY đã được sửa chữ, lưu và mở lại trong PowerPoint.
 - [ ] Logs ghi MCP invocation, token/quota, verifier outcome; không log API secret/PII.
-- [ ] Baseline A/B/C có same model, same evaluation set, có raw output và failure samples.
+- [x] Đã chạy đối chứng A/B/C trên cùng bộ đề và model cố định. Lưu phản hồi đọc được và mẫu thất bại cục bộ. Công bố số liệu và ghi rõ thời gian giáo viên chưa được đo.
 - [ ] Proposal PPT + demo video + application number + disclosure đầy đủ.
 - [ ] Có thể dựng lại từ README và `.env.example`; `requirements.lock`/`uv.lock` được commit.
 
