@@ -21,6 +21,8 @@ from curriculum.gate import evaluate_bundle
 from courseware.layout_audit import audit_pptx_layout
 from schemas.lesson import LessonBundle
 from schemas.evidence import VerificationGateStatus as Status
+from topics.registry import DEFAULT_ID, TOPICS, topic_for_brief
+from topics.visuals import VISUALS
 
 
 def render_parabola_png(
@@ -69,6 +71,33 @@ def render_parabola_png(
 INK, PAPER, TEAL, MUTED = "112D41", "F7FAF9", "007968", "435D6D"
 
 
+def render_topic_png(output_path: Path, topic_id: str) -> Path:
+    topic = TOPICS[topic_id]
+    title, x_label, y_label, style, series = VISUALS[topic.visual]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=180)
+    try:
+        for index, (label, points) in enumerate(series.items()):
+            x, y = zip(*points)
+            if style == "bars":
+                ax.bar(np.arange(len(x)) + index * .33, y, width=.31, label=label)
+                ax.set_xticks(np.arange(len(x)) + .165, x)
+            elif style == "points":
+                ax.scatter(x, y, label=label)
+            else:
+                ax.plot(x, y, linewidth=2.2, label=label)
+        if style == "equal":
+            ax.set_aspect("equal")
+        ax.grid(alpha=.24)
+        ax.set(title=title, xlabel=x_label, ylabel=y_label)
+        ax.legend()
+        fig.tight_layout()
+        fig.savefig(output_path)
+    finally:
+        plt.close(fig)
+    return output_path
+
+
 def _text(slide, text, x, y, w, h, size=19, color=INK, bold=False, url=None):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = box.text_frame
@@ -91,6 +120,7 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13+1/3), Inches(7.5)
     bp = bundle.blueprint
+    topic = topic_for_brief(bundle.brief)
     rows = {row.item_id: row for row in bundle.mapping_table}
     events = {event.item_id: event for event in bundle.recovery}
 
@@ -113,7 +143,7 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
         _text(slide, f"{len(prs.slides):02d}", 12.03, 6.89, .5, .28, 12, accent, True)
         return slide
 
-    slide = page("Hong Kong   /   Senior Secondary Mathematics", bp.lesson_title, cover=True)
+    slide = page(f"Hong Kong   /   Senior Secondary {topic.subject}", bp.lesson_title, cover=True)
     _text(slide, bundle.brief.learning_unit, .72, 3.95, 11.8, .68, 23, "FFFFFF")
     _text(slide, f"{bp.duration_mins} minutes     /     {bundle.brief.class_level}     /     Compulsory Part",
           .72, 4.84, 11.8, .52, 17, "76E4CB")
@@ -172,17 +202,20 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
                 question(item)
 
     diagnostic("Pre-test")
-    slide = page("Graphical method    /    LO 1.3 and 1.5", "Where does the curve meet the x-axis?", graph=True)
+    quadratic = topic.id == DEFAULT_ID
+    slide = page("Graphical method    /    LO 1.3 and 1.5" if quadratic else "Subject explorer",
+                 "Where does the curve meet the x-axis?" if quadratic else VISUALS[topic.visual][0], graph=True)
     pic = next(iter(slide.placeholders)).insert_picture(str(image))
     iw, ih = pic.image.size
     scale = min(7.05/iw, 4.75/ih)
     pic.width, pic.height = Inches(iw*scale), Inches(ih*scale)
     pic.left, pic.top = Inches(.64), Inches(1.85 + (4.75-ih*scale)/2)
     pic.crop_left = pic.crop_right = pic.crop_top = pic.crop_bottom = 0
-    _text(slide, "Δ = b² − 4ac", 8.15, 2.2, 4.5, .74, 27, TEAL, True)
-    _text(slide, "Count the x-intercepts. How does the sign of Δ predict the number of real roots?",
+    _text(slide, "Δ = b² − 4ac" if quadratic else "Compare the cases", 8.15, 2.2, 4.5, .74, 27, TEAL, True)
+    _text(slide, ("Count the x-intercepts. How does the sign of Δ predict the number of real roots?"
+                  if quadratic else topic.concept),
           8.15, 3.1, 4.5, 2.24, 21)
-    _text(slide, "What changes when Δ = 0?", 8.15, 5.52, 4.5, .87, 17, MUTED)
+    _text(slide, "What changes when Δ = 0?" if quadratic else topic.explore, 8.15, 5.52, 4.5, .87, 17, MUTED)
     for item in bundle.worked_examples:
         question(item)
     diagnostic("Mid-test")
@@ -191,7 +224,7 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
     diagnostic("Post-test")
 
     for start in range(0, len(bundle.mapping_table), 5):
-        slide = page("Teacher reference    /    EDB, November 2026", "Curriculum mapping")
+        slide = page(f"Teacher reference    /    EDB, {topic.version}", "Curriculum mapping")
         for i, row in enumerate(bundle.mapping_table[start:start+5]):
             y = 1.9 + .95*i
             _text(slide, row.item_id, .72, y, 2.48, .8, 15, INK, True)

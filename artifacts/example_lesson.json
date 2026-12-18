@@ -16,7 +16,7 @@
     "differentiation_focus": "Provide 3-tier practice and 3-stage diagnostic checks."
   },
   "release_status": "DRAFT_WITH_WARNINGS",
-  "review_digest": "c5643abf0518759d33d3b60cccc56e3418f016d03fbebedd08a0ccd9b536b896",
+  "review_digest": "8a815c0ecc1a76e2ffb3c61c0e93516f5ef1c5dd8fe1192c2d38be4ae9e0ecb3",
   "mode_label": "MOCK",
   "warnings": [
     "Teacher review pending for item content and curriculum links.",
@@ -177,8 +177,8 @@
         "phase": "Hook / Pre-test",
         "title": "Quick Root-Count Diagnostic",
         "duration_mins": 5,
-        "teacher_actions": "Administer Pre-test item checking prior solving readiness.",
-        "student_actions": "Solve and submit Pre-test MCQ.",
+        "teacher_actions": "Ask learners to factor the equation in the pre-test. Check whether they reverse the signs when reading the roots.",
+        "student_actions": "Choose a root pair and explain how the factors give both roots.",
         "objective_ids": [
           "OBJ-1"
         ]
@@ -186,27 +186,29 @@
       {
         "phase": "Direct Instruction",
         "title": "From Quadratic Formula to Discriminant",
-        "duration_mins": 12,
-        "teacher_actions": "Derive why the sign of b^2 - 4ac inside sqrt(b^2 - 4ac) governs real roots and connect to parabola x-intercepts.",
+        "duration_mins": 11,
+        "teacher_actions": "Substitute a, b and c into the quadratic formula. Compare the sign of Δ with the x-intercepts in Graph explorer.",
         "student_actions": "Compare parabolas with 2, 1, and 0 x-intercepts.",
         "objective_ids": [
+          "OBJ-1",
           "OBJ-2"
         ]
       },
       {
         "phase": "Guided Practice",
         "title": "Worked Examples & Mid-check",
-        "duration_mins": 10,
-        "teacher_actions": "Use one worked example and run the mid-test to check sign errors.",
+        "duration_mins": 9,
+        "teacher_actions": "Model the repeated root with the quadratic formula. Use the mid-test to check the signs of b² and −4ac.",
         "student_actions": "Compute Delta and classify nature of roots.",
         "objective_ids": [
+          "OBJ-1",
           "OBJ-2"
         ]
       },
       {
         "phase": "Tiered Practice",
         "title": "3-Tier Differentiated Problem Set",
-        "duration_mins": 13,
+        "duration_mins": 15,
         "teacher_actions": "Assign Basic, Intermediate, and Advanced tasks based on mid-check readiness.",
         "student_actions": "Work through assigned tier independently or in pairs.",
         "objective_ids": [
@@ -219,8 +221,8 @@
         "phase": "Post-test & Wrap-up",
         "title": "Exit Diagnostic & Summary",
         "duration_mins": 5,
-        "teacher_actions": "Run the post-test and compare k = 6 with k = −6.",
-        "student_actions": "Complete Post-test and self-check.",
+        "teacher_actions": "Ask learners to justify both parameter values before revealing the exit ticket solution.",
+        "student_actions": "Submit both values of k, then substitute them back into the discriminant.",
         "objective_ids": [
           "OBJ-3"
         ]
@@ -238,10 +240,12 @@
       "diagnostic_purpose": null,
       "misconception_targeted": null,
       "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_4",
         "EDB_202611_CP_U1_LO1_5"
       ],
-      "question_text": "Determine the nature of the roots of 2x² − 4x + 2 = 0 without solving.",
+      "question_text": "Classify the roots of 2x² − 4x + 2 = 0. Check with the quadratic formula.",
       "objective_ids": [
+        "OBJ-1",
         "OBJ-2"
       ],
       "parameters": {
@@ -251,12 +255,12 @@
       },
       "options": null,
       "proposed_answer": "One repeated real root",
-      "step_by_step_solution": "Δ = (−4)² − 4 × 2 × 2 = 16 − 16 = 0. The two signs in the quadratic formula give the same value, so the equation has one repeated real root.",
+      "step_by_step_solution": "Δ = (−4)² − 4 × 2 × 2 = 0. Substituting gives x = (4 ± √0) / 4 = 1. Both signs give the same root, so there is one repeated real root.",
       "feedback_correct": "Correct: Delta = 0 implies one repeated real root.",
       "feedback_incorrect": "Recheck (-4)^2 = +16 before subtracting 4ac.",
       "verification": {
         "status": "COMPUTATION_PASS",
-        "item_digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e",
+        "item_digest": "787e1c1edb46982a338ff4dda99d75f030e5cf436a2fe22ae23370c717791eb4",
         "solver_engine": "sympy_typed_dsl",
         "dsl_type": "quadratic_nature_of_roots",
         "computed_answer": "One repeated real root (Delta=0)",
@@ -584,11 +588,11 @@
           "answer": "One repeated real root",
           "options": null,
           "computed": "One repeated real root (Delta=0)",
-          "digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e",
+          "digest": "787e1c1edb46982a338ff4dda99d75f030e5cf436a2fe22ae23370c717791eb4",
           "reasons": []
         }
       ],
-      "final_digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e"
+      "final_digest": "787e1c1edb46982a338ff4dda99d75f030e5cf436a2fe22ae23370c717791eb4"
     },
     {
       "item_id": "EX-BASIC-01",
@@ -834,26 +838,31 @@
     {
       "item_id": "WE-01",
       "item_kind": "worked_example",
-      "item_label": "Determine the nature of the roots of 2x² − 4x + 2 = 0 without solving.",
+      "item_label": "Classify the roots of 2x² − 4x + 2 = 0. Check with the quadratic formula.",
       "evidence_ids": [
+        "EDB_202611_CP_U1_LO1_4",
         "EDB_202611_CP_U1_LO1_5"
       ],
       "official_labels": [
+        "1.4",
         "1.5"
       ],
       "source_urls": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf",
         "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf"
       ],
       "printed_pages": [
+        "1-2",
         "1-3"
       ],
       "provenance_status": "PROVENANCE_VALID",
       "computation_status": "COMPUTATION_PASS",
       "alignment_status": "ALIGNMENT_PENDING",
       "pdf_pages": [
+        6,
         6
       ],
-      "review_digest": "bb4268fc8ccf60b314ccbd416d3d5ba8b411413e361360d93db9bb2b41c6f8b2",
+      "review_digest": "36842b1903e742380795e490e17d9624a59cb12031a9d4c2f4ed4d0085fc75d7",
       "release_status": "DRAFT_WITH_WARNINGS"
     },
     {

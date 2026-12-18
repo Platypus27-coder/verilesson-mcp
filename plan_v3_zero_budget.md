@@ -18,6 +18,25 @@
 
 **Đã kiểm tra** bằng test offline, HTTP mô phỏng, MCP thật và PowerPoint trên Windows. Xem [hướng dẫn chạy](README.md), [kết quả workflow](artifacts/run.json), [bảng liên kết](artifacts/example_mapping.csv) và [bài mẫu](artifacts/example_slides.pptx). Báo cáo [review G0](docs/review_g0_plan_v3.md) mô tả phiên bản trước khi sửa.
 
+**Phase 3B.** Thư viện tiếng Anh có 57 chủ đề thuộc Toán, Vật lý, Hóa học, Sinh học, Tin học và Khoa học Trái Đất và Không gian. Có 10 chủ đề tạo được giáo án, quiz, bộ minh họa, bảng nguồn và PowerPoint qua đủ bốn MCP. Chín chủ đề mới dùng bộ bài ngoại tuyến với đáp án tính chính xác. Bài phương trình bậc hai tiếp tục hỗ trợ Live AI và Replay. Các mục còn lại có phần giải thích và câu hỏi tự kiểm tra. Phạm vi tại mốc này và hướng dẫn bổ sung nội dung nằm trong [review Phase 3B](docs/review_phase3b.md).
+
+**Phase 3C.** Có 18 chủ đề tạo được giáo án và quiz, trong đó 17 chủ đề Toán và một chủ đề Vật lý. Tám bài Toán mới bao gồm hàm số, đa thức, hệ đường thẳng–parabol, biến thiên tỉ lệ, bất phương trình, biến đổi đồ thị, định lý đường tròn và quỹ tích. Tổng thư viện có 57 chủ đề. Bộ lọc **Availability** cho phép tìm riêng bài hoàn chỉnh hoặc bài có Live AI.
+
+Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng luồng hai yêu cầu hiện có. Sáu chủ đề đã qua thử nghiệm thực tế dùng một yêu cầu để sinh các bộ số cho bảy câu hỏi. Chương trình, dạng đề, đồ thị và đáp án do bộ quy tắc cục bộ tạo và kiểm tra. Đầu vào sai miền hoặc câu không qua xác minh dừng luồng. Bản ghi đi kèm phiên bản prompt để có thể chạy lại ngoại tuyến. Kết quả vẫn chờ giáo viên duyệt. Xem [review Phase 3C](docs/review_phase3c.md).
+
+| Giai đoạn cập nhật | Đích kiểm chứng |
+|---|---|
+| Phase 3A | Kiểm thử luồng phương trình bậc hai từ giao diện đến tệp xuất. |
+| Phase 3B | Dùng chung bốn MCP cho nhiều chủ đề và hai môn tạo bài. Đối chiếu nguồn theo từng chương trình và gắn bộ xác minh theo dạng bài. |
+| Phase 3C | Đã bổ sung tám bài Toán và kiểm tra sáu chủ đề Live AI mới. Tập nghiệm bất phương trình được chấm theo tập hợp. Nghiệm thu sư phạm độc lập ở Phase 4. |
+| Phase 3D | Mở rộng thêm bài Vật lý và thẩm định khả năng tạo bài Hóa học, Sinh học. Bổ sung nguồn, kiểm tra đáp án và mô hình tương tác phù hợp. |
+| Phase 4 | Đánh giá hiệu quả với giáo viên và benchmark giữ riêng, đo thời gian soạn, lỗi còn sót và mức độ phù hợp chương trình. |
+| Phase 5 | Nghiệm thu thiết bị demo và chuẩn bị hồ sơ tiếng Anh. |
+
+Các mục P0 bên dưới ghi thiết kế ban đầu cho bài phương trình bậc hai. Các mốc mới ở trên cập nhật thứ tự triển khai.
+
+**Phase 3A ngày 18/12/2026.** Đã kiểm tra luồng giao diện tiếng Anh, tải 5 tệp, chấm quiz và đối chiếu các tiêu chí Scenario 13. Kiểm tra ngoại tuyến đạt 12/12 cấu hình và 288 lượt chọn. Đã chạy 4 bài LIVE gồm một bài phát hiện lỗi và ba bài theo hướng dẫn mới. Xem [báo cáo ba góc nhìn](docs/review_phase3a.md). Tất cả vẫn chờ giáo viên duyệt. Giai đoạn tiếp theo cần đánh giá với giáo viên và đo tác động trên tập riêng.
+
 **Pilot ngày 17/12/2026.** Đã chạy một bài với brief tổng hợp Mixed, 45 phút, mã `phase1-01`. Hai phản hồi HTTP 200 từ `nvidia/nemotron-3-ultra-550b-a55b:free` dùng tổng cộng 9.142 token. Thời gian hai yêu cầu lần lượt là 83,828 giây và 57,766 giây. Chi phí API do nhà cung cấp trả về là 0 USD cho cả hai. Bản ghi và sổ quota lưu cục bộ.
 
 | Lượt | Kết quả quan sát |
@@ -26,7 +45,7 @@
 | REPLAY sau cập nhật | Bộ đọc chấp nhận EX-BAS-01 sau khi kiểm tra hệ số. DG-PRE-01 bỏ lựa chọn lặp, còn 3 phương án và một đáp án đúng. 7/7 câu đạt kiểm tra toán, 12 slide, 10 dòng mapping, 0 yêu cầu LLM mới. |
 | MOCK có gắn nhãn thử nghiệm | Chèn đáp án −7 cho DIAG-MID-01. Solver sửa thành 25 và kiểm tra lại. Ca này luôn bị chặn READY. |
 
-**Còn cần chứng minh.** Tất cả bản trên vẫn là DRAFT_WITH_WARNINGS. Giáo viên cần xem lời giải, phần dạy trực tiếp và hướng dẫn thực hành, nhất là mức độ đánh giá LO 1.4 và đọc đồ thị. Chưa nghiệm thu UI Streamlit, đánh giá với giáo viên hay benchmark A/B/C. Loại pilot và các ca hồi quy khỏi tập đánh giá giữ riêng. Các KPI bên dưới vẫn là mục tiêu nội bộ.
+**Giới hạn khi kết thúc Phase 1.** Tất cả bản trên vẫn là DRAFT_WITH_WARNINGS. Giáo viên cần xem lời giải, phần dạy trực tiếp và hướng dẫn thực hành, nhất là mức độ đánh giá LO 1.4 và đọc đồ thị. Tại mốc này chưa nghiệm thu UI Streamlit, đánh giá với giáo viên hay benchmark A/B/C. Loại pilot và các ca hồi quy khỏi tập đánh giá giữ riêng. Các KPI bên dưới vẫn là mục tiêu nội bộ.
 
 ---
 
@@ -147,7 +166,7 @@ flowchart TD
 
 **Chế độ:** `LIVE_FREE`, `MOCK`, `REPLAY`. Không có `PAID_FALLBACK` trong prototype.
 
-- `MOCK` mặc định, dùng fixture cố định 45 phút. Thiếu bằng chứng hoặc thời lượng không khớp phải báo lỗi. Không dùng kết quả này để tuyên bố khả năng cá nhân hóa.
+- `MOCK` mặc định, dùng bài mẫu 45 phút và điều chỉnh được trong khoảng 40–60 phút với ba trình độ. Thiếu bằng chứng hoặc thời lượng không khớp phải báo lỗi. Không dùng kết quả này để tuyên bố khả năng cá nhân hóa.
 - `LIVE_FREE` bật tường minh, 1 model OpenRouter ghim trong YAML, có hậu tố `:free`. Hai lượt chính cho blueprint và assessment batch. Ghi mã run dùng chung vào `logs/quota.sqlite` trước mỗi yêu cầu. Tối đa 6 lượt và 24.576 token **đầu ra đã đặt trước** cho một run, chỉ một yêu cầu đang thực hiện trong cùng run. Lượt lỗi cũng chiếm quota. Chưa giới hạn tổng token đầu vào hay toàn tài khoản.
 - Dừng khi HTTP 402/403/429, timeout, model khác cấu hình, chi phí thiếu hoặc khác 0. Không tự retry hoặc chuyển sang provider khác trong bản hiện tại. Kiểm soát tài khoản và giá trước khi bật LIVE. Việc kiểm tra chi phí sau phản hồi không ngăn được một khoản phí đã phát sinh.
 - `REPLAY` phải khớp run, prompt, schema trong prompt và model. Ghi response khi bật `--record` với dữ liệu giả lập. Bản smoke test ngắn chỉ kiểm tra kết nối. Thiếu bản ghi bài học trả `REPLAY_UNAVAILABLE`. Chọn lại chế độ bằng tay để tránh trộn kết quả. Không đưa file ghi cá nhân lên repo.
@@ -315,7 +334,7 @@ Kiểm tra file tạm → READY hoặc DRAFT_WITH_WARNINGS. Thiếu ảnh hoặc
 
 **Cập nhật 18/12/2026.** Giao diện Streamlit dùng tiếng Anh cho giáo viên và ban giám khảo, đồng bộ với giáo án, bài tập và slide. Đây là lựa chọn của đội. Handbook trang 18 cho phép proposal bằng tiếng Anh hoặc tiếng Trung. Trang 20 yêu cầu slide thuyết trình chung kết bằng tiếng Anh. Chạy `python -m streamlit run app.py` trong Conda `verilesson`.
 
-Bản hiện tại mở bài mẫu ngoại tuyến. New lesson hỗ trợ Sample lesson, Replay và Live AI. Live AI cho chọn trình độ, thời lượng 40–60 phút, mục tiêu và chiến lược phân hóa trong phạm vi phương trình bậc hai một ẩn. Mục tiêu dài hạn cho biểu mẫu nằm bên dưới.
+Studio mở sẵn bài phương trình bậc hai để dùng thử. Từ Phase 3B, chọn chủ đề khác trong Knowledge library hoặc New lesson. New lesson hỗ trợ Sample lesson, Replay và Live AI tùy chủ đề. Bài mẫu điều chỉnh thời lượng và cách hướng dẫn. Replay dùng đầu vào gốc và kiểm tra lại bằng phiên bản hiện tại. Live AI cho chọn trình độ, thời lượng 40–60 phút và trọng tâm trong bảy chủ đề Toán. Các chủ đề dùng số sinh có cấu trúc giữ nguyên mục tiêu gắn nguồn trong bài. Mục tiêu dài hạn cho biểu mẫu nằm bên dưới.
 
 **Input form:** curriculum/version → chapter → class level (aggregate) → duration → learning goals → desired differentiation.
 

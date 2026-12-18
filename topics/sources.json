@@ -1,0 +1,13 @@
+{
+  "HK_EDB_SS_MATH_CP": {
+    "subject": "Mathematics",
+    "directory": "edb_202611",
+    "id_format": "EDB_202611_CP_U{unit}_LO{label}"
+  },
+  "HK_EDB_SS_PHYSICS": {
+    "subject": "Physics",
+    "directory": "edb_physics",
+    "id_format": "EDB_PHYSICS_{label}",
+    "aliases": {"Position and movement": "EDB_PHYSICS_FMa"}
+  }
+}

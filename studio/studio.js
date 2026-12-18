@@ -26,7 +26,7 @@ const math = value => esc(value).replace(/\^2(?!\d)/g,"²").replace(/\bDelta\b/g
 const modeName = name => name.startsWith("REPLAY") ? "Replay" : name==="MOCK" ? "Sample lesson" : "Live AI"
 const levelName = {Mixed:"Mixed ability",Foundation:"Foundation",Extended:"Extended"}
 const pages = {
-  plan:"Lesson plan", quiz:"Practice & quiz", graph:"Graph explorer",
+  plan:"Lesson plan", quiz:"Practice & quiz", graph:"Graph explorer", library:"Knowledge library",
   source:"Curriculum map", shield:"AI verification", download:"Export materials",
   plus:"New lesson", folder:"Recent lessons", help:"Quick guide",
 }
@@ -48,8 +48,6 @@ const illustration = `<svg class="art" viewBox="0 0 460 238" fill="none" aria-hi
   <path fill="#f9ae43" d="M79 32q1 15 15 16-14 1-15 16-1-15-15-16 14-1 15-16"/><path fill="#8170e6" d="M371 174q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13"/>
 </svg>`
 
-const tabs = ["Pre-test","Mid-test","Post-test"]
-const tiers = ["Basic","Intermediate","Advanced"]
 const actionLabel = {SOLVER_KEY:"Correct answer key",ORIGINAL:"Original",SHORT_ANSWER:"Switch to short answer",TEMPLATE:"Replace with template",INJECTED_TEST_CASE:"Injected test case",DEDUPLICATE_OPTIONS:"Remove duplicate choices"}
 const choices = ["A","B","C","D","E","F","G","H"]
 const passed = item => item.verification?.status === "COMPUTATION_PASS"
@@ -59,15 +57,21 @@ const panelTitle = (text,key) => `<h2>${icon(key,22)}${text}</h2>`
 
 export default function studio({parentElement,data,setTriggerValue}) {
   const host = parentElement.querySelector("#workspace")
-  const {lesson,report,response,version} = data
+  const {lesson,report,response,version,topic,catalog,comparison} = data
+  const quadratic = topic.id === "quadratics"
+  const pageLabel = key => key === "graph" && !quadratic ? "Subject explorer" : pages[key]
   const bp = lesson.blueprint
   const injected = lesson.recovery.some(e=>e.injected)
-  const quiz = [...lesson.diagnostics,...lesson.tiered_exercises]
+  const stageOrder = ["Pre-test","Mid-test","Post-test"]
+  const tierOrder = ["Basic","Intermediate","Advanced"]
+  const orderedBy = (key,order) => (left,right)=>order.indexOf(left[key])-order.indexOf(right[key])
+  const quiz = [...lesson.diagnostics].sort(orderedBy("diagnostic_stage",stageOrder))
+    .concat([...lesson.tiered_exercises].sort(orderedBy("tier",tierOrder)))
   const items = [...quiz,...lesson.worked_examples]
   const count = items.filter(passed).length
   const title = bp.lesson_title
   const state = host.ui ??= {page:"plan", version}
-  const reset = () => Object.assign(state,{version,page:"plan",idx:0,answers:{},coeff:[1,-2,-3],open:0,menu:false,form:null})
+  const reset = () => Object.assign(state,{version,page:"plan",idx:0,answers:{},coeff:[1,-2,-3],open:0,menu:false,form:null,caseIndex:0})
   if (state.idx === undefined || state.version!==version) reset()
   if (response.nonce && response.nonce!==state.last) {
     state.last=response.nonce
@@ -85,7 +89,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
   const question = item => math(item.question_text)
   const header = (heading,description) => `<div class="page-heading"><h1>${heading}</h1><p>${description}</p></div>`
-  const nav = key => button(pages[key],"go-"+key,key,state.page===key?"selected":"")
+  const nav = key => button(pageLabel(key),"go-"+key,key==="library"?"book":key,state.page===key?"selected":"")
   const mode = injected?"Repair demo":modeName(report.mode)
   const ready = lesson.release_status==="READY"
   function frame(content) {
@@ -95,7 +99,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
         <div class="brand">${logo}VeriLesson</div>
         ${button("New lesson","go-plus","plus","primary create")}
         <nav><small>Teaching</small>
-          ${["plan","quiz","graph"].map(nav).join("")}
+          ${["plan","quiz","graph","library"].map(nav).join("")}
           <div class="rule"></div><small>Review & export</small>
           ${["source","shield","download"].map(nav).join("")}
         </nav>
@@ -106,8 +110,8 @@ export default function studio({parentElement,data,setTriggerValue}) {
       </aside>
       <main>
         <header><button class="mobile" data-do="menu" aria-label="Menu">${icon("menu")}</button>
-        <div class="bread">${icon("book")}<span>Mathematics</span>${icon("right",15)}<strong>${pages[state.page]}</strong></div>
-        <div class="tools">${button("Download PowerPoint","file-0","download","primary")}</div></header>
+        <div class="bread">${icon("book")}<span>${esc(topic.subject)}</span>${icon("right",15)}<strong>${pageLabel(state.page)}</strong></div>
+        <div class="tools">${downloadLink("example_slides.pptx","Download PowerPoint","primary")}</div></header>
         <div class="body">${state.error?`<div role="alert" class="error">${esc(state.error)}</div>`:""}${content}</div>
       </main>
       ${state.busy?`<div class="loading" role="status"><div class="panel"><div class="spinner"></div><h3>${state.job==="grade"?"Checking your answer…":state.job==="switch"?"Opening lesson…":"Creating your lesson…"}</h3>${state.job==="generate"?`<p>Four MCP servers are preparing and verifying your materials. ${state.form?.mode==="LIVE_FREE"?"Live generation may take a few minutes.":""}</p>`:""}</div></div>`:""}
@@ -125,23 +129,24 @@ export default function studio({parentElement,data,setTriggerValue}) {
       const time=`${start}–${end} min`
       start=end
       const expanded=state.open===i
-      const destination=(activity.phase==="Direct Instruction"?"graph":"quiz")
+      const destination=(activity.phase==="Direct Instruction" || (!quadratic && activity.phase==="Guided Practice")?"graph":"quiz")
       return `<article class="phase tone${i%5} ${expanded?"open":""}">
         <button data-do="phase-${i}" aria-expanded="${expanded}"><span class="number">${String(i+1).padStart(2,"0")}</span>
         <b>${esc(heading)}</b><span class="time">${icon("clock",15)}${activity.duration_mins} min</span>${icon("down",16)}</button>
         ${expanded?`<div class="details">
           <div><strong>Teacher</strong><p>${math(teacher)}</p></div>
           <div><strong>Students</strong><p>${math(student)}</p></div>
-          <div class="between">${button(`${destination==="graph"?"Explore graph":activity.phase==="Tiered Practice"?"View exercises":"Open question"} ${icon("arrow",16)}`,"activity-"+i,null,"link")}<span>${time}</span></div>
+          <div class="between">${button(`${destination==="graph"?"Open explorer":activity.phase==="Tiered Practice"?"View exercises":"Open question"} ${icon("arrow",16)}`,"activity-"+i,null,"link")}${activity.phase==="Direct Instruction"?button("Worked example","worked",null,"link"):""}<span>${time}</span></div>
         </div>`:""}</article>`
     }).join("")
     return `<section class="hero">
-      ${illustration}<div class="hero-text">
-      <div class="eyebrow">${icon("cap",18)} SENIOR SECONDARY MATHS <i></i> HONG KONG</div>
+      ${quadratic?illustration:`<img class="topic-hero" src="${esc(data.visualUrl)}" alt="">`}<div class="hero-text">
+      <div class="eyebrow">${icon("cap",18)} SENIOR SECONDARY ${esc(topic.subject.toUpperCase())} <i></i> HONG KONG</div>
       <h1>${esc(title)}</h1>
       <div class="meta"><span>${icon("clock",17)}${bp.duration_mins} min</span><span>${icon("people",18)}${levelName[lesson.brief.class_level]}</span>
       <span>${icon("list",17)}${bp.activities.length} activities</span></div>
       </div></section>
+      ${lesson.warnings.filter(w=>!w.includes("pending")&&!w.includes("Injected test")).map(w=>`<p class="error">${esc(w)}</p>`).join("")}
       ${injected?'<p class="error">This demo includes a deliberately incorrect answer to illustrate automatic repair.</p>':""}
       <div class="columns">
         <section><div class="panel timeline">${panelTitle("Lesson timeline","list")}${schedule}</div>
@@ -165,13 +170,13 @@ export default function studio({parentElement,data,setTriggerValue}) {
     const item=quiz[idx]
     const res=state.answers[idx]
     const answered=Object.values(state.answers).filter(r=>r.graded)
-    const label=i=>i<lesson.diagnostics.length?tabs[["Pre-test","Mid-test","Post-test"].indexOf(quiz[i].diagnostic_stage)]:tiers[["Basic","Intermediate","Advanced"].indexOf(quiz[i].tier)]
+    const label=i=>quiz[i].diagnostic_stage || quiz[i].tier || "Needs review"
     const options=item.options?.map((opt,i)=>`<label class="option">
       <input type="radio" name="answer" value="${choices[i]}" required ${res?.value===choices[i]?"checked":""}>
       <b>${choices[i]}</b>${math(opt)}</label>`).join("")
     const questionBox=`<form id="answer">
       <small>${label(idx)} · ${esc(item.item_id)}</small><h3>${question(item)}</h3>
-      ${options || `<label>Enter your answer<input required name="answer" maxlength="300" value="${esc(res?.value)}" placeholder="${item.item_type==="quadratic_solve_roots"?"e.g. 1, 2":item.item_type==="quadratic_parameter_root_count"?"e.g. k = 1 or k = 2":"Your answer"}"></label>`}
+      ${options || `<label>Enter your answer<input required name="answer" maxlength="300" value="${esc(res?.value)}" placeholder="${item.item_type==="quadratic_solve_roots"?"e.g. 1, 2":item.item_type==="quadratic_parameter_root_count"?"e.g. k = 1 or k = 2":item.parameters?.skill?.includes("interval")||["quadratic_inside","quadratic_outside"].includes(item.parameters?.skill)?"e.g. x > 1 and x <= 4":"Your answer"}"></label>`}
       <div class="actions"><button type="submit" class="primary">${icon("check")}Check answer</button>
       ${button("Try again","retry","reset","outline")}</div>
       ${res?`<div role="status" class="feedback ${res.is_correct?"correct":""}"><b>${res.graded?(res.is_correct?"Correct!":"Try again"):"Check the answer format"}</b><p>${math(res.feedback)}</p></div>`:""}
@@ -183,13 +188,13 @@ export default function studio({parentElement,data,setTriggerValue}) {
         <div class="between">${button("Previous","prev",null,"outline")}${button(`Next question ${icon("arrow",16)}`,"next",null,"link")}</div>
       </div><div class="panel pick">${quiz.map((q,i)=>`${i===0?"<small>Diagnostics</small>":i===lesson.diagnostics.length?"<small>Practice</small>":""}
         ${button(label(i),"pick-"+i,state.answers[i]?.is_correct?"circle":"quiz",idx===i?"selected":"")}`).join("")}</div></div>
-      <section class="panel">${panelTitle("Worked example","book")}
+      <section class="panel" id="worked-example" tabindex="-1">${panelTitle("Worked example","book")}
       ${lesson.worked_examples.map(ex=>passed(ex)?`<strong>${question(ex)}</strong><p>${math(ex.step_by_step_solution)}</p>`:"Awaiting review").join("")}</section>`
   }
 
   function evidence(){
     const records = new Map(lesson.evidence_records.map(r=>[r.evidence_id,r]))
-    return header("Curriculum map","Hong Kong Senior Secondary Mathematics · Compulsory Part · November 2026 update")+
+    return header("Curriculum map",`Hong Kong Senior Secondary ${esc(topic.subject)} · ${esc(lesson.brief.curriculum_version)}`)+
       `<section class="panel">${lesson.mapping_table.map(row=>`<details>
         <summary><small>${esc(row.item_id)} · ${row.official_labels.map(l=>"LO "+esc(l)).join(", ")}</small>${math(row.item_label)}</summary>
         ${tag(row.provenance_status==="PROVENANCE_VALID"?"Source verified":"Check source")}
@@ -197,7 +202,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
         ${row.evidence_ids.map(id=>{
           const r=records.get(id)
           if(!r || !r.source_url.startsWith("https://www.edb.gov.hk/"))return "<p>An EDB source is missing.</p>"
-          return `<blockquote>${esc(r.quote_excerpt)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(r.source_url)}#page=${r.pdf_page}">EDB · LO ${esc(r.official_label)} · p. ${esc(r.printed_page)} (PDF ${r.pdf_page}) ${icon("send",15)}</a></blockquote>`
+          return `<blockquote>${esc(r.quote_excerpt || r.official_objective_summary)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(r.source_url)}#page=${r.pdf_page}">EDB · LO ${esc(r.official_label)} · p. ${esc(r.printed_page)} (PDF ${r.pdf_page}) ${icon("send",15)}</a></blockquote>`
         }).join("")}</details>`).join("")}</section>`
   }
 
@@ -220,6 +225,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
       <section class="panel">${panelTitle("Agent activity","list")}
       <p>${esc(report.mode)} · ${esc(report.run_id)} · ${usage.calls??"—"} AI calls · ${usage.total_tokens??"—"} tokens · ${usage.cost_usd??"—"} USD</p>
       ${lesson.warnings.map(w=>`<p>${esc(w)}</p>`).join("")}
+      ${(report.metadata_corrections || []).map(c=>`<p>${esc(c.item_id)} · Removed inapplicable labels (${esc(Object.values(c.removed).join(", "))}) before verification.</p>`).join("")}
       <details><summary>${report.trace.length} MCP tool calls</summary>
       ${report.trace.map(t=>`<div class="between trace"><span>${esc(t.server)} / ${esc(t.tool)}</span>${t.ms} ms</div>`).join("")}</details></section>`
   }
@@ -254,6 +260,10 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
 
   function graph(){
+    if (!quadratic) return header("Subject explorer",esc(topic.explore))+
+      `<div class="columns"><section class="panel"><img class="subject-visual" src="${esc(data.visualUrl)}" alt="${esc(topic.title)} comparison chart"></section>
+      <section class="panel"><h2>Compare cases</h2><div class="actions">${comparison.map(([label],i)=>button(esc(label),"case-"+i,null,i===state.caseIndex?"selected":"outline")).join("")}</div>
+      <p role="status">${esc(comparison[state.caseIndex]?.[1])}</p></section></div>`
     return header("Graph explorer","Move the sliders to see where the parabola crosses the x-axis. Values are rounded to three decimal places.")+
     `<div class="columns"><section id="plot" class="panel">${plot()}</section><section class="panel sliders">
     ${panelTitle("Coefficients","graph")}
@@ -269,43 +279,93 @@ export default function studio({parentElement,data,setTriggerValue}) {
     ["example_slides.pptx","Editable PowerPoint",report.layout.slide_count+" slides · Answer keys in presenter notes","slides"],
     ["example_mapping.csv","Curriculum mapping table",lesson.mapping_table.length+" rows · CSV","source"],
     ["example_lesson.json","Lesson and answer keys","Complete lesson data · JSON","book"],
-    ["example_parabola.png","Slide illustration","y = x² − 2x − 3 · PNG","graph"],
+    ["example_parabola.png","Slide illustration",topic.title+" · PNG","graph"],
     ["run.json","Verification report","Tool calls and repairs · JSON","shield"]
   ]
   function files(){
     return header("Export materials",esc(title)+" · "+(ready?"Approved":"Draft awaiting teacher review"))+
-    `<section class="panel">${downloads.map(([name,h,info,key],i)=>`<div class="file">
-    ${icon(key,25)}<span><b>${h}</b><em>${info}</em></span>${button("Download","file-"+i,"download","outline")}</div>`).join("")}</section>`
+    `<section class="panel">${downloads.map(([name,h,info,key])=>`<div class="file">
+    ${icon(key,25)}<span><b>${h}</b><em>${info}</em></span>${downloadLink(name,"Download","outline")}</div>`).join("")}</section>`
+  }
+
+  function fillTeachingDefaults(topicId){
+    const selected = catalog.find(entry=>entry.id===topicId)
+    if (!selected) return
+    state.form.goals=topicId==="quadratics"?data.defaultBrief.learning_goals:selected.concept
+    state.form.focus=data.defaultBrief.differentiation_focus
   }
 
   function create(){
-    const form=state.form??={mode:"MOCK",level:"Mixed",duration:45,goals:data.defaultBrief.learning_goals,focus:data.defaultBrief.differentiation_focus}
+    const form=state.form??={mode:"MOCK",topic:topic.id,level:"Mixed",duration:45,goals:quadratic?data.defaultBrief.learning_goals:topic.concept,focus:data.defaultBrief.differentiation_focus}
     const live=form.mode==="LIVE_FREE", replay=form.mode==="REPLAY"
-    return header("New lesson","Hong Kong Senior Secondary Mathematics · Quadratic equations in one unknown · LO 1.1, 1.4, 1.5")+
+    const available = catalog.filter(entry=>entry.modes.includes(form.mode))
+    const selected = available.find(entry=>entry.id===form.topic) || topic
+    const groups = [...new Set(available.map(entry=>entry.subject+" · "+entry.strand))]
+    return header("New lesson","Choose a topic, source and class profile.")+
     `<form class="panel creator" id="creator">
     <h2>Choose a lesson source</h2><div class="modes">${[
       ["MOCK","Sample lesson","Try the offline lesson","book"],
       ["REPLAY","Replay","Use a local recording","reset"],
       ["LIVE_FREE","Live AI","Generate from your brief","bulb"]
     ].map(([id,h,p,g])=>button(`<span>${h}<em>${p}</em></span>`,"mode-"+id,g,form.mode===id?"selected":"outline")).join("")}</div>
+    ${replay?"":`<label>Topic<select name="topic">${groups.map(group=>`<optgroup label="${esc(group)}">${available.filter(entry=>entry.subject+" · "+entry.strand===group).map(entry=>`<option value="${esc(entry.id)}" ${entry.id===selected.id?"selected":""}>${esc(entry.title)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+    <div class="inline"><label>Class profile<select name="level">${Object.entries(levelName).map(([key,label])=>`<option value="${key}" ${form.level===key?"selected":""}>${label}</option>`).join("")}</select></label>
+      <label>Duration (minutes)<input type="number" name="duration" min="40" max="60" required value="${esc(form.duration)}"></label></div>`}
     ${live?`<p>Your brief goes to a free OpenRouter model. Use an anonymous class profile. Responses are saved locally for replay.</p>
-      <div class="inline"><label>Class profile<select name="level">${Object.entries(levelName).map(([key,label])=>`<option value="${key}" ${form.level===key?"selected":""}>${label}</option>`).join("")}</select></label>
-      <label>Duration (minutes)<input type="number" name="duration" min="40" max="60" required value="${esc(form.duration)}"></label></div>
-      <label>Learning objectives<textarea name="goals" maxlength="600" required>${esc(form.goals)}</textarea></label>
+      ${selected.id==="quadratics"?"":`<p>The AI proposes new problem inputs. The curriculum, lesson structure, questions and worked answers use verified local rules.</p>`}
+      <label>${selected.id==="quadratics"?"Learning objectives":"Teaching emphasis"}<textarea name="goals" maxlength="600" required>${esc(form.goals)}</textarea></label>
       <label>Differentiation strategy<textarea name="focus" maxlength="400" required>${esc(form.focus)}</textarea></label>`:
-      replay?(data.recordings.length?`<label>Local recording<select name="recording">${data.recordings.map(r=>`<option ${r===form.recording?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
-      <p>Run the original brief through all four MCP servers using recorded responses.</p>`:"<p>No recordings yet. Try the sample or generate a live lesson.</p>"):
-      `<h3>Quadratic equations and the discriminant</h3><p>45 min · Mixed ability · 3 practice levels · 3 diagnostics</p>
-      <label class="option"><input type="checkbox" name="inject" ${form.inject?"checked":""}>Insert a wrong answer to demonstrate automatic repair</label>`}
+      replay?(data.recordings.length?`<label>Local recording<select name="recording">${data.recordings.map(r=>`<option value="${esc(r.id)}" ${r.id===form.recording?"selected":""}>${esc(r.label)}</option>`).join("")}</select></label>
+      <p>Run the original brief through all four MCP servers using recorded AI output.</p>`:"<p>No recordings yet. Try the sample or generate a live lesson.</p>"):
+      `<p>${esc(selected.concept)} ${esc(selected.note)}</p>
+      ${selected.id==="quadratics"?`<label class="option"><input type="checkbox" name="inject" ${form.inject?"checked":""}>Insert a wrong answer to demonstrate automatic repair</label>`:""}`}
       <div class="actions"><button class="primary" type="submit" ${replay&&!data.recordings.length?"disabled":""}>${icon("play",16)}${live?"Generate live lesson":replay?"Replay lesson":"Create sample lesson"}</button>
       ${button("Back to lesson","go-plan",null,"outline")}</div>
     </form>`
   }
 
+
+  function library(){
+    const subject = state.librarySubject || ""
+    const availability = state.libraryAvailability || ""
+    const subjects = [...new Set(catalog.map(entry=>entry.subject))]
+    return header("Knowledge library",catalog.length+" topics across "+subjects.length+" subjects.")+
+      `<section class="panel library-filters">
+        <label>Search topics<input id="library-search" type="search" value="${esc(state.librarySearch)}" placeholder="e.g. probability, motion, cells"></label>
+        <label>Subject<select id="library-subject"><option value="">All subjects</option>
+        ${subjects.map(name=>`<option ${name===subject?"selected":""}>${esc(name)}</option>`).join("")}</select></label>
+        <label>Availability<select id="library-availability">${[["","All topics"],["MOCK","Has lesson"],["LIVE_FREE","Has Live AI"]].map(([key,label])=>`<option value="${key}" ${availability===key?"selected":""}>${label}</option>`).join("")}</select></label>
+        <p id="library-count" role="status"></p>
+      </section>
+      <div class="library-grid">${catalog.map((entry,i)=>`<article class="panel" data-library-index="${i}">
+        <small>${esc(entry.subject)} · ${esc(entry.strand)}</small>
+        <h2>${esc(entry.title)}</h2><p>${esc(entry.concept)}</p>
+        ${entry.modes.length
+          ? `${tag("Lesson available","teal")} ${entry.modes.includes("LIVE_FREE")?tag("Live AI","teal"):""} ${button("Set up lesson","topic-"+i,"right","outline")}`
+          : `<details><summary>Quick check · Reference topic</summary><p>${esc(entry.explore)}</p><p><strong>Answer</strong> ${esc(entry.answer)}</p></details>`}
+      </article>`).join("")}</div>`
+  }
+
+  function filterLibrary(){
+    const query=(state.librarySearch || "").trim().toLowerCase()
+    const subject=state.librarySubject || ""
+    let count=0
+    for (const card of host.querySelectorAll("[data-library-index]")){
+      const entry=catalog[Number(card.dataset.libraryIndex)]
+      const matches=(!subject || entry.subject===subject) &&
+        (!state.libraryAvailability || entry.modes.includes(state.libraryAvailability)) &&
+        [entry.subject,entry.title,entry.strand,entry.concept].some(text=>text.toLowerCase().includes(query))
+      card.hidden=!matches
+      if(matches) count++
+    }
+    const output=host.querySelector("#library-count")
+    if(output) output.textContent=count ? count+" matching topics" : "No topics match your search."
+  }
+
   function history(){
     return header("Recent lessons","Switch between lessons in this session. Generated files are saved in artifacts/studio.")+
     `<section class="panel">${data.history.map((item,i)=>`<div class="file">${icon("book",24)}<span><b>${esc(item.title)}</b>
-    <em>${modeName(item.mode)} ${item.injected?"· Injected test case":""}</em></span>
+    <em>${modeName(item.mode)} · ${esc(item.profile)} ${item.injected?"· Injected test case":""}</em></span>
     ${button(data.active===i?"Current":"Open lesson","switch-"+i,"right",data.active===i?"selected":"outline")}</div>`).join("")}</section>`
   }
 
@@ -318,9 +378,10 @@ export default function studio({parentElement,data,setTriggerValue}) {
     ${button("New lesson","go-plus","plus","primary")}</section>`
   }
 
-  const views={plan,quiz:practice,source:evidence,shield:review,download:files,graph,plus:create,folder:history,help}
+  const views={plan,library,quiz:practice,source:evidence,shield:review,download:files,graph,plus:create,folder:history,help}
   function render(){
     host.innerHTML=frame(views[state.page]())
+    if(state.page==="library") filterLibrary()
   }
   function navigate(page){
     state.page=page
@@ -329,20 +390,10 @@ export default function studio({parentElement,data,setTriggerValue}) {
     render()
     host.scrollIntoView({block:"start"})
   }
-  function save(index){
-    const name=downloads[index][0]
-    const bytes=Uint8Array.from(atob(data.files[name]),c=>c.charCodeAt(0))
-    const a=document.createElement("a")
-    const types={
-      pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",
-      png:"image/png",csv:"text/csv",json:"application/json"
-    }
-    a.href=URL.createObjectURL(new Blob([bytes],{type:types[name.split(".").pop()]}))
-    a.download="VeriLesson-"+name.replace("example_","")
-    host.append(a)
-    a.click()
-    a.remove()
-    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  function downloadLink(name,label,style){
+    const href=esc(data.files[name])
+    const filename=name==="example_parabola.png"?"VeriLesson-subject-visual.png":"VeriLesson-"+name.replace("example_","")
+    return `<a class="attachment ${style}" href="${href}" download="${filename}">${icon("download",18)}${label}</a>`
   }
   host.onclick=e=>{
     const action=e.target.closest("[data-do]")?.dataset.do
@@ -351,15 +402,35 @@ export default function studio({parentElement,data,setTriggerValue}) {
     const n=Number(key)
     if(cmd==="go")return navigate(key)
     if(cmd==="menu") {state.menu=!state.menu;return render()}
-    if(cmd==="file")return save(n)
     if(cmd==="switch")return n===data.active?navigate("plan"):ask("switch",{index:n})
     if(cmd==="phase") state.open=state.open===n?-1:n
-    if(cmd==="mode") {state.form.mode=key;state.error=""}
+    if(cmd==="mode") {
+      state.form.mode=key
+      if(key==="LIVE_FREE" && !catalog.some(entry=>entry.id===state.form.topic && entry.modes.includes(key))) {
+        state.form.topic="quadratics"
+        fillTeachingDefaults("quadratics")
+      }
+      state.error=""
+    }
+    if(cmd==="worked") {
+      navigate("quiz")
+      const example=host.querySelector("#worked-example")
+      example.focus()
+      example.scrollIntoView({block:"start"})
+      return
+    }
+    if(cmd==="case") state.caseIndex=n
+    if(cmd==="topic") {
+      state.form={mode:"MOCK",topic:catalog[n].id,level:"Mixed",duration:45,
+        goals:catalog[n].id==="quadratics"?data.defaultBrief.learning_goals:catalog[n].concept,
+        focus:data.defaultBrief.differentiation_focus}
+      return navigate("plus")
+    }
     if(cmd==="activity"){
       const phase=bp.activities[n].phase
-      if(phase==="Direct Instruction")return navigate("graph")
+      if(phase==="Direct Instruction" || (!quadratic && phase==="Guided Practice"))return navigate("graph")
       const stage={"Post-test & Wrap-up":"Post-test","Hook / Pre-test":"Pre-test"}[phase]||"Mid-test"
-      state.idx=phase==="Tiered Practice"?lesson.diagnostics.length:Math.max(0,quiz.findIndex(q=>q.diagnostic_stage===stage))
+      state.idx=phase==="Tiered Practice"?quiz.findIndex(q=>q.tier==="Basic"):Math.max(0,quiz.findIndex(q=>q.diagnostic_stage===stage))
       return navigate("quiz")
     }
     if(cmd==="reset") state.coeff=[1,-2,-3]
@@ -373,6 +444,10 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
   host.oninput=e=>{
     const el=e.target
+    if(el.id==="library-search") {
+      state.librarySearch=el.value
+      filterLibrary()
+    }
     if(el.form?.id==="creator")state.form[el.name]=el.type==="checkbox"?el.checked:el.value
     if(el.type==="range"){
       const index=Number(el.dataset.index)
@@ -383,7 +458,34 @@ export default function studio({parentElement,data,setTriggerValue}) {
       el.previousElementSibling.value=value
       host.querySelector("#plot").innerHTML=plot()
     }
-    if(el.form?.id==="answer")host.querySelector(".feedback")?.remove()
+    if(el.form?.id==="answer"){
+      host.querySelector(".feedback")?.remove()
+      if(state.answers[state.idx]){
+        delete state.answers[state.idx]
+        const graded=Object.values(state.answers).filter(r=>r.graded)
+        host.querySelector(".page-heading p").textContent=`Completed ${graded.length}/${quiz.length} · Correct ${graded.filter(r=>r.is_correct).length}`
+        const marker=host.querySelector(".pick .selected svg")
+        if(marker)marker.outerHTML=icon("quiz",18)
+      }
+    }
+  }
+  host.onchange=e=>{
+    const el=e.target
+    if(el.name==="topic" && el.form?.id==="creator") {
+      state.form.topic=el.value
+      fillTeachingDefaults(el.value)
+      state.form.inject=false
+      render()
+      host.querySelector("select[name=topic]")?.focus()
+    }
+    if(el.id==="library-availability") {
+      state.libraryAvailability=el.value
+      filterLibrary()
+    }
+    if(el.id==="library-subject") {
+      state.librarySubject=el.value
+      filterLibrary()
+    }
   }
   host.onsubmit=e=>{
     e.preventDefault()

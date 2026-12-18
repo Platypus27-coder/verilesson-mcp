@@ -1,0 +1,1078 @@
+[
+  {
+    "id": "lines",
+    "title": "Straight lines",
+    "unit": "10. Equations of straight lines",
+    "strand": "Geometry",
+    "concept": "Slope measures signed change in y per unit change in x.",
+    "explore": "Compare a rising line with a falling one.",
+    "visual": "slope",
+    "skills": [
+      [
+        "slope",
+        "10.1",
+        "Find slope from two points."
+      ],
+      [
+        "line_value",
+        "10.1",
+        "Evaluate y using a slope-intercept equation."
+      ],
+      [
+        "line_intercept",
+        "10.1",
+        "Find the x-intercept by setting y to zero."
+      ]
+    ],
+    "examples": [
+      [
+        1,
+        2,
+        3,
+        6
+      ],
+      [
+        0,
+        4,
+        2,
+        0
+      ],
+      [
+        2,
+        -3,
+        4
+      ],
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        5,
+        2
+      ],
+      [
+        -3,
+        9
+      ],
+      [
+        -2,
+        7
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP",
+    "live": true
+  },
+  {
+    "id": "sequences",
+    "title": "Arithmetic and geometric sequences",
+    "unit": "7. Arithmetic and geometric sequences and their summations",
+    "strand": "Algebra",
+    "concept": "Arithmetic sequences add a fixed difference. Geometric sequences multiply by a fixed ratio.",
+    "explore": "Compare the next term with the total so far.",
+    "visual": "arithmetic_term",
+    "skills": [
+      [
+        "arithmetic_term",
+        "7.2",
+        "Find a term of an arithmetic sequence."
+      ],
+      [
+        "geometric_term",
+        "7.4",
+        "Find a term of a geometric sequence."
+      ],
+      [
+        "arithmetic_sum",
+        "7.5",
+        "Compute a finite arithmetic sum."
+      ]
+    ],
+    "examples": [
+      [
+        3,
+        2,
+        6
+      ],
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        2,
+        2,
+        5
+      ],
+      [
+        3,
+        4,
+        4
+      ],
+      [
+        7,
+        -2,
+        5
+      ],
+      [
+        5,
+        3,
+        8
+      ],
+      [
+        18,
+        -2,
+        7
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP",
+    "live": true
+  },
+  {
+    "id": "logarithms",
+    "title": "Exponentials and logarithms",
+    "unit": "3. Exponential and logarithmic functions",
+    "strand": "Algebra",
+    "concept": "A logarithm asks which exponent produces the given argument.",
+    "explore": "Compare exact powers of the same base.",
+    "visual": "logarithm",
+    "skills": [
+      [
+        "exponent",
+        "3.5",
+        "Solve a same-base exponential equation."
+      ],
+      [
+        "logarithm",
+        "3.3",
+        "Interpret a logarithm as an exponent."
+      ],
+      [
+        "exponential_shift",
+        "3.5",
+        "Solve an exponential equation with a shifted exponent."
+      ]
+    ],
+    "examples": [
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        27
+      ],
+      [
+        4,
+        64
+      ],
+      [
+        5,
+        125
+      ],
+      [
+        2,
+        32
+      ],
+      [
+        3,
+        81,
+        2
+      ],
+      [
+        2,
+        64,
+        -1
+      ]
+    ],
+    "note": "Non-foundation topic.",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "circle-equations",
+    "title": "Equations of circles",
+    "unit": "13. Equations of circles",
+    "strand": "Geometry",
+    "concept": "Every point on a circle is at the same distance from its centre.",
+    "explore": "Distinguish radius from squared radius.",
+    "visual": "circle_radius",
+    "skills": [
+      [
+        "circle_radius",
+        "13.1",
+        "Read a positive radius from a circle equation."
+      ],
+      [
+        "radius_squared",
+        "13.1",
+        "Find squared radius from the centre and a point."
+      ],
+      [
+        "circle_height",
+        "13.1",
+        "Find a point on a circle in a restricted half-plane."
+      ]
+    ],
+    "examples": [
+      [
+        2,
+        -1,
+        25
+      ],
+      [
+        1,
+        3,
+        16
+      ],
+      [
+        0,
+        0,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        5,
+        5
+      ],
+      [
+        -2,
+        3,
+        36
+      ],
+      [
+        25,
+        3
+      ],
+      [
+        36,
+        4
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "trigonometry",
+    "title": "Trigonometry and triangle area",
+    "unit": "14. More about trigonometry",
+    "strand": "Geometry",
+    "concept": "On the unit circle, sine is height and cosine is horizontal position.",
+    "explore": "Check the sign in each quadrant before calculating.",
+    "visual": "sine",
+    "skills": [
+      [
+        "sine",
+        "14.1",
+        "Find exact sine values and their signs."
+      ],
+      [
+        "cosine",
+        "14.1",
+        "Read the horizontal coordinate as cosine."
+      ],
+      [
+        "triangle_area",
+        "14.3",
+        "Calculate area using two sides and the included angle."
+      ]
+    ],
+    "examples": [
+      [
+        30
+      ],
+      [
+        150
+      ],
+      [
+        60
+      ],
+      [
+        120
+      ],
+      [
+        210
+      ],
+      [
+        8,
+        5,
+        30
+      ],
+      [
+        6,
+        10,
+        120
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "counting",
+    "title": "Permutations and combinations",
+    "unit": "15. Permutations and combinations",
+    "strand": "Probability and statistics",
+    "concept": "Order distinguishes an arrangement from a group.",
+    "explore": "Compare the same selection with and without positions.",
+    "visual": "permutation",
+    "skills": [
+      [
+        "count_product",
+        "15.1",
+        "Count choices across independent steps."
+      ],
+      [
+        "permutation",
+        "15.3",
+        "Count ordered selections without replacement."
+      ],
+      [
+        "combination",
+        "15.5",
+        "Count unordered selections without replacement."
+      ]
+    ],
+    "examples": [
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        4,
+        2,
+        6
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        2
+      ]
+    ],
+    "note": "Non-foundation topic.",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "probability",
+    "title": "Probability of combined events",
+    "unit": "16. More about probability",
+    "strand": "Probability and statistics",
+    "concept": "The rule depends on whether the task asks for both events, either event or a conditional probability.",
+    "explore": "Explain which probability is in the denominator.",
+    "visual": "prob_union",
+    "skills": [
+      [
+        "prob_both",
+        "16.3",
+        "Calculate the intersection for independent events."
+      ],
+      [
+        "prob_union",
+        "16.2",
+        "Calculate a union with a nonzero overlap."
+      ],
+      [
+        "prob_given",
+        "16.4",
+        "Calculate a simple conditional probability."
+      ]
+    ],
+    "examples": [
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        5,
+        4,
+        2
+      ],
+      [
+        7,
+        4,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP",
+    "live": true
+  },
+  {
+    "id": "dispersion",
+    "title": "Measures of dispersion",
+    "unit": "17. Measures of dispersion",
+    "strand": "Probability and statistics",
+    "concept": "Datasets with equal means can have different spreads.",
+    "explore": "Compare what range and standard deviation measure.",
+    "visual": "range",
+    "skills": [
+      [
+        "range",
+        "17.2",
+        "Find the range of a small dataset."
+      ],
+      [
+        "iqr",
+        "17.2",
+        "Calculate the interquartile range."
+      ],
+      [
+        "population_sd",
+        "17.4",
+        "Calculate population standard deviation for ungrouped data."
+      ]
+    ],
+    "examples": [
+      [
+        3,
+        9,
+        5,
+        8
+      ],
+      [
+        2,
+        7,
+        0,
+        6
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        14,
+        9,
+        15,
+        12
+      ],
+      [
+        2,
+        2,
+        6,
+        6
+      ],
+      [
+        1,
+        3,
+        5,
+        7
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "motion",
+    "title": "Speed and acceleration",
+    "unit": "Force and Motion — Position and movement",
+    "strand": "Mechanics",
+    "concept": "Speed is distance per unit time. Acceleration is the rate of change of velocity.",
+    "explore": "Explain the units and interpret a negative change in velocity.",
+    "visual": "speed",
+    "skills": [
+      [
+        "distance",
+        "Position and movement",
+        "Use constant speed to find the distance travelled."
+      ],
+      [
+        "speed",
+        "Position and movement",
+        "Find average speed from distance and time."
+      ],
+      [
+        "acceleration",
+        "Position and movement",
+        "Find signed average acceleration from velocities and time."
+      ]
+    ],
+    "examples": [
+      [
+        4,
+        6
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        30,
+        5
+      ],
+      [
+        45,
+        6
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        2,
+        14,
+        4
+      ],
+      [
+        15,
+        3,
+        6
+      ]
+    ],
+    "note": "Use SI units throughout.",
+    "curriculum": "HK_EDB_SS_PHYSICS"
+  },
+  {
+    "id": "functions",
+    "title": "Functions and quadratic graphs",
+    "unit": "2. Functions and graphs",
+    "strand": "Algebra",
+    "concept": "A function assigns one output to each input. A quadratic’s turning point is its vertex.",
+    "explore": "Compare an upward-opening graph with a downward-opening graph.",
+    "visual": "function_axes",
+    "skills": [
+      [
+        "function_value",
+        "2.2",
+        "Evaluate a function using its formula."
+      ],
+      [
+        "axis",
+        "2.3",
+        "Find the axis of symmetry of a quadratic graph."
+      ],
+      [
+        "extreme_value",
+        "2.4",
+        "Calculate the value at a quadratic turning point."
+      ]
+    ],
+    "examples": [
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        -3,
+        2,
+        2
+      ],
+      [
+        1,
+        -6,
+        5
+      ],
+      [
+        2,
+        8,
+        11
+      ],
+      [
+        3,
+        -5,
+        -2
+      ],
+      [
+        2,
+        -8,
+        3
+      ],
+      [
+        -1,
+        6,
+        -1
+      ]
+    ],
+    "note": "The turning-point calculation covers LO 2.4, a non-foundation objective.",
+    "curriculum": "HK_EDB_SS_MATH_CP",
+    "live": true
+  },
+  {
+    "id": "polynomials",
+    "title": "Polynomial division and factor theorems",
+    "unit": "4. More about polynomials",
+    "strand": "Algebra",
+    "concept": "The remainder when P(x) is divided by x − k is P(k). A remainder of zero identifies a factor.",
+    "explore": "Use the graph to distinguish a root from a nonzero polynomial value.",
+    "visual": "polynomial_remainders",
+    "skills": [
+      [
+        "remainder",
+        "4.2",
+        "Calculate a remainder by evaluating a polynomial."
+      ],
+      [
+        "factor_constant",
+        "4.3",
+        "Find a missing coefficient using the factor theorem."
+      ],
+      [
+        "quotient_value",
+        "4.1",
+        "Calculate coefficients by polynomial division."
+      ]
+    ],
+    "examples": [
+      [
+        2,
+        -3,
+        5,
+        1
+      ],
+      [
+        1,
+        -2,
+        4,
+        -2
+      ],
+      [
+        2,
+        -5,
+        2
+      ],
+      [
+        -3,
+        4,
+        1
+      ],
+      [
+        -2,
+        3,
+        1,
+        2
+      ],
+      [
+        4,
+        2,
+        -3,
+        2
+      ],
+      [
+        -2,
+        5,
+        7,
+        -2
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP",
+    "live": true
+  },
+  {
+    "id": "systems",
+    "title": "Line and parabola intersections",
+    "unit": "5. More about equations",
+    "strand": "Algebra",
+    "concept": "An intersection of a line and a parabola satisfies both equations.",
+    "explore": "Compare a crossing, a tangent and a line that misses the parabola.",
+    "visual": "line_parabola",
+    "skills": [
+      [
+        "intersection_count",
+        "5.2",
+        "Determine the number of solutions by eliminating y."
+      ],
+      [
+        "intersection_x",
+        "5.2",
+        "Calculate the greater x-coordinate of a real intersection."
+      ],
+      [
+        "intersection_y",
+        "5.2",
+        "Find the matching y-coordinate by substitution."
+      ]
+    ],
+    "examples": [
+      [
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        9
+      ],
+      [
+        -1,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -2,
+        2,
+        1
+      ]
+    ],
+    "note": "Algebraic solution of line–parabola systems covers the non-foundation objective LO 5.2.",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "variation",
+    "title": "Direct, inverse and joint variation",
+    "unit": "6. Variations",
+    "strand": "Algebra",
+    "concept": "Direct variation keeps y/x fixed, whereas inverse variation keeps xy fixed.",
+    "explore": "Compare how each output changes when x doubles.",
+    "visual": "variation_models",
+    "skills": [
+      [
+        "direct_variation",
+        "6.1",
+        "Use a fixed output-to-input ratio."
+      ],
+      [
+        "inverse_variation",
+        "6.1",
+        "Use a fixed product to predict an output."
+      ],
+      [
+        "joint_variation",
+        "6.3",
+        "Predict how simultaneous changes affect a product model."
+      ]
+    ],
+    "examples": [
+      [
+        2,
+        6,
+        7
+      ],
+      [
+        3,
+        12,
+        5
+      ],
+      [
+        2,
+        12,
+        8
+      ],
+      [
+        3,
+        15,
+        9
+      ],
+      [
+        5,
+        12,
+        10
+      ],
+      [
+        2,
+        3,
+        24,
+        5
+      ],
+      [
+        4,
+        2,
+        16,
+        3
+      ]
+    ],
+    "note": "Joint variation covers LO 6.3.",
+    "curriculum": "HK_EDB_SS_MATH_CP",
+    "live": true
+  },
+  {
+    "id": "inequalities",
+    "title": "Linear and quadratic inequalities",
+    "unit": "8. Inequalities and linear programming",
+    "strand": "Algebra",
+    "concept": "An inequality describes a set. Boundary values are included according to the comparison sign.",
+    "explore": "Use the sign of a quadratic above and below the horizontal axis.",
+    "visual": "inequality_sign",
+    "skills": [
+      [
+        "compound_interval",
+        "8.1",
+        "Solve a compound linear inequality with the correct endpoints."
+      ],
+      [
+        "quadratic_inside",
+        "8.3",
+        "Find where a factored quadratic is nonpositive."
+      ],
+      [
+        "quadratic_outside",
+        "8.3",
+        "Find the two regions where a factored quadratic is positive."
+      ]
+    ],
+    "examples": [
+      [
+        2,
+        2,
+        8
+      ],
+      [
+        4,
+        -2,
+        10
+      ],
+      [
+        -3,
+        2
+      ],
+      [
+        -2,
+        5
+      ],
+      [
+        -3,
+        3,
+        9
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -4,
+        3
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "transformations",
+    "title": "Function graph transformations",
+    "unit": "9. More about graphs of functions",
+    "strand": "Algebra",
+    "concept": "Adding outside f changes its output. Adding inside f changes its input.",
+    "explore": "Compare vertical shifts and horizontal shifts of the same graph.",
+    "visual": "graph_shifts",
+    "skills": [
+      [
+        "vertical_shift",
+        "9.4",
+        "Calculate an output after a vertical shift."
+      ],
+      [
+        "horizontal_shift",
+        "9.4",
+        "Find a corresponding root after a horizontal shift."
+      ],
+      [
+        "output_scale",
+        "9.4",
+        "Find an output after a vertical scaling or reflection."
+      ]
+    ],
+    "examples": [
+      [
+        4,
+        3
+      ],
+      [
+        -5,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        2,
+        5,
+        -2
+      ],
+      [
+        -2,
+        -4,
+        3
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "circle-geometry",
+    "title": "Circle theorems",
+    "unit": "11. Basic properties of circles",
+    "strand": "Geometry",
+    "concept": "Angles and chords are related by the circle’s centre and its circumference.",
+    "explore": "Compare what stays fixed as a point moves along the same arc.",
+    "visual": "circle_theorems",
+    "skills": [
+      [
+        "inscribed_angle",
+        "11.2",
+        "Calculate an inscribed angle from a central angle."
+      ],
+      [
+        "cyclic_opposite",
+        "11.3",
+        "Find an opposite angle in a cyclic quadrilateral."
+      ],
+      [
+        "chord_length",
+        "11.1",
+        "Find a chord length using its perpendicular bisector."
+      ]
+    ],
+    "examples": [
+      [
+        80
+      ],
+      [
+        120
+      ],
+      [
+        110
+      ],
+      [
+        74
+      ],
+      [
+        150
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "loci",
+    "title": "Loci and perpendicular bisectors",
+    "unit": "12. Loci",
+    "strand": "Geometry",
+    "concept": "A locus collects every point satisfying the same geometric condition.",
+    "explore": "Compare points at a fixed distance from a point with points equidistant from two points.",
+    "visual": "loci_points",
+    "skills": [
+      [
+        "locus_vertical",
+        "12.2",
+        "Find a parallel locus defined by a fixed distance."
+      ],
+      [
+        "locus_midpoint",
+        "12.2",
+        "Locate the perpendicular bisector of a horizontal segment."
+      ],
+      [
+        "locus_radius",
+        "12.3",
+        "Describe the radius term of a circular locus."
+      ]
+    ],
+    "examples": [
+      [
+        1,
+        3
+      ],
+      [
+        -2,
+        4
+      ],
+      [
+        0,
+        8,
+        2
+      ],
+      [
+        -3,
+        5,
+        1
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        2,
+        -1,
+        5
+      ],
+      [
+        -2,
+        3,
+        4
+      ]
+    ],
+    "note": "",
+    "curriculum": "HK_EDB_SS_MATH_CP"
+  }
+]

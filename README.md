@@ -2,7 +2,7 @@
 
 Hong Kong AI Agents Challenge · Scenario 13 · HK Senior Secondary Mathematics
 
-The offline workflow builds a 45-minute lesson on quadratic equations through four MCP stdio servers. The sample contains three objectives, one worked example, three levels of practice, three diagnostics and an editable deck. It remains **DRAFT_WITH_WARNINGS** pending teacher review.
+The default offline workflow builds a 45-minute lesson on quadratic equations through four MCP stdio servers. The sample contains three objectives, one worked example, three levels of practice, three diagnostics and an editable deck. It remains **DRAFT_WITH_WARNINGS** pending teacher review.
 
 ## Run the English teacher workspace on Windows
 
@@ -17,19 +17,27 @@ python -m streamlit run app.py
 
 Open [VeriLesson](http://127.0.0.1:8501) in a browser on the same computer. The initial lesson is a 45-minute offline sample. Choose **Open question** to try the pre-test, or use **Graph explorer** to change the coefficients and inspect the roots. **Curriculum map** links each objective and question to its EDB source. The PowerPoint contains answers in presenter notes.
 
-Under **New lesson**, select **Sample lesson** and tick the repair demonstration to see the verifier catch an incorrect answer. **Replay** needs a matching local recording. **Live AI** sends the class profile, duration, objectives and differentiation strategy to OpenRouter and saves a recording. The current topic is quadratic equations in one unknown. Only use synthetic profiles. See the cloud setup below.
+Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Extended and set 40–60 minutes. Optionally tick the repair demonstration to see the verifier catch an incorrect answer. **Replay** needs a matching local recording. **Live AI** sends the class profile, duration, objectives and differentiation strategy to OpenRouter and saves a recording. Seven mathematics topics offer Live AI. For the six newer topics, AI proposes fresh numerical inputs for the local assessment templates. The answers and curriculum links are produced locally. Only use synthetic profiles for Live AI. See the cloud setup below.
 
 **Recent lessons** covers the current session. Files generated in the studio are stored locally in `artifacts/studio`. The app binds to localhost. Stop it with Ctrl+C in the terminal that started it.
+
+## Knowledge library
+
+Open **Knowledge library** to search 57 topics and filter six subjects. **Lesson available** marks eighteen topics that can create a lesson with a quiz, teaching visual, editable PowerPoint and a curriculum map. Other entries provide a short explanation and a self-check. Use **Availability → Has Live AI** to see the topics with a tested live provider and Replay. All eighteen lesson topics have an offline sample.
+
+See the [Phase 3C review and verified coverage](docs/review_phase3c.md) and the [guide to adding a topic](docs/review_phase3b.md).
 
 ## Run offline checks and regenerate the CLI sample
 
 ```powershell
 python -m pytest -q
 python -m docs.review_g0
+python -m docs.review_phase3a
+python -m docs.review_phase3b
 python -m orchestrator.workflow --mode MOCK
 ```
 
-The lock targets Windows. Tests, MOCK and the diagnostic require no API key. The workflow replaces the sample files under [artifacts](artifacts/). Use `--output path/to/new-folder` to keep a previous run.
+The [Phase 3A review](docs/review_phase3a.md) covers the teacher workflow, four live trials, limitations and competition criteria. The offline review creates 12 new local lessons and checks each quiz choice. The lock targets Windows. Tests, MOCK and the diagnostic require no API key. The workflow replaces the sample files under [artifacts](artifacts/). Use `--output path/to/new-folder` to keep a previous run.
 
 - [Lesson JSON](artifacts/example_lesson.json) contains current proofs, review hashes and teacher feedback.
 - [Mapping CSV](artifacts/example_mapping.csv) includes source URLs, printed pages and PDF page numbers.
@@ -78,7 +86,7 @@ python -m orchestrator.workflow --mode LIVE_FREE --record --run-id demo01 --outp
 python -m orchestrator.workflow --mode REPLAY --run-id demo01 --output artifacts/replay
 ```
 
-The CLI checks the public model catalogue before LIVE generation and requests zero price caps. Use a new ID for each new lesson. REPLAY uses the same prompts, schema, model, run ID and two local responses. New captures carry a checksum for accidental edits. Older captures require matching receipts in `logs/quota.sqlite`. Keep `logs/replays` local. The repository ships only a smoke record. Missing records stop the workflow. Use `--brief` with a TeacherBrief JSON document for custom runs. MOCK is a fixed fixture and rejects mismatched durations.
+The CLI checks the public model catalogue before LIVE generation and requests zero price caps. Use a new ID for each new lesson. REPLAY uses the same prompts, schema, model and run ID. Quadratics uses two recorded responses. The typed Math topics use one. New captures carry a checksum for accidental edits. Older captures require matching receipts in `logs/quota.sqlite`. Keep `logs/replays` local. The repository ships only a smoke record. Missing records stop the workflow. Use `--brief` with a TeacherBrief JSON document for custom runs. MOCK adapts the sample timing and scaffolding without a model. LIVE uses the free-text goals to guide lesson generation or choose problem inputs within the supported topic. A recording retains its original prompt version. Replaying it applies the current verification and teaching rules.
 
 On the machine with the 17 December pilot recording, reproduce the checked deck offline using
 

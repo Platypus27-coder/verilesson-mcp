@@ -18,6 +18,7 @@ SupportedDSLType = Literal[
     "quadratic_nature_of_roots",
     "quadratic_parameter_root_count",
     "quadratic_form_equation_from_roots",
+    "topic_numeric",
     "freeform_open_ended",
 ]
 

@@ -8,6 +8,7 @@ import sqlite3
 from pathlib import Path
 
 from schemas.evidence import EvidenceRecord
+from topics.registry import SOURCES
 
 
 METADATA_PATH = Path(__file__).resolve().parent / "edb_202611" / "metadata.jsonl"
@@ -34,8 +35,16 @@ class CurriculumEvidenceStore:
             )
             """
         )
-        provenance = json.loads(self.metadata_path.with_name("provenance.json").read_text("utf-8"))
-        for line in self.metadata_path.read_text(encoding="utf-8").splitlines():
+        paths = [self.metadata_path]
+        if self.metadata_path.resolve() == METADATA_PATH:
+            paths.extend(source.metadata for source in SOURCES.values() if source.metadata != METADATA_PATH)
+        for path in paths:
+            self._load_source(path)
+        self.conn.commit()
+
+    def _load_source(self, path: Path) -> None:
+        provenance = json.loads(path.with_name("provenance.json").read_text("utf-8"))
+        for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             rec = EvidenceRecord.model_validate_json(line)
@@ -54,7 +63,6 @@ class CurriculumEvidenceStore:
                     rec.quote_excerpt,
                 ),
             )
-        self.conn.commit()
 
     def search(self, query: str, limit: int = 8) -> list[EvidenceRecord]:
         """Search curriculum records lexically using SQLite FTS5 BM25 ranking."""
@@ -64,6 +72,9 @@ class CurriculumEvidenceStore:
         if query in self.records:
             return [self.records[query]]
         label = re.fullmatch(r"(?:LO\s*)?(\d+\.\d+)", query, re.I)
+        exact = [r for r in self.records.values() if r.official_label.casefold() == query.casefold()]
+        if exact:
+            return exact[:limit]
         if label:
             return [r for r in self.records.values() if r.official_label == label[1]][:limit]
         tokens = [t for t in re.findall(r"\w+", query) if t.upper() not in {"AND", "OR", "NOT", "NEAR"}]

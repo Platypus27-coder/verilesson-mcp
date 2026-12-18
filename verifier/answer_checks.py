@@ -11,6 +11,7 @@ from schemas.assessment import ItemSpec, VerificationProof
 from schemas.evidence import VerificationGateStatus as Status
 from verifier.dsl import DSLValidationError, parse_real_condition_to_set, parse_root_list, parse_safe_expr
 from verifier.quadratic import _canonical_nature_label, parse_equation, verify_quadratic_item
+from topics.numeric import TASKS, evaluate_task, format_answer
 
 
 def digest(data: object) -> str:
@@ -25,6 +26,10 @@ def item_digest(item: ItemSpec) -> str:
 def _normalize(item: ItemSpec, answer: str):
     param = str(item.parameters.get("param", "k"))
     match item.item_type:
+        case "topic_numeric":
+            if TASKS[item.parameters["skill"]].condition:
+                return parse_real_condition_to_set(answer, "x")
+            return parse_safe_expr(answer)
         case "quadratic_solve_roots":
             return sp.FiniteSet(*parse_root_list(answer))
         case "quadratic_discriminant_value":
@@ -38,7 +43,7 @@ def _normalize(item: ItemSpec, answer: str):
             return parse_real_condition_to_set(answer, param)
         case "quadratic_form_equation_from_roots":
             poly = parse_equation(answer)
-            if "leading_coeff" not in item.parameters:
+            if "leading_coeff" not in item.parameters and not re.search(r"\bmonic\b", item.question_text, re.I):
                 poly = poly.monic()
             return tuple(sp.simplify(v) for v in poly.all_coeffs())
     raise DSLValidationError("Unsupported response type.")
@@ -52,11 +57,25 @@ def _same(left, right) -> bool:
 
 def _check_question(item: ItemSpec) -> None:
     """Compare an explicit equation in the P0 English template with its coefficients."""
-    if item.item_type == "quadratic_form_equation_from_roots":
-        return
     text = item.question_text.replace("²", "^2").replace("−", "-").replace("**", "^")
+    if not text.strip():
+        raise DSLValidationError("Missing question text.")
+    if re.match(r"^solve\b(?!\s+for\s+[a-wyz]\b)", text, re.I) and item.item_type != "quadratic_solve_roots":
+        raise DSLValidationError("The question asks for roots but the answer type differs.")
+    if re.search(r"\b(?:compute|calculate|find|determine|what is) (?:the )?(?:value of (?:the )?)?discriminant\b",
+                 text, re.I) and item.item_type != "quadratic_discriminant_value":
+        raise DSLValidationError("The question asks for a discriminant but the answer type differs.")
+    if item.item_type == "quadratic_form_equation_from_roots":
+        given = re.search(r"\broots\s+(?:are\s+)?([-+\d./]+)\s*(?:,|and)\s*([-+\d/]+(?:\.\d+)?)", text, re.I)
+        if given:
+            roots = {parse_safe_expr(item.parameters[k]) for k in ("r1", "r2")}
+            if {parse_safe_expr(given[1]), parse_safe_expr(given[2])} != roots:
+                raise DSLValidationError("Displayed roots differ from the parameters.")
+        if re.search(r"\bmonic\b", text, re.I) and parse_equation(item.proposed_answer).LC() != 1:
+            raise DSLValidationError("The displayed task requires a monic equation.")
+        return
     if not re.search(r"x\s*\^\s*2", text):
-        if re.search(r"\bx\b.*=", text):
+        if "=" in text:
             raise DSLValidationError("Expected a quadratic equation in the displayed question.")
         return  # The proof covers parameters only. A human reviews prose before release.
     p = item.parameters
@@ -64,11 +83,11 @@ def _check_question(item: ItemSpec) -> None:
     allowed = {"x", param}
     lhs, _, rhs = text.partition("=")
     if text.count("=") != 1 or not re.match(
-        r"^\s*0(?:\s*(?:[.?!,;]|$)|\s+(?:has|without|for|to|in|over|when|by factoring|by factorisation)\b)",
+        r"^\s*0(?:\s*(?:[.?!,;]|$)|\s+(?:has|without|for|to|in|over|when|by factoring|by factori[sz]ation|using|by the quadratic formula)\b)",
         rhs, re.I
     ):
         raise DSLValidationError("Use a single explicit quadratic equation ending in = 0.")
-    if re.match(r"^\s*0\s*\.\s*\d", rhs):
+    if re.match(r"^\s*0\s*[.,]\s*\d", rhs):
         raise DSLValidationError("The right hand side must be zero.")
     expr = re.search(rf"(?<!\w)([0-9x{param}().+*/^\s-]*x\s*\^\s*2[0-9x{param}().+*/^\s-]*)$", lhs)
     if not expr:
@@ -79,24 +98,45 @@ def _check_question(item: ItemSpec) -> None:
     if sp.expand(shown - (a*x**2 + b*x + c)) != 0:
         raise DSLValidationError("Displayed equation differs from the parameters.")
     if item.item_type == "quadratic_parameter_root_count":
-        stated = re.search(r"\b(two distinct real roots|one (?:repeated|distinct) real root|no real roots)\b", text, re.I)
+        stated = re.search(r"\b(two distinct (?:real )?roots|one (?:(?:repeated|distinct|double) )?real root|"
+                           r"a (?:repeated|double) (?:real )?root|no real roots|two equal (?:real )?roots)\b", text, re.I)
         if stated:
             requested = p.get("required_distinct_real_roots")
             if requested is None:
                 requested = {"two_distinct_real_roots": 2, "one_repeated_real_root": 1,
                              "no_real_roots": 0}.get(p.get("condition"))
-            if requested != {"two": 2, "one": 1, "no": 0}[stated[1].split()[0].lower()]:
+            phrase = stated[1].lower()
+            expected = 2 if phrase.startswith("two distinct") else 0 if phrase.startswith("no") else 1
+            if requested != expected:
                 raise DSLValidationError("Displayed root count differs from the parameters.")
+
+
+def _verify_topic_item(item: ItemSpec) -> VerificationProof:
+    proof = VerificationProof(status=Status.COMPUTATION_FAIL, dsl_type=item.item_type,
+                              solver_engine="exact_numeric")
+    try:
+        stem, expected, _ = evaluate_task(item.parameters)
+        if item.question_text != stem:
+            raise DSLValidationError("Displayed task differs from its registered inputs.")
+        proof.checks_passed.append("registered_stem")
+        proof.computed_answer = format_answer(expected)
+        if not _same(_normalize(item, item.proposed_answer), expected):
+            raise DSLValidationError("Proposed answer differs from the exact result.")
+        proof.status = Status.COMPUTATION_PASS
+    except (ValueError, TypeError, ArithmeticError, NotImplementedError) as exc:
+        proof.failure_reasons.append(str(exc))
+    return proof
 
 
 def verify_stem_item(item: ItemSpec) -> VerificationProof:
     """Recompute from the current content, including all options. Ignore supplied proof."""
-    proof = verify_quadratic_item(item)
+    proof = _verify_topic_item(item) if item.item_type == "topic_numeric" else verify_quadratic_item(item)
     proof.item_digest = item_digest(item)
     if proof.status != Status.COMPUTATION_PASS:
         return proof
     try:
-        _check_question(item)
+        if item.item_type != "topic_numeric":
+            _check_question(item)
         if item.options is not None:
             proof.checks_passed.append("ready_for_option_checks")
             if not 2 <= len(item.options) <= 8:

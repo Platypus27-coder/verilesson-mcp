@@ -23,6 +23,9 @@ small,.eyebrow{display:block;color:#787e94;font-size:11px;font-weight:700;letter
 em{display:block;font-style:normal;font-size:13px;color:var(--muted);font-weight:400;margin-top:3px}
 a,.link{color:var(--purple);font-weight:600;text-decoration:none;padding:0;display:inline-flex;gap:7px}
 .link:hover,a:hover{text-decoration:underline;background:none}
+.attachment{border-radius:10px;font-size:14px;padding:10px 15px;flex-shrink:0}
+.attachment.outline:hover{background:var(--soft)}
+.attachment.primary:hover{background:#4634c4;text-decoration:none}
 .primary{background:var(--purple);color:white;justify-content:center;padding:11px 18px;box-shadow:0 2px 3px #35299c18}
 .primary:hover{background:#4634c4;color:white}
 .outline{background:white;border:1px solid #dcdfeb}
@@ -195,3 +198,26 @@ input[type=checkbox]{width:18px;height:18px}
   .actions{gap:6px}
   .facts{justify-content:flex-start;gap:16px}
 }
+@media(max-width:480px){
+  .tools .attachment{font-size:12px;padding:9px;gap:4px}
+  .bread{font-size:13px}
+  .hero-text{padding:20px}
+  .hero h1{font-size:27px}
+  .details{padding-left:0}
+  .phase:not(:last-child):before{display:none}
+  .file{flex-wrap:wrap}
+  .creator .inline{flex-direction:column}
+}
+
+.library-filters {display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:end;margin-bottom:16px}
+.library-filters label {display:grid;gap:6px;font-weight:600}
+.library-filters input,.library-filters select {width:100%;padding:10px;border:1px solid #d8dce8;border-radius:8px;font:inherit;color:inherit;background:#fff}
+.library-filters p {grid-column:1 / -1;margin:0}
+.library-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.library-grid h2 {margin:.45em 0}
+.library-grid article[hidden] {display:none}
+.library-grid small {color:#555a74;font-weight:600}
+.library-grid summary {cursor:pointer}
+.subject-visual {display:block;width:100%;height:auto}
+.topic-hero {position:absolute;right:0;top:0;width:42%;height:100%;object-fit:contain;padding:12px;opacity:.85}
+@media (max-width:670px) {.library-filters {grid-template-columns:1fr}.topic-hero{display:none}}

@@ -33,6 +33,15 @@ class FreeLLMRouter:
         self.record = record
         self.recordings = root_dir / "logs" / "replays" / run_id
 
+    def prompt_version(self, task: str) -> int:
+        if self.guard.mode != "REPLAY":
+            return 1 if task == "topic_parameters" else 2
+        try:
+            entry = json.loads((self.recordings / (task + ".json")).read_text("utf-8"))
+            return entry.get("prompt_version", 1)
+        except (OSError, ValueError, AttributeError) as exc:
+            raise ReplayUnavailable("REPLAY_UNAVAILABLE: missing or invalid recording.") from exc
+
     def _matches_recording(self, entry, task):
         if "record_hash" in entry or "run_id" in entry:
             data = {k: v for k, v in entry.items() if k != "record_hash"}
@@ -52,9 +61,11 @@ class FreeLLMRouter:
         if task == "smoke_test_quadratic" and mode == "REPLAY":
             replay = ReplayLLMAdapter(fixtures / "replay_smoke_run.json")
             return {"mode_label": "REPLAY (recorded real run)", "data": replay.get_record(task)}
-        if task not in {"lesson_blueprint", "assessment_items"}:
+        if task not in {"lesson_blueprint", "assessment_items", "topic_parameters"}:
             raise ValueError(f"Unknown task: {task}")
         if mode == "MOCK":
+            if task == "topic_parameters":
+                raise ValueError("Use the curated sample for offline topic parameters.")
             mock = MockLLMAdapter(fixtures / "mock_lesson_fixture.json")
             data = mock.get_blueprint() if task == "lesson_blueprint" else mock.get_items()
             return {"mode_label": "MOCK", "data": data}
@@ -84,7 +95,7 @@ class FreeLLMRouter:
         result = {**asdict(resp.metrics), "mode_label": mode, "input_hash": fingerprint,
                   "data": resp.parsed_json}
         if self.record:
-            result.update(run_id=self.guard.run_id, task=task)
+            result.update(run_id=self.guard.run_id, task=task, prompt_version=1 if task == "topic_parameters" else 2)
             result["record_hash"] = sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
             self.recordings.mkdir(parents=True, exist_ok=True)
             with path.open("x", encoding="utf-8") as out:

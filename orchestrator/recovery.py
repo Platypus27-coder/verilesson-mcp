@@ -14,7 +14,7 @@ Verify = Callable[[ItemSpec], Awaitable[VerificationProof]]
 def _correction(item: ItemSpec, proof: VerificationProof) -> dict | None:
     """Use only solver-derived keys. Replace potentially stale teaching text as well."""
     computed = proof.computed_answer
-    if not computed:
+    if not computed or not item.item_type.startswith("quadratic_"):
         return None
     p = item.parameters
     if item.item_type == "quadratic_form_equation_from_roots":

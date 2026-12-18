@@ -7,7 +7,8 @@ from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 
-from courseware.builder import compile_courseware, render_parabola_png
+from courseware.builder import compile_courseware, render_parabola_png, render_topic_png
+from topics.registry import DEFAULT_ID
 from courseware.layout_audit import audit_pptx_layout
 from schemas.lesson import LessonBundle
 
@@ -20,9 +21,12 @@ def generate_subject_visuals(
     b: float = -5.0,
     c: float = 6.0,
     output_path: str = "artifacts/parabola.png",
+    topic_id: str = DEFAULT_ID,
 ) -> str:
-    """Render a parabola y = ax^2 + bx + c PNG via Matplotlib."""
-    out = render_parabola_png(Path(output_path), a=a, b=b, c=c)
+    """Render a registered visual, or a custom parabola for quadratic equations."""
+    path = Path(output_path)
+    out = (render_parabola_png(path, a=a, b=b, c=c) if topic_id == DEFAULT_ID
+           else render_topic_png(path, topic_id))
     return json.dumps({"parabola_png_path": str(out)}, ensure_ascii=False)
 
 

@@ -89,6 +89,7 @@ def test_prompt_bound_record_and_replay(http, tmp_path):
         assert not request.kwargs["allow_redirects"]
         system, user = request.kwargs["json"]["messages"]
         assert "properties" in system["content"]
+        assert "topic_numeric" not in system["content"]
         assert "allowed_evidence" in user["content"]
     assert "blueprint" in json.loads(user["content"])
     replay = FreeLLMRouter(tmp_path, "REPLAY", "synthetic")

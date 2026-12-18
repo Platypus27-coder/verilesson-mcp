@@ -16,11 +16,11 @@
           "answer": "One repeated real root",
           "options": null,
           "computed": "One repeated real root (Delta=0)",
-          "digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e",
+          "digest": "787e1c1edb46982a338ff4dda99d75f030e5cf436a2fe22ae23370c717791eb4",
           "reasons": []
         }
       ],
-      "final_digest": "795da930a32a9602b8085bd67060ab46b4be400dd38620328e0cb4e57b92878e"
+      "final_digest": "787e1c1edb46982a338ff4dda99d75f030e5cf436a2fe22ae23370c717791eb4"
     },
     {
       "item_id": "EX-BASIC-01",
@@ -167,19 +167,26 @@
       "final_digest": "dc63833572c60007bb1c87158e4da102c756c9ca6beb0436343aeed33fc2ac47"
     }
   ],
+  "file_hashes": {
+    "example_slides.pptx": "99a5aeadc746cb0b93af147206f824b2baade5cc9c35975ea0fcb0cc0a97b34a",
+    "example_parabola.png": "69e66cc7e504a929d8f10ac3d4276be9b2ffb65c4efba450e165a2b896238b27",
+    "example_lesson.json": "9ada0bb1290befcb411e12d08b4093be1b2cef3c02a7a9239e623d913ba623fc",
+    "example_mapping.csv": "6291cf044437895e018f4c4417a9d766dccfb34a1b4d1eb14b4b4068af3ed16c"
+  },
   "usage": {
     "calls": 0,
     "cost_usd": 0,
     "total_tokens": 0
   },
   "activity_bindings": [],
+  "option_rotations": [],
   "warnings": [
     "Teacher review pending for item content and curriculum links.",
     "Review of the complete lesson and graph is pending."
   ],
   "layout": {
     "slide_count": 12,
-    "editable_text_boxes": 153,
+    "editable_text_boxes": 154,
     "picture_shapes": 1,
     "issue_count": 0,
     "issues": [],
@@ -189,7 +196,7 @@
     {
       "server": "curriculum",
       "tool": "search_curriculum_nodes",
-      "ms": 1260
+      "ms": 1521
     },
     {
       "server": "curriculum",
@@ -199,77 +206,77 @@
     {
       "server": "curriculum",
       "tool": "search_curriculum_nodes",
-      "ms": 3
+      "ms": 6
     },
     {
       "server": "planner",
       "tool": "generate_lesson_blueprint",
-      "ms": 1291
+      "ms": 1723
     },
     {
       "server": "planner",
       "tool": "audit_pedagogical_coverage",
-      "ms": 5
-    },
-    {
-      "server": "assessment",
-      "tool": "generate_assessment_items",
-      "ms": 1334
-    },
-    {
-      "server": "assessment",
-      "tool": "verify_stem_item",
-      "ms": 1267
-    },
-    {
-      "server": "assessment",
-      "tool": "verify_stem_item",
-      "ms": 13
-    },
-    {
-      "server": "assessment",
-      "tool": "verify_stem_item",
-      "ms": 3
-    },
-    {
-      "server": "assessment",
-      "tool": "verify_stem_item",
-      "ms": 206
-    },
-    {
-      "server": "assessment",
-      "tool": "verify_stem_item",
       "ms": 7
     },
     {
       "server": "assessment",
-      "tool": "verify_stem_item",
-      "ms": 4
+      "tool": "generate_assessment_items",
+      "ms": 1915
     },
     {
       "server": "assessment",
       "tool": "verify_stem_item",
-      "ms": 32
+      "ms": 1723
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 19
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 5
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 282
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 12
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 6
+    },
+    {
+      "server": "assessment",
+      "tool": "verify_stem_item",
+      "ms": 52
     },
     {
       "server": "curriculum",
       "tool": "build_curriculum_mapping",
-      "ms": 1487
+      "ms": 2203
     },
     {
       "server": "pptx",
       "tool": "generate_subject_visuals",
-      "ms": 1874
+      "ms": 2622
     },
     {
       "server": "pptx",
       "tool": "compile_editable_pptx",
-      "ms": 2141
+      "ms": 3161
     },
     {
       "server": "pptx",
       "tool": "audit_pptx_layout_tool",
-      "ms": 59
+      "ms": 100
     }
   ]
 }

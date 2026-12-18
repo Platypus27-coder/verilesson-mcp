@@ -26,7 +26,9 @@ def _count_ast_nodes(node: ast.AST) -> int:
 
 def _insert_implicit_multiplication(expr_str: str) -> str:
     """Normalize common math notation like '2x', '4(k+3)', '(x-1)(x+2)', '^' -> '**'."""
-    s = expr_str.strip().replace("^", "**")
+    s = expr_str.strip().replace("−", "-").replace("²", "^2").replace("×", "*").replace("^", "**")
+    if not re.fullmatch(r"[A-Za-z0-9.()+*/ \t-]+", s):
+        raise DSLValidationError("Use only arithmetic expressions.")
     s = re.sub(r"(\d)([a-zA-Z(])", r"\1*\2", s)
     s = re.sub(r"(?<!sqrt)(?<=[a-zA-Z)])\(", "*(", s)
     s = re.sub(r"(\))([a-zA-Z\d])", r"\1*\2", s)
@@ -34,7 +36,7 @@ def _insert_implicit_multiplication(expr_str: str) -> str:
 
 
 def _decimal(value: float) -> sp.Rational:
-    if not math.isfinite(value):
+    if not math.isfinite(value) or abs(value) > 10**12:
         raise DSLValidationError("Expected a finite decimal.")
     return sp.Rational(str(value))
 
@@ -73,6 +75,8 @@ def _eval_ast_to_sympy(node: ast.AST, allowed_symbols: set[str]) -> sp.Expr:
         return _eval_ast_to_sympy(node.body, allowed_symbols)
 
     if isinstance(node, ast.Constant):
+        if hasattr(node, "exact_decimal"):
+            return node.exact_decimal
         if isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
             if isinstance(node.value, int):
                 return sp.Integer(node.value)
@@ -149,8 +153,24 @@ def parse_safe_expr(raw: int | float | str, allowed_symbols: Iterable[str] = ())
     if _count_ast_nodes(tree) > _MAX_AST_NODES:
         raise DSLValidationError(f"Expression exceeds AST complexity cap ({_MAX_AST_NODES} nodes).")
 
+    # Preserve the digits typed by the student instead of rounding via Python floats.
+    for literal in ast.walk(tree):
+        if isinstance(literal, ast.Constant) and type(literal.value) is float:
+            digits = ast.get_source_segment(normalized, literal)
+            if not re.fullmatch(r"(?:\d+\.\d*|\.\d+)", digits):
+                raise DSLValidationError("Expected a plain decimal.")
+            literal.exact_decimal = sp.Rational(digits)
+            if literal.exact_decimal > 10**12:
+                raise DSLValidationError("Numeric literal too large.")
     _degree_bound(tree)
     return _eval_ast_to_sympy(tree, set(allowed_symbols))
+
+
+def _signed_pair(text: str) -> set[sp.Expr]:
+    if not re.fullmatch(r"\s*(?:\d+(?:\.\d+)?|sqrt\(\d+\))(?:/\d+)?\s*", text):
+        raise DSLValidationError("Write both values separately for a compound expression.")
+    value = parse_safe_expr(text)
+    return {-value, value}
 
 
 def parse_root_list(raw: str, allowed_symbols: Iterable[str] = ()) -> set[sp.Expr] | None:
@@ -161,6 +181,8 @@ def parse_root_list(raw: str, allowed_symbols: Iterable[str] = ()) -> set[sp.Exp
     if len(text) > 260:
         raise DSLValidationError("Root answer too long.")
     cleaned = re.sub(r"^x\s*=\s*", "", text)
+    if cleaned.startswith("±"):
+        return _signed_pair(cleaned[1:])
     for opening, closing in (("{", "}"), ("[", "]"), ("(", ")")):
         if cleaned.startswith(opening) and cleaned.endswith(closing):
             depth = 0
@@ -224,6 +246,9 @@ def parse_real_condition_to_set(raw: str, param_name: str) -> sp.Set:
     """Parse union/intersection conditions like 'k < -2 or k > 6' into a SymPy Set."""
     symbol = sp.Symbol(param_name, real=True)
     text = raw.strip()
+    symmetric = re.fullmatch(rf"(?:{re.escape(param_name)}\s*=\s*)?±(.+)", text)
+    if symmetric:
+        return sp.FiniteSet(*_signed_pair(symmetric[1]))
     if text.lower() in {"all real numbers", "r", "real"}:
         return sp.S.Reals
     if text.lower() in {"no real values", "empty", "none"}:

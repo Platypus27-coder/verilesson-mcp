@@ -1,0 +1,5 @@
+# Keep exported files byte-identical to the checksums in their reports.
+artifacts/**/*.json text eol=lf
+artifacts/**/*.csv text eol=lf
+artifacts/**/*.png binary
+artifacts/**/*.pptx binary

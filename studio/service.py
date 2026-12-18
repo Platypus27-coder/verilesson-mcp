@@ -1,5 +1,5 @@
 """Server-side lesson selection, workflow invocation and grading for the local studio."""
-from base64 import b64encode
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -7,9 +7,11 @@ import subprocess
 import sys
 from uuid import uuid4
 
+from curriculum.gate import evaluate_bundle
 from schemas.lesson import LessonBundle, TeacherBrief
 from verifier.answer_checks import item_digest
 from verifier.worker import solver
+from topics.registry import DEFAULT_ID, TOPICS, topic_for_brief
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"
@@ -22,10 +24,17 @@ class StudioError(Exception):
 
 
 def recordings():
-    return sorted(folder.name for folder in RECORDINGS.glob("*")
-                  if re.fullmatch(r"[A-Za-z0-9_-]{1,80}", folder.name)
-                  and all((folder / f"{task}.json").is_file()
-                          for task in ("lesson_blueprint", "assessment_items")))
+    available = []
+    for folder in RECORDINGS.glob("*"):
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", folder.name):
+            continue
+        legacy = all((folder / f"{task}.json").is_file() for task in ("lesson_blueprint", "assessment_items"))
+        if legacy:
+            available.append(folder.name)
+        elif (folder / "topic_parameters.json").is_file() and (folder / "accepted.json").is_file():
+            # Only complete new-topic captures are offered in Studio.
+            available.append(folder.name)
+    return sorted(available)
 
 
 def open_lesson(folder: Path):
@@ -34,12 +43,21 @@ def open_lesson(folder: Path):
     bundle = LessonBundle.model_validate(lesson)
     report = json.loads(files["run.json"])
     items = bundle.diagnostics + bundle.tiered_exercises + bundle.worked_examples
-    if (bundle.mode_label != report["mode"] or not report["layout"]["passed"]
-            or any(i.verification.item_digest != item_digest(i)
-                   for i in items if i.verification and i.verification.status == "COMPUTATION_PASS")):
+    hashes = {name: sha256(files[name]).hexdigest() for name in FILES if name != "run.json"}
+    if (report.get("file_hashes") != hashes or bundle.mode_label != report["mode"]
+            or not report["layout"]["passed"] or lesson["release_status"] != report["release"]
+            or report.get("warnings") != bundle.warnings or report.get("recovery") != lesson.get("recovery")
+            or any(not i.verification or (i.verification.status == "COMPUTATION_PASS"
+                   and i.verification.item_digest != item_digest(i)) for i in items)):
         raise StudioError("The lesson has changed. Generate it again.")
-    return dict(lesson=lesson, report=report, version=uuid4().hex,
-                files={name: b64encode(content).decode("ascii") for name, content in files.items()})
+    checked = evaluate_bundle(bundle, hashes["example_parabola.png"])
+    if (checked.release_status.value != lesson["release_status"]
+            or checked.mapping_table != bundle.mapping_table or checked.review_digest != bundle.review_digest
+            or checked.evidence_records != bundle.evidence_records or checked.warnings != bundle.warnings):
+        raise StudioError("Verification or approval has changed. Regenerate the lesson before export.")
+    topic = topic_for_brief(checked.brief)
+    return dict(lesson=checked.model_dump(mode="json"), topic=topic.display(),
+                report=report, version=uuid4().hex, files=files)
 
 
 def generate(form: dict):
@@ -49,17 +67,28 @@ def generate(form: dict):
     unique = uuid4().hex
     run_id = unique
     brief = TeacherBrief()
-    if mode == "LIVE_FREE":
-        minutes = int(form["duration"])
+    topic = TOPICS.get(form.get("topic", DEFAULT_ID))
+    if mode != "REPLAY" and (topic is None or mode not in topic.modes or
+                             form.get("inject") and topic.id != DEFAULT_ID):
+        raise StudioError("This topic is unavailable in the selected mode.")
+    if mode in {"LIVE_FREE", "MOCK"}:
+        minutes = int(form.get("duration", brief.duration_mins))
         if not 40 <= minutes <= 60:
             raise StudioError("Choose a duration between 40 and 60 minutes.")
-        brief = TeacherBrief(class_level=form["level"], duration_mins=minutes,
-                             learning_goals=form["goals"].strip()[:600],
-                             differentiation_focus=form["focus"].strip()[:400])
+        preferences = {}
+        if mode == "LIVE_FREE":
+            preferences = dict(learning_goals=form["goals"].strip()[:600],
+                               differentiation_focus=form["focus"].strip()[:400])
+        brief = TeacherBrief(class_level=form.get("level", brief.class_level),
+                             duration_mins=minutes, curriculum_id=topic.curriculum,
+                             curriculum_version=topic.version, learning_unit=topic.unit,
+                             target_labels=topic.labels, **preferences)
+        if topic.id != DEFAULT_ID and mode == "MOCK":
+            brief.learning_goals = " ".join(objective for _, _, objective in topic.skills)
     elif mode == "REPLAY":
         run_id = form["recording"]
         if run_id not in recordings():
-            raise StudioError("Select a recording with both a plan and an assessment.")
+            raise StudioError("Select an available lesson recording.")
         saved = RECORDINGS / run_id / "teacher_brief.json"
         if saved.is_file():
             brief = TeacherBrief.model_validate_json(saved.read_bytes())
@@ -86,7 +115,10 @@ def generate(form: dict):
             raise StudioError("Live generation stopped. Check your OpenRouter settings, connection, quota and response format. "
                               "You can open the sample or replay a recording.")
         raise StudioError("Could not create the sample. Check the Conda environment and four MCP servers.")
-    return open_lesson(folder)
+    lesson = open_lesson(folder)
+    if mode == "LIVE_FREE" and topic.id != DEFAULT_ID:
+        (archive / "accepted.json").write_text(json.dumps({"topic": topic.id}), "utf-8")
+    return lesson
 
 
 def grade(current, event):
@@ -97,4 +129,7 @@ def grade(current, event):
                      if q.item_id == event["id"] and item_digest(q) == event["digest"]), None)
     if not question or not question.verification or question.verification.status != "COMPUTATION_PASS":
         raise StudioError("This question needs review before grading.")
-    return solver.run(question, str(event["answer"])[:350])
+    answer = event["answer"]
+    if not isinstance(answer, str) or len(answer) > 350:
+        raise StudioError("Enter a response of up to 350 characters.")
+    return solver.run(question, answer)

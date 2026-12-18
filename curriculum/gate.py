@@ -10,6 +10,7 @@ from schemas.evidence import CurriculumMappingRow, VerificationGateStatus as Sta
 from schemas.lesson import LessonBlueprint, LessonBundle, LessonObjective, TeacherBrief
 from verifier.answer_checks import digest
 from verifier.worker import solver
+from topics.registry import DEFAULT_ID, topic_for_brief
 
 REVIEW_PATH = Path(__file__).with_name("reviews.json")
 DRAFT = Status.DRAFT_WITH_WARNINGS
@@ -31,19 +32,27 @@ def audit_blueprint(bp: LessonBlueprint, required_ids: list[str], brief: Teacher
     required = set(required_ids)
     target = brief.duration_mins if brief else bp.duration_mins
     issues = []
+    phases = [a.phase for a in bp.activities]
+    required_phases = ["Hook / Pre-test", "Direct Instruction", "Guided Practice",
+                       "Tiered Practice", "Post-test & Wrap-up"]
+    # Older plans combine guided practice and the mid-check.
+    if "Mid-check" in phases:
+        required_phases.insert(3, "Mid-check")
+    elif not any(a.phase == "Guided Practice" and "mid" in (a.title + a.teacher_actions).lower()
+                 for a in bp.activities):
+        issues.append("Missing mid-check activity.")
+    if phases != required_phases:
+        issues.append("Lesson phases are missing, duplicated or out of order.")
     with closing(CurriculumEvidenceStore()) as store:
         if brief:
-            if (brief.curriculum_id != "HK_EDB_SS_MATH_CP" or
-                    brief.curriculum_version != next(iter(store.records.values())).source_version or
-                    brief.learning_unit != TeacherBrief().learning_unit):
-                issues.append("Unsupported curriculum, version or unit.")
-            if not brief.target_labels:
-                issues.append("Missing target labels.")
-            for label in brief.target_labels:
-                matches = [r.evidence_id for r in store.records.values() if r.official_label == label]
-                if not matches:
-                    issues.append(f"Unknown learning objective {label}.")
-                required.update(matches)
+            try:
+                topic = topic_for_brief(brief)
+            except ValueError as exc:
+                issues.append(str(exc))
+            else:
+                required.update(topic.evidence(label) for label in brief.target_labels)
+                if not refs <= topic.allowed_evidence:
+                    issues.append("An objective refers to a source outside the selected topic.")
         if not store.validate_ids(sorted(refs))["all_valid"]:
             issues.append("Unverified objective reference.")
     if not total == target == bp.duration_mins:
@@ -96,6 +105,11 @@ def evaluate_bundle(source: LessonBundle, visual_digest: str = "") -> LessonBund
     # Re-evaluate derived warnings from scratch after edits or a new local review.
     issues = []
     issues.extend(audit_blueprint(bp, [], bundle.brief)["issues"])
+    try:
+        topic = topic_for_brief(bundle.brief)
+    except ValueError:
+        topic = None
+    skills = {skill: topic.evidence(label) for skill, label, _ in topic.skills} if topic else {}
     if not 40 <= bundle.brief.duration_mins <= 60:
         issues.append("P0 lessons must last 40 to 60 minutes.")
     if {i.tier for i in bundle.tiered_exercises} != {"Basic", "Intermediate", "Advanced"}:
@@ -103,14 +117,34 @@ def evaluate_bundle(source: LessonBundle, visual_digest: str = "") -> LessonBund
     if {i.diagnostic_stage for i in bundle.diagnostics} != {"Pre-test", "Mid-test", "Post-test"}:
         issues.append("Incomplete diagnostic stages.")
     objectives = {o.objective_id for o in bp.objectives}
+    objective_refs = {o.objective_id: set(o.evidence_ids) for o in bp.objectives}
+    assessed_refs = {ref for i in items for ref in i.evidence_ids}
+    seen_tasks = {}
     if {oid for i in bundle.diagnostics for oid in i.objective_ids} != objectives:
         issues.append("Diagnostics must cover every objective.")
     for kind, group in groups:
         if not group or any(i.item_kind != kind for i in group):
             issues.append(f"Missing or misplaced {kind}.")
         for item in group:
+            if topic and not set(item.evidence_ids) <= topic.allowed_evidence:
+                issues.append(f"{item.item_id}: evidence outside the selected topic.")
+            if topic and topic.id != DEFAULT_ID and (item.item_type != "topic_numeric" or
+                    [skills.get(item.parameters.get("skill"))] != item.evidence_ids):
+                issues.append(f"{item.item_id}: assessment skill or curriculum reference differs from the topic.")
+            if topic and topic.id == DEFAULT_ID and item.item_type == "topic_numeric":
+                issues.append(f"{item.item_id}: assessment skill differs from the topic.")
             if not item.objective_ids or not set(item.objective_ids) <= objectives:
                 issues.append(f"{item.item_id}: missing or unknown objective.")
+            elif any(not objective_refs[oid].intersection(item.evidence_ids) for oid in item.objective_ids):
+                issues.append(f"{item.item_id}: evidence does not match the linked objective.")
+            if (kind == "tiered_exercise") != (item.tier is not None) or (
+                    (kind == "diagnostic") != (item.diagnostic_stage is not None)):
+                issues.append(f"{item.item_id}: missing or misplaced tier or diagnostic stage.")
+            if item.item_type == "quadratic_solve_roots":
+                task = tuple(str(item.parameters.get(k)) for k in "abc")
+                if task in seen_tasks:
+                    issues.append(f"{item.item_id}: repeats the equation in {seen_tasks[task]}.")
+                seen_tasks[task] = item.item_id
             if not item.question_text or not item.step_by_step_solution:
                 issues.append(f"{item.item_id}: question or solution missing.")
             if kind == "diagnostic" and not all([item.diagnostic_purpose, item.misconception_targeted,
@@ -120,6 +154,10 @@ def evaluate_bundle(source: LessonBundle, visual_digest: str = "") -> LessonBund
         rows = build_rows([*bp.objectives, *items], store)
         refs = {eid for r in rows for eid in r.evidence_ids}
         bundle.evidence_records = [r for k, r in store.records.items() if k in refs]
+        for record in bundle.evidence_records:
+            if (record.official_label in bundle.brief.target_labels and record.evidence_id not in assessed_refs
+                    and record.official_label != "1.3"):
+                issues.append(f"LO {record.official_label}: no worked example or question covers this target.")
     counts = Counter(r.item_id for r in rows)
     if bundle.recovery:
         if Counter(e.item_id for e in bundle.recovery) != Counter(i.item_id for i in items):
