@@ -80,8 +80,10 @@ def render_topic_png(output_path: Path, topic_id: str) -> Path:
         for index, (label, points) in enumerate(series.items()):
             x, y = zip(*points)
             if style == "bars":
-                ax.bar(np.arange(len(x)) + index * .33, y, width=.31, label=label)
-                ax.set_xticks(np.arange(len(x)) + .165, x)
+                group_width = .8 / len(series)
+                offset = (index - (len(series)-1)/2) * group_width
+                ax.bar(np.arange(len(x)) + offset, y, width=group_width * .92, label=label)
+                ax.set_xticks(np.arange(len(x)), x)
             elif style == "points":
                 ax.scatter(x, y, label=label)
             else:
@@ -121,6 +123,8 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
     prs.slide_width, prs.slide_height = Inches(13+1/3), Inches(7.5)
     bp = bundle.blueprint
     topic = topic_for_brief(bundle.brief)
+    def reference(label):
+        return f"LO {label}" if topic.subject == "Mathematics" else label
     rows = {row.item_id: row for row in bundle.mapping_table}
     events = {event.item_id: event for event in bundle.recovery}
 
@@ -160,7 +164,7 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
         for i, obj in enumerate(bp.objectives[start:start+3]):
             y = 1.98 + i*1.53
             row = rows[obj.objective_id]
-            _text(slide, f"{obj.objective_id}   /   LO {', '.join(row.official_labels)}",
+            _text(slide, f"{obj.objective_id}   /   {reference(', '.join(row.official_labels))}",
                   .72, y, 11.8, .33, 13, TEAL, True)
             _text(slide, obj.statement, .72, y+.38, 11.8, 1.06, 19)
         slide.notes_slide.notes_text_frame.text = "\n".join(
@@ -176,7 +180,7 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
             badge = "    /    " + ("Injected test case" if event.injected else event.outcome.replace("_", " "))
             notes = f"{event.outcome}  {event.template_id or ''}\n" + "\n".join(
                 f"{s.action} — {s.status.value} — key {s.answer}  {' '.join(s.reasons)}" for s in event.steps)
-        slide = page(f"{item.item_id}    /    LO {', '.join(row.official_labels)}{badge}", stage)
+        slide = page(f"{item.item_id}    /    {reference(', '.join(row.official_labels))}{badge}", stage)
         if row.computation_status != Status.COMPUTATION_PASS:
             _text(slide, "Question withheld for teacher review.", .72, 2.4, 11.8, 1.2, 24)
             slide.notes_slide.notes_text_frame.text = "\n".join([*item.verification.failure_reasons, notes])
@@ -231,7 +235,7 @@ def _render(bundle: LessonBundle, image: Path, path: Path):
             for j, (label, url, pdf, printed) in enumerate(zip(
                     row.official_labels, row.source_urls, row.pdf_pages, row.printed_pages)):
                 width = 5.65 / len(row.official_labels)
-                _text(slide, f"LO {label} · p. {printed}", 3.25+j*width, y, width-.08, .8, 13,
+                _text(slide, f"{reference(label)} · p. {printed}", 3.25+j*width, y, width-.08, .8, 13,
                       TEAL, url=f"{url}#page={pdf}")
             _text(slide, f"{row.computation_status.value}\n{row.alignment_status.value}",
                   9.05, y, 3.65, .8, 12, MUTED)

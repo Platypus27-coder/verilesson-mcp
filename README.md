@@ -23,9 +23,9 @@ Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Exte
 
 ## Knowledge library
 
-Open **Knowledge library** to search 57 topics and filter six subjects. **Lesson available** marks eighteen topics that can create a lesson with a quiz, teaching visual, editable PowerPoint and a curriculum map. Other entries provide a short explanation and a self-check. Use **Availability → Has Live AI** to see the topics with a tested live provider and Replay. All eighteen lesson topics have an offline sample.
+Open **Knowledge library** to search 58 topics and filter six subjects. **Lesson available** marks 27 topics that can create a lesson with a quiz, teaching visual, editable PowerPoint and a curriculum map. Other entries provide a short explanation and a self-check. Use **Availability → Has Live AI** to see the topics with a tested live provider and Replay. All 27 lesson topics have an offline sample.
 
-See the [Phase 3C review and verified coverage](docs/review_phase3c.md) and the [guide to adding a topic](docs/review_phase3b.md).
+Physics, Chemistry and Biology lessons use official EDB section references, three graded multiple-choice diagnostics and three tiered numeric exercises. See the [Phase 3D science review](docs/review_phase3d.md), the [Phase 3C review and verified coverage](docs/review_phase3c.md) and the [guide to adding a topic](docs/review_phase3b.md).
 
 ## Run offline checks and regenerate the CLI sample
 

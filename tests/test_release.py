@@ -108,7 +108,8 @@ def test_curriculum_queries_and_objectives(bundle):
     try:
         for query in ("1.5", "LO 1.5"):
             assert [r.official_label for r in store.search(query)] == ["1.5"]
-        assert store.search("photosynthesis") == []
+        assert [r.evidence_id for r in store.search("photosynthesis")] == ["EDB_BIOLOGY_PHOTOSYNTHESIS"]
+        assert not store.search("xylophone")
         assert store.search("discriminant AND roots")
         assert not store.search("LO 9.9")
     finally:

@@ -1074,5 +1074,729 @@
     ],
     "note": "",
     "curriculum": "HK_EDB_SS_MATH_CP"
+  },
+  {
+    "id": "forces",
+    "title": "Net force and Newton’s second law",
+    "unit": "Force and Motion — Newton’s laws",
+    "strand": "Mechanics",
+    "concept": "Acceleration follows the signed net force. For a given force, more mass means less acceleration.",
+    "explore": "Compare acceleration when the forces balance, and when the resultant changes sign.",
+    "curriculum": "HK_EDB_SS_PHYSICS",
+    "skills": [
+      [
+        "signed_force",
+        "Newton’s Second Law of motion",
+        "Find the signed resultant of two opposing forces."
+      ],
+      [
+        "net_force_from_mass",
+        "Newton’s Second Law of motion",
+        "Relate force, mass and acceleration."
+      ],
+      [
+        "acceleration_from_forces",
+        "Newton’s Second Law of motion",
+        "Combine opposing forces, then find signed acceleration."
+      ]
+    ],
+    "examples": [
+      [
+        11,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        20,
+        8,
+        4
+      ],
+      [
+        4,
+        14,
+        5
+      ]
+    ],
+    "visual": "newton_force",
+    "note": "Use an ideal one-dimensional model with right as the positive direction.",
+    "diagnostic_options": {
+      "PRE": [
+        "3",
+        "-3",
+        "15"
+      ],
+      "MID": [
+        "7",
+        "12",
+        "4/3"
+      ],
+      "POST": [
+        "2",
+        "-2",
+        "18/5"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Adding opposing force magnitudes gives the wrong sign.",
+      "MID": "Net force uses the product of mass and acceleration.",
+      "POST": "The acceleration has the sign of the resultant force."
+    }
+  },
+  {
+    "id": "waves",
+    "title": "Frequency, wavelength and wave speed",
+    "unit": "Wave Motion — Nature and properties of waves",
+    "strand": "Waves",
+    "concept": "Frequency counts cycles per second. Wavelength measures the distance per cycle.",
+    "explore": "Compare how wavelength changes at fixed wave speed.",
+    "curriculum": "HK_EDB_SS_PHYSICS",
+    "skills": [
+      [
+        "wave_speed",
+        "Wave motion and propagation",
+        "Calculate wave speed from wavelength and frequency."
+      ],
+      [
+        "wave_period",
+        "Wave motion and propagation",
+        "Convert frequency to period."
+      ],
+      [
+        "wave_wavelength",
+        "Wave motion and propagation",
+        "Rearrange the wave equation to find wavelength."
+      ]
+    ],
+    "examples": [
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        8
+      ],
+      [
+        5
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        18,
+        6
+      ],
+      [
+        14,
+        4
+      ]
+    ],
+    "visual": "wave_relations",
+    "note": "Wavelength is a distance. Period is a time.",
+    "diagnostic_options": {
+      "PRE": [
+        "7",
+        "4/3",
+        "12"
+      ],
+      "MID": [
+        "8",
+        "1/8",
+        "4"
+      ],
+      "POST": [
+        "7/2",
+        "56",
+        "2/7"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Wave speed requires a product rather than a sum.",
+      "MID": "Period is the reciprocal of frequency.",
+      "POST": "Wave speed divided by frequency gives a length."
+    }
+  },
+  {
+    "id": "circuits",
+    "title": "Direct-current circuits",
+    "unit": "Electricity and Magnetism — Direct-current circuits",
+    "strand": "Electricity",
+    "concept": "For ideal resistors, current depends on potential difference and equivalent resistance.",
+    "explore": "Compare the same two resistors in series and parallel.",
+    "curriculum": "HK_EDB_SS_PHYSICS",
+    "skills": [
+      [
+        "dc_current",
+        "Resistance",
+        "Calculate current for a stated voltage and resistance."
+      ],
+      [
+        "series_resistance",
+        "Series and parallel circuits",
+        "Find equivalent resistance in series."
+      ],
+      [
+        "parallel_resistance",
+        "Series and parallel circuits",
+        "Calculate equivalent resistance from reciprocal sums."
+      ]
+    ],
+    "examples": [
+      [
+        9,
+        3
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "visual": "circuit_curves",
+    "note": "Calculations use ideal components with positive resistances.",
+    "diagnostic_options": {
+      "PRE": [
+        "3",
+        "48",
+        "1/3"
+      ],
+      "MID": [
+        "24",
+        "12/5",
+        "10"
+      ],
+      "POST": [
+        "15",
+        "18/5",
+        "3/2"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Dividing resistance by voltage reverses the current formula.",
+      "MID": "For series resistors, add resistances directly.",
+      "POST": "The parallel equivalent is smaller than either individual resistance."
+    }
+  },
+  {
+    "id": "periodic",
+    "title": "Atomic structure, isotopes and ions",
+    "unit": "Microscopic World I — Atomic structure",
+    "strand": "Matter",
+    "concept": "Atomic number counts protons. Mass number counts nucleons. Ion charge changes the electron count.",
+    "explore": "Compare particles of the same element across isotopes and charge states.",
+    "curriculum": "HK_EDB_SS_CHEMISTRY",
+    "skills": [
+      [
+        "neutrons",
+        "Atomic structure",
+        "Infer neutron count from atomic and mass numbers."
+      ],
+      [
+        "ion_electrons",
+        "Atomic structure",
+        "Use a signed ion charge to count electrons."
+      ],
+      [
+        "isotope_mean_mass",
+        "Atomic structure",
+        "Calculate a weighted isotopic mean from abundances."
+      ]
+    ],
+    "examples": [
+      [
+        23,
+        11
+      ],
+      [
+        35,
+        17
+      ],
+      [
+        17,
+        -1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        27,
+        13
+      ],
+      [
+        35,
+        37,
+        75
+      ],
+      [
+        10,
+        11,
+        20
+      ]
+    ],
+    "visual": "atomic_counts",
+    "note": "Isotopic masses in the quiz are simplified whole-number values.",
+    "diagnostic_options": {
+      "PRE": [
+        "17",
+        "18",
+        "35"
+      ],
+      "MID": [
+        "16",
+        "17",
+        "18"
+      ],
+      "POST": [
+        "21/2",
+        "51/5",
+        "54/5"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Only the atomic number counts protons. The mass number counts protons and neutrons together.",
+      "MID": "A negative ion has more electrons than protons.",
+      "POST": "The more abundant isotope contributes more to the average."
+    }
+  },
+  {
+    "id": "moles",
+    "title": "The mole and chemical equations",
+    "unit": "Metals — Reacting masses",
+    "strand": "Reactions",
+    "concept": "Molar mass converts between mass and amount. Balanced coefficients compare amounts in moles.",
+    "explore": "Track the same amount through a mass conversion and a coefficient ratio.",
+    "curriculum": "HK_EDB_SS_CHEMISTRY",
+    "skills": [
+      [
+        "moles_from_mass",
+        "Reacting masses",
+        "Calculate amount from mass and molar mass."
+      ],
+      [
+        "mass_from_moles",
+        "Reacting masses",
+        "Calculate mass from a stated amount and molar mass."
+      ],
+      [
+        "bicarbonate_ratio",
+        "Reacting masses",
+        "Read a mole ratio from a balanced equation."
+      ]
+    ],
+    "examples": [
+      [
+        36,
+        18
+      ],
+      [
+        22,
+        44
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        2,
+        44
+      ],
+      [
+        10,
+        40
+      ],
+      [
+        3
+      ],
+      [
+        7
+      ]
+    ],
+    "visual": "mole_mass",
+    "note": "The bicarbonate equation is a paper calculation with complete conversion assumed.",
+    "diagnostic_options": {
+      "PRE": [
+        "1/2",
+        "2",
+        "968"
+      ],
+      "MID": [
+        "6",
+        "54",
+        "18"
+      ],
+      "POST": [
+        "14",
+        "7",
+        "7/2"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "To find moles, divide mass by molar mass.",
+      "MID": "Mass is the product of amount and molar mass.",
+      "POST": "The coefficient ratio is one mole of carbon dioxide per two moles of bicarbonate."
+    }
+  },
+  {
+    "id": "concentration",
+    "title": "Concentration and dilution",
+    "unit": "Acids and Bases — Concentration and dilution",
+    "strand": "Solutions",
+    "concept": "Concentration expresses amount per volume. In dilution, the solute amount stays fixed as volume increases.",
+    "explore": "Compare concentrations before and after a change in final volume.",
+    "curriculum": "HK_EDB_SS_CHEMISTRY",
+    "skills": [
+      [
+        "molar_concentration",
+        "Concentration of solutions",
+        "Convert mmol and mL to amount concentration."
+      ],
+      [
+        "solute_millimoles",
+        "Concentration of solutions",
+        "Find solute amount from concentration and volume."
+      ],
+      [
+        "diluted_concentration",
+        "Volumetric analysis involving acids and alkalis",
+        "Use conservation of solute to calculate final concentration."
+      ]
+    ],
+    "examples": [
+      [
+        12,
+        60
+      ],
+      [
+        15,
+        75
+      ],
+      [
+        2,
+        20
+      ],
+      [
+        3,
+        30
+      ],
+      [
+        18,
+        45
+      ],
+      [
+        2,
+        25,
+        100
+      ],
+      [
+        1,
+        30,
+        120
+      ]
+    ],
+    "visual": "dilution_curve",
+    "note": "Use the stated final solution volume and keep the units consistent.",
+    "diagnostic_options": {
+      "PRE": [
+        "5",
+        "1/5",
+        "1/5000"
+      ],
+      "MID": [
+        "10",
+        "1/25",
+        "40"
+      ],
+      "POST": [
+        "4",
+        "1/4",
+        "1"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "The conversion factors for mmol and mL cancel in the ratio.",
+      "MID": "Multiplying concentration by the stated volume in mL gives mmol.",
+      "POST": "Final concentration uses the final volume, including the original solution."
+    }
+  },
+  {
+    "id": "inheritance",
+    "title": "Mendelian inheritance in peas",
+    "unit": "Genetics and Evolution — Basic genetics",
+    "strand": "Inheritance",
+    "concept": "Under a one-gene model, each parent contributes one allele. Genotype and phenotype answer different questions.",
+    "explore": "Compare genotype and phenotype fractions using equally likely Punnett-square cells.",
+    "curriculum": "HK_EDB_SS_BIOLOGY",
+    "skills": [
+      [
+        "pea_heterozygous",
+        "Basic genetics",
+        "Find the heterozygous fraction from a monohybrid cross."
+      ],
+      [
+        "pea_dominant",
+        "Basic genetics",
+        "Combine genotypes with the dominant phenotype."
+      ],
+      [
+        "pea_recessive",
+        "Basic genetics",
+        "Predict the fraction with a recessive phenotype."
+      ]
+    ],
+    "examples": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "visual": "mendel_counts",
+    "note": "Idealized pea crosses assume Mendelian segregation and complete dominance.",
+    "diagnostic_options": {
+      "PRE": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "MID": [
+        "1/4",
+        "1/2",
+        "3/4"
+      ],
+      "POST": [
+        "0",
+        "1/4",
+        "3/4"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Each offspring gets one allele from each parent.",
+      "MID": "The dominant phenotype includes both AA and Aa.",
+      "POST": "Under complete dominance, only aa expresses the recessive phenotype."
+    }
+  },
+  {
+    "id": "photosynthesis",
+    "title": "Photosynthesis and light-response data",
+    "unit": "Cells and Molecules of Life — Photosynthesis",
+    "strand": "Cellular energetics",
+    "concept": "Photosynthesis converts light energy into chemical energy. Net oxygen output can serve as a proxy in model data.",
+    "explore": "Compare the rising part of a response curve with a plateau.",
+    "curriculum": "HK_EDB_SS_BIOLOGY",
+    "skills": [
+      [
+        "oxygen_proxy_rate",
+        "Photosynthesis",
+        "Calculate a mean net oxygen rate for a simulated data point."
+      ],
+      [
+        "oxygen_rate_change",
+        "Photosynthesis",
+        "Compare net oxygen rates at two light levels."
+      ],
+      [
+        "oxygen_rate_ratio",
+        "Photosynthesis",
+        "Interpret ratios in simulated light-response data."
+      ]
+    ],
+    "examples": [
+      [
+        9,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "visual": "light_response",
+    "note": "Synthetic classroom data. Net oxygen output is not gross photosynthesis, and a plateau alone does not identify the limiting factor.",
+    "diagnostic_options": {
+      "PRE": [
+        "1/2",
+        "2",
+        "32"
+      ],
+      "MID": [
+        "3",
+        "11",
+        "7/4"
+      ],
+      "POST": [
+        "0",
+        "1",
+        "6"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "An output reading is a quantity. Divide by the observation time to obtain a rate.",
+      "MID": "Compare rate readings by subtracting the first from the second.",
+      "POST": "Equal readings give a ratio of one. The identity of any limiting factor requires more evidence."
+    }
+  },
+  {
+    "id": "ecosystems",
+    "title": "Energy transfer in food chains",
+    "unit": "Organisms and Environment — Ecosystems",
+    "strand": "Ecology",
+    "concept": "Energy passes from one trophic level to another. The fraction transferred can differ at each step.",
+    "explore": "Compare two chains with the same starting energy and different conversion efficiencies.",
+    "curriculum": "HK_EDB_SS_BIOLOGY",
+    "skills": [
+      [
+        "energy_transfer",
+        "Ecosystems",
+        "Find energy passed on using a given percentage."
+      ],
+      [
+        "transfer_efficiency",
+        "Ecosystems",
+        "Calculate the percentage transferred to the next trophic level."
+      ],
+      [
+        "energy_two_levels",
+        "Ecosystems",
+        "Apply two successive transfer efficiencies."
+      ]
+    ],
+    "examples": [
+      [
+        800,
+        10
+      ],
+      [
+        600,
+        15
+      ],
+      [
+        500,
+        50
+      ],
+      [
+        600,
+        90
+      ],
+      [
+        400,
+        20
+      ],
+      [
+        1000,
+        20,
+        15
+      ],
+      [
+        800,
+        10,
+        25
+      ]
+    ],
+    "visual": "trophic_energy",
+    "note": "The percentages are model inputs and vary between transfers. Energy not transferred to the next level still goes elsewhere.",
+    "diagnostic_options": {
+      "PRE": [
+        "9",
+        "90",
+        "400"
+      ],
+      "MID": [
+        "1/10",
+        "10",
+        "450"
+      ],
+      "POST": [
+        "20",
+        "80",
+        "280"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Convert the transfer percentage to a fraction before multiplying.",
+      "MID": "The earlier trophic level supplies the denominator.",
+      "POST": "The second efficiency applies to the energy received after the first transfer."
+    }
   }
 ]

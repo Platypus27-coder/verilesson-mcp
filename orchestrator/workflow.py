@@ -167,7 +167,7 @@ async def run(brief: TeacherBrief, output: Path, mode="MOCK", run_id="", record=
 
         required = []
         for label in brief.target_labels:
-            hits = await call("curriculum", "search_curriculum_nodes", query=label)
+            hits = await call("curriculum", "search_curriculum_nodes", query=topic.evidence(label))
             if len(hits) != 1 or hits[0]["official_label"] != label:
                 raise ValueError(f"Unknown objective {label}.")
             required.append(hits[0]["evidence_id"])

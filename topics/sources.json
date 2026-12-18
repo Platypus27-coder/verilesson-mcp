@@ -8,6 +8,33 @@
     "subject": "Physics",
     "directory": "edb_physics",
     "id_format": "EDB_PHYSICS_{label}",
-    "aliases": {"Position and movement": "EDB_PHYSICS_FMa"}
+    "aliases": {
+      "Position and movement": "EDB_PHYSICS_FMa",
+      "Newton’s Second Law of motion": "EDB_PHYSICS_NEWTON2",
+      "Wave motion and propagation": "EDB_PHYSICS_WAVES",
+      "Resistance": "EDB_PHYSICS_RESISTANCE",
+      "Series and parallel circuits": "EDB_PHYSICS_CIRCUITS"
+    }
+  },
+  "HK_EDB_SS_CHEMISTRY": {
+    "subject": "Chemistry",
+    "directory": "edb_chemistry",
+    "id_format": "EDB_CHEMISTRY_{label}",
+    "aliases": {
+      "Atomic structure": "EDB_CHEMISTRY_ATOMIC",
+      "Reacting masses": "EDB_CHEMISTRY_MOLES",
+      "Concentration of solutions": "EDB_CHEMISTRY_CONCENTRATION",
+      "Volumetric analysis involving acids and alkalis": "EDB_CHEMISTRY_DILUTION"
+    }
+  },
+  "HK_EDB_SS_BIOLOGY": {
+    "subject": "Biology",
+    "directory": "edb_biology",
+    "id_format": "EDB_BIOLOGY_{label}",
+    "aliases": {
+      "Basic genetics": "EDB_BIOLOGY_MENDEL",
+      "Photosynthesis": "EDB_BIOLOGY_PHOTOSYNTHESIS",
+      "Ecosystems": "EDB_BIOLOGY_ECOSYSTEMS"
+    }
   }
 }

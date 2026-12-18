@@ -1,19 +1,12 @@
 """Registered exact problems for curated lesson topics."""
-from dataclasses import dataclass
 from fractions import Fraction
 from math import comb, perm
-from typing import Callable
 
 import sympy as sp
 
 
-@dataclass(frozen=True)
-class Task:
-    arity: int
-    question: str
-    compute: Callable[..., int | Fraction | sp.Expr | sp.Set]
-    method: str
-    condition: bool = False
+from topics.science import SCIENCE_TASKS
+from topics.tasks import Task
 
 
 def _quadratic_intersection_x(b, c, m, k):
@@ -29,6 +22,7 @@ def _intersection_count(b, c, m, k):
 
 
 TASKS = {
+    **SCIENCE_TASKS,
     "function_value": Task(3, "Given f(x) = ({0})x + ({1}), find f({2}).",
                            lambda m,b,x: m*x+b, "Substitute {2} for x. Multiply by ({0}) and add ({1})."),
     "axis": Task(3, "Find the x-coordinate of the axis of symmetry of y = ({0})x² + ({1})x + ({2}).",
@@ -154,6 +148,8 @@ def evaluate_task(parameters):
     values = [parameters[k] for k in keys]
     if any(type(v) is not int or abs(v) > 1000 for v in values):
         raise ValueError("Expected bounded integer parameters.")
+    if task.valid and not task.valid(*values):
+        raise ValueError("Inputs are outside the registered problem domain.")
     a, b, c, *_ = (values + [None] * 3)
     if (skill in {"axis", "extreme_value", "direct_variation", "joint_variation"} and a == 0
             or skill == "joint_variation" and b == 0
@@ -192,7 +188,8 @@ def evaluate_task(parameters):
     result = sp.sympify(task.compute(*values))  # Only receives numbers from registered Python functions.
     if not task.condition and (result.is_real is not True or result.is_finite is not True or result.has(sp.log)):
         raise ValueError("Expected a finite exact answer in the supported format.")
-    return task.question.format(*values), result, task.method.format(*values)
+    display = task.display(*values) if task.display else values
+    return task.question.format(*display), result, task.method.format(*display)
 
 
 def format_answer(result):

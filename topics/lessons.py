@@ -36,15 +36,19 @@ def lesson_items(topic, examples=None):
     for role, stage, index, evidence, params, question, result, method in cases(
             topic, topic.examples if examples is None else examples):
         diagnostic = role == "diagnostic"
+        item_id = ids.get(stage, "EXAMPLE")
+        focus = (topic.diagnostic_focus or {}).get(item_id)
         item = GeneratedItem(
-            item_id=ids.get(stage, "EXAMPLE"), item_kind=role, item_type="topic_numeric",
+            item_id=item_id, item_kind=role, item_type="topic_numeric",
             tier=stage if role == "tiered_exercise" else None,
             diagnostic_stage=stage if diagnostic else None,
             diagnostic_purpose=topic.skills[index][2] if diagnostic else None,
-            misconception_targeted="Using the inputs in the wrong order or omitting a required step." if diagnostic else None,
+            misconception_targeted=(focus or "Using the inputs in the wrong order or omitting a required step.")
+            if diagnostic else None,
             evidence_ids=[evidence], objective_ids=[f"OBJ-{index+1}"], question_text=question,
             parameters=params, proposed_answer=result, step_by_step_solution=f"{method} The result is {result}.",
             feedback_correct=f"Correct. {method}", feedback_incorrect=method,
+            options=(topic.diagnostic_options or {}).get(item_id) if examples is None else None,
         )
         items[group[role]].append(item)
     return {key: [item.model_dump() for item in group] for key, group in items.items()}
@@ -77,6 +81,7 @@ def lesson_plan(topic, brief):
                          student_actions=students, objective_ids=[f"OBJ-{i}" for i in objectives])
                     for phase, title, duration, teacher, students, objectives in stages],
         key_concepts=[topic.concept], challenging_areas=[topic.explore],
-        common_misconceptions=["Applying a rule before checking the meaning of its inputs."],
+        common_misconceptions=(list(topic.diagnostic_focus.values()) if topic.diagnostic_focus else
+                               ["Applying a rule before checking the meaning of its inputs."]),
         differentiation_strategy=scaffold + (" " + topic.note if topic.note else ""),
     )

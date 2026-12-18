@@ -46,6 +46,8 @@ class Topic:
     visual: str
     note: str = ""
     live: bool = False
+    diagnostic_options: dict[str, list[str]] | None = None
+    diagnostic_focus: dict[str, str] | None = None
 
     @property
     def subject(self):

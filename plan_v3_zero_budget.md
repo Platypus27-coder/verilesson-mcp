@@ -24,12 +24,14 @@
 
 Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng luồng hai yêu cầu hiện có. Sáu chủ đề đã qua thử nghiệm thực tế dùng một yêu cầu để sinh các bộ số cho bảy câu hỏi. Chương trình, dạng đề, đồ thị và đáp án do bộ quy tắc cục bộ tạo và kiểm tra. Đầu vào sai miền hoặc câu không qua xác minh dừng luồng. Bản ghi đi kèm phiên bản prompt để có thể chạy lại ngoại tuyến. Kết quả vẫn chờ giáo viên duyệt. Xem [review Phase 3C](docs/review_phase3c.md).
 
+**Phase 3D.** Studio có 27 chủ đề tạo được bài trong thư viện 58 mục. Bổ sung ba bài Vật lý, ba bài Hóa học và ba bài Sinh học. Bảng đối chiếu dùng ba tài liệu môn học riêng của EDB. Nguồn của bài chuyển động cũ đã được cập nhật sang tài liệu Vật lý. Các bài mới có ba câu chẩn đoán trắc nghiệm, ba bài luyện tập, lời giải tính theo mô hình, minh họa và PowerPoint 12 slide. Chín bài mới chạy ngoại tuyến và chờ giáo viên duyệt. Xem [review Phase 3D](docs/review_phase3d.md).
+
 | Giai đoạn cập nhật | Đích kiểm chứng |
 |---|---|
 | Phase 3A | Kiểm thử luồng phương trình bậc hai từ giao diện đến tệp xuất. |
 | Phase 3B | Dùng chung bốn MCP cho nhiều chủ đề và hai môn tạo bài. Đối chiếu nguồn theo từng chương trình và gắn bộ xác minh theo dạng bài. |
 | Phase 3C | Đã bổ sung tám bài Toán và kiểm tra sáu chủ đề Live AI mới. Tập nghiệm bất phương trình được chấm theo tập hợp. Nghiệm thu sư phạm độc lập ở Phase 4. |
-| Phase 3D | Mở rộng thêm bài Vật lý và thẩm định khả năng tạo bài Hóa học, Sinh học. Bổ sung nguồn, kiểm tra đáp án và mô hình tương tác phù hợp. |
+| Phase 3D | Bổ sung chín bài khoa học có chấm quiz và xuất tài liệu. Đối chiếu mã nguồn theo từng môn. |
 | Phase 4 | Đánh giá hiệu quả với giáo viên và benchmark giữ riêng, đo thời gian soạn, lỗi còn sót và mức độ phù hợp chương trình. |
 | Phase 5 | Nghiệm thu thiết bị demo và chuẩn bị hồ sơ tiếng Anh. |
 

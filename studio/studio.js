@@ -194,15 +194,16 @@ export default function studio({parentElement,data,setTriggerValue}) {
 
   function evidence(){
     const records = new Map(lesson.evidence_records.map(r=>[r.evidence_id,r]))
+    const reference = label => (topic.subject==="Mathematics"?"LO ":"")+esc(label)
     return header("Curriculum map",`Hong Kong Senior Secondary ${esc(topic.subject)} · ${esc(lesson.brief.curriculum_version)}`)+
       `<section class="panel">${lesson.mapping_table.map(row=>`<details>
-        <summary><small>${esc(row.item_id)} · ${row.official_labels.map(l=>"LO "+esc(l)).join(", ")}</small>${math(row.item_label)}</summary>
+        <summary><small>${esc(row.item_id)} · ${row.official_labels.map(reference).join(", ")}</small>${math(row.item_label)}</summary>
         ${tag(row.provenance_status==="PROVENANCE_VALID"?"Source verified":"Check source")}
         ${tag(row.alignment_status==="ALIGNMENT_REVIEWED"?"Alignment reviewed":"Alignment pending","amber")}
         ${row.evidence_ids.map(id=>{
           const r=records.get(id)
           if(!r || !r.source_url.startsWith("https://www.edb.gov.hk/"))return "<p>An EDB source is missing.</p>"
-          return `<blockquote>${esc(r.quote_excerpt || r.official_objective_summary)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(r.source_url)}#page=${r.pdf_page}">EDB · LO ${esc(r.official_label)} · p. ${esc(r.printed_page)} (PDF ${r.pdf_page}) ${icon("send",15)}</a></blockquote>`
+          return `<blockquote>${esc(r.quote_excerpt || r.official_objective_summary)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(r.source_url)}#page=${r.pdf_page}">EDB · ${reference(r.official_label)} · p. ${esc(r.printed_page)} (PDF ${r.pdf_page}) ${icon("send",15)}</a></blockquote>`
         }).join("")}</details>`).join("")}</section>`
   }
 
