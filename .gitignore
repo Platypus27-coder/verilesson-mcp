@@ -26,6 +26,7 @@ artifacts/studio/
 *Participant*Handbook*.pdf
 eval/results/*
 !eval/results/.gitkeep
+competition/phase5/pilot/private/
 
 # OS / IDE
 .DS_Store

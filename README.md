@@ -50,6 +50,10 @@ The [Phase 4 report](docs/review_phase4.md) compares a one-shot AI, AI with curr
 
 Run `python -m eval.stress` offline. Use `python -m eval.benchmark --live --id phase4-repeat` to opt in to the configured free model. Raw results stay in the ignored `eval/results/` directory.
 
+## Phase 5 teacher pilot and competition materials
+
+Use the [teacher pilot kit](competition/phase5/pilot/README.md) to measure time and errors when preparing a lesson with VeriLesson and with a general AI tool. The [competition package](competition/phase5/README.md) also contains the English PowerPoint pitch, a timed demo script and resource disclosures.
+
 ## Reproduce a repair
 
 ```powershell

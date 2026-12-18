@@ -33,7 +33,7 @@ Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng lu�
 | Phase 3C | Đã bổ sung tám bài Toán và kiểm tra sáu chủ đề Live AI mới. Tập nghiệm bất phương trình được chấm theo tập hợp. Nghiệm thu sư phạm độc lập ở Phase 4. |
 | Phase 3D | Bổ sung chín bài khoa học có chấm quiz và xuất tài liệu. Đối chiếu mã nguồn theo từng môn. |
 | Phase 4 | Chạy benchmark có đối chứng về đáp án, liên kết chương trình và thời gian tạo bản nháp. Đánh giá thời gian chỉnh sửa với giáo viên ở đợt thử riêng. |
-| Phase 5 | Nghiệm thu thiết bị demo và chuẩn bị hồ sơ tiếng Anh. |
+| Phase 5 | Đã chuẩn bị bộ pilot giáo viên, proposal PowerPoint tiếng Anh 14 slide và kịch bản demo 3:30. Còn chạy pilot, xác nhận thông tin đội và quay video. |
 
 Các mục P0 bên dưới ghi thiết kế ban đầu cho bài phương trình bậc hai. Các mốc mới ở trên cập nhật thứ tự triển khai.
 
@@ -397,6 +397,14 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 - **Khi quota tắc:** làm unit tests solver, render tests, teacher UX; không rút kết luận từ dữ liệu chưa đủ.
 - **Demo:** giữ 1 live brief + 1 replay đã gắn nhãn. Không quay một workflow giả rồi nói đã chạy được.
 
+### 7.4. Phase 5 · Pilot với giáo viên
+
+[Bộ pilot](competition/phase5/pilot/README.md) dùng hai đề phương trình bậc hai 45 phút và bốn thứ tự ghép cặp. Mỗi giáo viên dùng cả AI thông thường lẫn VeriLesson Live AI. Hai điều kiện cùng nhận nguồn EDB và yêu cầu đầu ra. Mục tiêu đợt đầu là 4–8 giáo viên Toán trung học. Kết quả dùng để tìm vấn đề và chuẩn bị thử nghiệm tiếp theo.
+
+- Chỉ số chính là trung vị chênh lệch thời gian đến khi chấp nhận bài dùng được giữa hai điều kiện, tính trên giáo viên hoàn thành cả hai lượt. Báo thêm thời gian tới bản nháp đầu, số lượt chạm giới hạn 25 phút và lỗi kỹ thuật.
+- Người chấm độc lập xem bản đầu và bản cuối theo cùng rubric. Báo riêng lỗi nghiêm trọng và số cặp có đủ hai bản được chấm ở mỗi thời điểm.
+- Hai CSV trắng và lệnh `python -m eval.teacher_pilot` có sẵn. Hồ sơ cá nhân giữ riêng theo đồng thuận với người tham gia. Chưa có dữ liệu giáo viên hoặc kết luận về thời gian soạn bài.
+
 ## 8. Kế hoạch 2 người và lịch thực hiện (17/12/2026–03/01/2027)
 
 **Member A — Core Engineering:** LLM adapter, schemas, MCP runtime, orchestrator, verifier, test harness, metrics.  
@@ -410,7 +418,7 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 | **22–24/12** | Tích hợp UI với REPLAY, lịch sử sửa và thao tác LIVE chủ động | Quiz, đồ thị tương tác, lớp Foundation và Extended | **G2:** kiểm tra trọn luồng trên giao diện, báo riêng offline và LIVE |
 | **25–26/12** | Khóa prompt, gold, model, tách held-out | Review chéo và video dự phòng | **G3:** freeze P0 trước đo chính thức |
 | **27–29/12** | Benchmark A/B/C theo quota đo được | Proposal và pilot giáo viên nếu được | **G4:** báo n/N, lỗi và giới hạn |
-| **30–31/12** | README/run instructions, architecture, resource disclosures | PPT proposal tiếng Anh, video 3:30, screenshots thật | **G5:** hồ sơ có thể nộp hoàn chỉnh |
+| **30–31/12** | Kiểm proposal và demo trên thiết bị ghi hình | Proposal và kịch bản đã có. Xác nhận thông tin đội, quay video và kiểm tra link chia sẻ | **G5:** hồ sơ có thể nộp hoàn chỉnh |
 | **01–02/01** | End-to-end rehearsal, export raw artifacts | Nộp trước hạn nội bộ **02/01**, kiểm link incognito/email/application no. | **G6:** đã gửi và lưu bằng chứng gửi |
 | **03/01** | Buffer hỗ trợ nộp, không thêm tính năng | Kiểm tra tiếp nhận nếu có | Deadline BTC |
 
@@ -516,32 +524,13 @@ verilesson/
 
 ### Proposal Deck 14 slide (English)
 
-1. Title & promise: VeriLesson MCP.
-2. Team: 2 roles, scope and why now.
-3. Teacher workflow pain + assumptions/evidence.
-4. Baseline failure nếu có bằng chứng. Nếu chỉ có ca kiểm thử thì ghi “Injected test case” và không tuyên bố model sinh ra lỗi đó.
-5. Demo user journey and outputs.
-6. Architecture: 4 actual MCP tools + Cloud free LLM + local CPU verification.
-7. Evidence provenance: EDB LO 1.5 source link/page.
-8. Typed DSL + Independent Solver, verified correction and its limits.
-9. Instructional design: objectives/activities/3-tier/pre-mid-post.
-10. Interactive parabola/quiz + editable PPTX shown live.
-11. Ablation A/B/C results **real**, n/N and failures.
-12. Trust/safety: privacy, no arbitrary code execution, human review.
-13. Zero-budget prototype, measured efficiency and business deployment economics.
-14. Roadmap P1/P2, closing CTA.
+[PowerPoint chỉnh sửa được](competition/phase5/VeriLesson-Pitch.pptx) gồm vấn đề đối chiếu đáp án, quy trình giáo viên, bốn MCP server, nguồn EDB LO 1.5, ca sửa lỗi có chủ đích, minh hoạ đồ thị, benchmark, thời gian, quy tắc duyệt và pilot. Ghi chú trình bày nêu nguồn cùng giới hạn của các số đo. Slide cuối có chỗ để điền tên và mã đăng ký sau khi đội xác nhận. Xem [nguồn và tài nguyên sử dụng](competition/phase5/resources.md).
 
 ### Video 3 phút 30 (độ dài **đề xuất nội bộ**, không gán là quy định BTC)
 
-| Đoạn | Nội dung hình ảnh |
-|---|---|
-| 0:00–0:20 | Problem + promise |
-| 0:20–0:55 | Teacher input → run → 4 MCP trace thật |
-| 0:55–1:35 | Item cố ý sai (**label injected test**) → solver detect → bounded repair |
-| 1:35–2:10 | Click EDB source/LO1.5, 3-tier, pre/mid/post |
-| 2:10–2:45 | Quiz + parabol sliders + feedback |
-| 2:45–3:10 | Mở PPTX sửa chữ/thay ảnh/lưu |
-| 3:10–3:30 | Benchmark measured, resource limits, next milestone |
+[Kịch bản tiếng Anh](competition/phase5/demo-script.md) có lời thoại, mốc thời gian, các thao tác theo nhãn hiện tại và file dự phòng. Demo chính dùng mẫu offline với câu giữa bài được chèn sai có chủ đích. CLI trong môi trường Conda `verilesson` xác nhận số sai −7 được sửa thành 25, xuất 12 slide và giữ trạng thái `DRAFT_WITH_WARNINGS`.
+
+**Trạng thái G5.** Bộ tài liệu đã có. Còn điền thông tin đội, quay và kiểm tra link video. Kit pilot có thể dùng độc lập với việc quay. Đối chiếu yêu cầu nộp ở [thông báo công khai của Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) và hướng dẫn dành cho đội đã đăng ký. Lượt pytest Phase 5 trong Conda qua 195/195.
 
 **Nguyên tắc video:** phản hồi chạy thật; nếu chỉnh thời gian hoặc dùng replay phải ghi. Không tự tạo số liệu “95%, 90s, 0.15$” rồi nói đã đạt. Đóng góp chính là kiểm chứng nguồn + solver + workflow có thể dùng, không phải chuyện có nhiều model miễn phí.
 
