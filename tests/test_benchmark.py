@@ -1,14 +1,17 @@
 """Benchmark scorer and holdout smoke checks. These tests make no API calls."""
 from contextlib import closing
 
+import pytest
+
 from curriculum.store import CurriculumEvidenceStore
 from eval.benchmark import load_manifest, prepare, verified_draft
 from eval.report import public_report
 from eval.scoring import exact_number, score, summarize
 
 
-def test_gold_and_runtime_agree_for_all_held_out_cases():
-    briefs, gold = load_manifest()
+@pytest.mark.parametrize("suite", ["phase4", "extension"])
+def test_gold_and_runtime_agree_for_all_held_out_cases(suite):
+    briefs, gold = load_manifest(suite)
     assert len(briefs) == len({brief["id"] for brief in briefs}) == len(gold) == 12
     assert len({brief["topic"] for brief in briefs}) == 6
     with closing(CurriculumEvidenceStore()) as store:

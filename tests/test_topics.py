@@ -59,9 +59,9 @@ def test_topics_use_exact_answers_and_local_source_records(key, expected):
 
 def test_catalog_and_legacy_lesson():
     entries = catalog()
-    assert len(entries) == len({e["id"] for e in entries}) == 58
+    assert len(entries) == len({e["id"] for e in entries}) == 60
     assert len({e["subject"] for e in entries}) == 6
-    assert sum(bool(e["modes"]) for e in entries) == 27
+    assert sum(bool(e["modes"]) for e in entries) == 29
     assert open_lesson(ARTIFACTS)["topic"]["id"] == DEFAULT_ID
     for topic in ["osmosis", "missing", "../quadratics"]:
         with pytest.raises(StudioError):

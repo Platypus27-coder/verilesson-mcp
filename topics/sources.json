@@ -1,4 +1,26 @@
 {
+  "CN_MOE_JSS_MATH_PEP": {
+    "subject": "Mathematics",
+    "directory": "cn_moe_math_2022",
+    "id_format": "CN_MOE_2022_{label}",
+    "framework": "PEP Grade 9",
+    "region": "Mainland China",
+    "stage": "Grade 9",
+    "part": "Quadratic functions",
+    "authority": "Ministry of Education",
+    "aliases": {
+      "3(3)②": "CN_MOE_2022_QUAD_GRAPH",
+      "3(3)③": "CN_MOE_2022_QUAD_EXTREMA",
+      "3(3)④": "CN_MOE_2022_QUAD_ROOTS"
+    }
+  },
+  "HK_EDB_SS_MATH_M2": {
+    "subject": "Mathematics",
+    "directory": "edb_202611_m2",
+    "id_format": "EDB_M2_U{unit}_LO{label}",
+    "framework": "Hong Kong curriculum · Module 2",
+    "part": "Extended Part, Module 2"
+  },
   "HK_EDB_SS_MATH_CP": {
     "subject": "Mathematics",
     "directory": "edb_202611",

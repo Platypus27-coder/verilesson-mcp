@@ -1,4 +1,5 @@
 """Exercise the production verifier on separately labelled wrong keys and valid controls."""
+import argparse
 from contextlib import closing
 import json
 from fractions import Fraction
@@ -13,9 +14,9 @@ from verifier.worker import solver
 IDS = ("EXAMPLE", "PRE", "MID", "INTER", "BASIC", "ADV", "POST")
 
 
-def run():
+def run(suite="phase4"):
     control_passed = controls = wrong_accepted = wrong_cases = 0
-    briefs, gold = load_manifest()
+    briefs, gold = load_manifest(suite)
     with closing(CurriculumEvidenceStore()) as store:
         for brief in briefs:
             topic, _, _, _ = prepare(brief, store)
@@ -35,4 +36,6 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suite", choices=("phase4", "extension"), default="phase4")
+    print(json.dumps(run(parser.parse_args().suite), indent=2))

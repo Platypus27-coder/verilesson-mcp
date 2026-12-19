@@ -161,7 +161,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
     }).join("")
     return `<section class="hero">
       ${quadratic?illustration:`<img class="topic-hero" src="${esc(data.visualUrl)}" alt="">`}<div class="hero-text">
-      <div class="eyebrow">${icon("cap",18)} SENIOR SECONDARY ${esc(topic.subject.toUpperCase())} <i></i> HONG KONG</div>
+      <div class="eyebrow">${icon("cap",18)} ${esc(topic.stage.toUpperCase())} ${esc(topic.subject.toUpperCase())} <i></i> ${esc(topic.region.toUpperCase())}</div>
       <h1>${esc(title)}</h1>
       <div class="meta"><span>${icon("clock",17)}${bp.duration_mins} min</span><span>${icon("people",18)}${levelName[lesson.brief.class_level]}</span>
       <span>${icon("list",17)}${bp.activities.length} activities</span></div>
@@ -214,17 +214,18 @@ export default function studio({parentElement,data,setTriggerValue}) {
 
   function evidence(){
     const records = new Map(lesson.evidence_records.map(r=>[r.evidence_id,r]))
-    const reference = label => (topic.subject==="Mathematics"?"LO ":"")+esc(label)
+    const reference = label => esc(topic.objective_prefix+label)
     const alignmentReviewed = row => teacherReview.decisions["item:"+row.item_id]?.decision==="approved"
-    return header("Curriculum map",`Hong Kong Senior Secondary ${esc(topic.subject)} · ${esc(lesson.brief.curriculum_version)}`)+
-      `<section class="panel">${lesson.mapping_table.map(row=>`<details>
+    return header("Curriculum map",`${esc(topic.framework)} · ${esc(topic.subject)} · ${esc(lesson.brief.curriculum_version)}`)+
+      `${topic.textbook?`<section class="panel"><a href="${esc(topic.textbook_url)}" target="_blank" rel="noopener noreferrer">${esc(topic.textbook)} ${icon("send",15)}</a></section>`:""}
+      <section class="panel">${lesson.mapping_table.map(row=>`<details>
         <summary><small>${esc(row.item_id)} · ${row.official_labels.map(reference).join(", ")}</small>${math(row.item_label)}</summary>
         ${tag(row.provenance_status==="PROVENANCE_VALID"?"Source verified":"Check source")}
         ${tag(alignmentReviewed(row)?"Alignment reviewed":"Alignment pending",alignmentReviewed(row)?"green":"amber")}
         ${row.evidence_ids.map(id=>{
           const r=records.get(id)
-          if(!r || !r.source_url.startsWith("https://www.edb.gov.hk/"))return "<p>An EDB source is missing.</p>"
-          return `<blockquote>${esc(r.quote_excerpt || r.official_objective_summary)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(r.source_url)}#page=${r.pdf_page}">EDB · ${reference(r.official_label)} · p. ${esc(r.printed_page)} (PDF ${r.pdf_page}) ${icon("send",15)}</a></blockquote>`
+          if(!r || !/^https:\/\/www\.(edb\.gov\.hk|moe\.gov\.cn|pep\.com\.cn)\//.test(r.source_url))return "<p>A curriculum source is missing.</p>"
+          return `<blockquote>${esc(r.quote_excerpt || r.official_objective_summary)}<br><a target="_blank" rel="noopener noreferrer" href="${esc(r.source_url)}#page=${r.pdf_page}">${esc(topic.authority)} · ${reference(r.official_label)} · p. ${esc(r.printed_page)} (PDF ${r.pdf_page}) ${icon("send",15)}</a></blockquote>`
         }).join("")}</details>`).join("")}</section>`
   }
 
@@ -399,7 +400,8 @@ export default function studio({parentElement,data,setTriggerValue}) {
     const live=form.mode==="LIVE_FREE", replay=form.mode==="REPLAY"
     const available = catalog.filter(entry=>entry.modes.includes(form.mode))
     const selected = available.find(entry=>entry.id===form.topic) || topic
-    const groups = [...new Set(available.map(entry=>entry.subject+" · "+entry.strand))]
+    const groupFor = entry => `${entry.framework} · ${entry.subject} · ${entry.strand}`
+    const groups = [...new Set(available.map(groupFor))]
     return header("New lesson","Choose a topic, source and class profile.")+
     `<form class="panel creator" id="creator">
     <h2>Choose a lesson source</h2><div class="modes">${[
@@ -407,7 +409,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
       ["REPLAY","Replay","Use a local recording","reset"],
       ["LIVE_FREE","Live AI","Generate from your brief","bulb"]
     ].map(([id,h,p,g])=>button(`<span>${h}<em>${p}</em></span>`,"mode-"+id,g,form.mode===id?"selected":"outline")).join("")}</div>
-    ${replay?"":`<label>Topic<select name="topic">${groups.map(group=>`<optgroup label="${esc(group)}">${available.filter(entry=>entry.subject+" · "+entry.strand===group).map(entry=>`<option value="${esc(entry.id)}" ${entry.id===selected.id?"selected":""}>${esc(entry.title)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+    ${replay?"":`<label>Topic<select name="topic">${groups.map(group=>`<optgroup label="${esc(group)}">${available.filter(entry=>groupFor(entry)===group).map(entry=>`<option value="${esc(entry.id)}" ${entry.id===selected.id?"selected":""}>${esc(entry.title)}</option>`).join("")}</optgroup>`).join("")}</select></label>
     <div class="inline"><label>Class profile<select name="level">${Object.entries(levelName).map(([key,label])=>`<option value="${key}" ${form.level===key?"selected":""}>${label}</option>`).join("")}</select></label>
       <label>Duration (minutes)<input type="number" name="duration" min="40" max="60" required value="${esc(form.duration)}"></label></div>`}
     ${live?`<p>Your brief goes to a free OpenRouter model. Use an anonymous class profile. Responses are saved locally for replay.</p>
@@ -437,7 +439,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
         <p id="library-count" role="status"></p>
       </section>
       <div class="library-grid">${catalog.map((entry,i)=>`<article class="panel" data-library-index="${i}">
-        <small>${esc(entry.subject)} · ${esc(entry.strand)}</small>
+        <small>${esc(entry.subject)} · ${esc(entry.strand)}${entry.framework?` · ${esc(entry.framework)}`:""}</small>
         <h2>${esc(entry.title)}</h2><p>${esc(entry.concept)}</p>
         ${entry.modes.length
           ? `${tag("Lesson available","teal")} ${entry.modes.includes("LIVE_FREE")?tag("Live AI","teal"):""} ${button("Set up lesson","topic-"+i,"right","outline")}`
@@ -453,7 +455,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
       const entry=catalog[Number(card.dataset.libraryIndex)]
       const matches=(!subject || entry.subject===subject) &&
         (!state.libraryAvailability || entry.modes.includes(state.libraryAvailability)) &&
-        [entry.subject,entry.title,entry.strand,entry.concept].some(text=>text.toLowerCase().includes(query))
+        [entry.subject,entry.title,entry.strand,entry.concept,entry.framework || ""].some(text=>text.toLowerCase().includes(query))
       card.hidden=!matches
       if(matches) count++
     }

@@ -32,9 +32,14 @@ SYSTEM = (
 )
 
 
-def load_manifest():
-    return (json.loads((HERE / "briefs.json").read_text("utf-8")),
-            json.loads((HERE / "gold.json").read_text("utf-8")))
+def manifest_paths(suite):
+    names = {"phase4": ("briefs.json", "gold.json"),
+             "extension": ("extension_briefs.json", "extension_gold.json")}
+    return tuple(HERE / name for name in names[suite])
+
+
+def load_manifest(suite="phase4"):
+    return tuple(json.loads(path.read_text("utf-8")) for path in manifest_paths(suite))
 
 
 def prepare(case, store):
@@ -85,23 +90,25 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def run(output, limit):
+def run(output, limit, suite="phase4", start=0):
     output.mkdir(parents=True, exist_ok=False)
-    cases_to_run, gold = load_manifest()
-    cases_to_run = cases_to_run[:limit]
+    cases_to_run, gold = load_manifest(suite)
+    cases_to_run = cases_to_run[start:start + limit]
+    brief_path, gold_path = manifest_paths(suite)
     guard = ZeroBudgetGuard.from_yaml(ROOT / "configs" / "llm_free.yaml")
     model = guard.providers["openrouter"]["model_id"]
-    summary = dict(model=model, planned_briefs=len(cases_to_run), started_utc=datetime.now(timezone.utc).isoformat(),
+    summary = dict(model=model, suite=suite, planned_briefs=len(cases_to_run),
+                   started_utc=datetime.now(timezone.utc).isoformat(),
                    system_prompt=SYSTEM, temperature=0.0, max_tokens=3072,
-                   briefs_sha256=sha256((HERE / "briefs.json").read_bytes()).hexdigest(),
-                   gold_sha256=sha256((HERE / "gold.json").read_bytes()).hexdigest())
+                   briefs_sha256=sha256(brief_path.read_bytes()).hexdigest(),
+                   gold_sha256=sha256(gold_path.read_bytes()).hexdigest())
     save(output / "manifest.json", summary)
     check_free_catalog(guard)
     rows = []
     stem = uuid4().hex[:10]
     quota_stop = False
     with closing(CurriculumEvidenceStore()) as store:
-        for index, brief_case in enumerate(cases_to_run):
+        for index, brief_case in enumerate(cases_to_run, start=start):
             case_id = brief_case["id"]
             path = output / case_id
             path.mkdir()
@@ -164,12 +171,17 @@ def run(output, limit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Explicitly opt in to the configured free API.")
-    parser.add_argument("--limit", type=int, default=12)
+    parser.add_argument("--suite", choices=("phase4", "extension"), default="phase4")
+    parser.add_argument("--start", type=int, default=0, help="Zero-based index of the first brief.")
+    parser.add_argument("--limit", type=int, help="Number of briefs to run from --start.")
     parser.add_argument("--id", default=uuid4().hex[:10])
     opts = parser.parse_args()
-    if not opts.live or not 1 <= opts.limit <= 12 or not re.fullmatch(r"[A-Za-z0-9_-]{1,50}", opts.id):
-        parser.error("Use --live, a limit between 1 and 12, and a safe run ID.")
-    run(HERE / "results" / opts.id, opts.limit)
+    count = len(load_manifest(opts.suite)[0])
+    limit = count - opts.start if opts.limit is None else opts.limit
+    if (not opts.live or opts.start < 0 or not 1 <= limit <= count - opts.start
+            or not re.fullmatch(r"[A-Za-z0-9_-]{1,50}", opts.id)):
+        parser.error("Use --live, a valid range within the suite, and a safe run ID.")
+    run(HERE / "results" / opts.id, limit, opts.suite, opts.start)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 from statistics import median
 
-from eval.scoring import SLOTS, exact_number
+from eval.benchmark import manifest_paths
+from eval.scoring import SLOTS, exact_number, summarize
 
 
 def extra_near_answers(path, results, gold_path):
@@ -85,15 +86,34 @@ def public_report(result):
     }
 
 
+def merge_runs(results):
+    """Combine disjoint shards of one fixed benchmark suite."""
+    first = results[0]
+    keys = ("suite", "model", "system_prompt", "temperature", "max_tokens", "briefs_sha256", "gold_sha256")
+    if any(result.get(key) != first.get(key) for result in results for key in keys):
+        raise ValueError("The runs use different suites, manifests or model settings.")
+    trials = [row for result in results for row in result["trials"]]
+    cases = [{row["case"] for row in result["trials"]} for result in results]
+    if (sum(map(len, cases)) != len(set().union(*cases))
+            or len(trials) != len({(row["case"], row["arm"]) for row in trials})):
+        raise ValueError("The runs contain overlapping benchmark cases or duplicate arms.")
+    return dict(first, planned_briefs=sum(r["planned_briefs"] for r in results),
+                started_utc=min(r["started_utc"] for r in results),
+                quota_stop=any(r["quota_stop"] for r in results), trials=trials, metrics=summarize(trials))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("results", type=Path)
+    parser.add_argument("results", type=Path, nargs="+")
     parser.add_argument("--output", type=Path)
     options = parser.parse_args()
-    results = json.loads(options.results.read_text("utf-8"))
-    report = public_report(results)
-    report["extra_within_0_0001"] = extra_near_answers(
-        options.results.parent, results, Path(__file__).with_name("gold.json"))
+    results = [json.loads(path.read_text("utf-8")) for path in options.results]
+    combined = merge_runs(results)
+    report = public_report(combined)
+    gold_path = manifest_paths(combined.get("suite", "phase4"))[1]
+    sensitivity = [extra_near_answers(path.parent, result, gold_path)
+                   for path, result in zip(options.results, results, strict=True)]
+    report["extra_within_0_0001"] = {arm: sum(row[arm] for row in sensitivity) for arm in ("A", "B", "C")}
     text = json.dumps(report, indent=2) + "\n"
     if options.output:
         options.output.write_text(text, encoding="utf-8")

@@ -125,7 +125,7 @@ def _render(bundle: LessonBundle, image: Path | BinaryIO, path: Path | BinaryIO,
     bp = bundle.blueprint
     topic = topic_for_brief(bundle.brief)
     def reference(label):
-        return f"LO {label}" if topic.subject == "Mathematics" else label
+        return topic.objective_prefix + label
     rows = {row.item_id: row for row in bundle.mapping_table}
     events = {event.item_id: event for event in bundle.recovery}
 
@@ -151,16 +151,17 @@ def _render(bundle: LessonBundle, image: Path | BinaryIO, path: Path | BinaryIO,
         _text(slide, f"{len(prs.slides):02d}", 12.03, 6.89, .5, .28, 12, accent, True)
         return slide
 
-    slide = page(f"Hong Kong   /   Senior Secondary {topic.subject}", bp.lesson_title, cover=True)
+    slide = page(f"{topic.source.region}   /   {topic.source.stage} {topic.subject}", bp.lesson_title, cover=True)
     _text(slide, bundle.brief.learning_unit, .72, 3.95, 11.8, .68, 23, "FFFFFF")
-    _text(slide, f"{bp.duration_mins} minutes     /     {bundle.brief.class_level}     /     Compulsory Part",
+    _text(slide, f"{bp.duration_mins} minutes     /     {bundle.brief.class_level}     /     {topic.source.part}",
           .72, 4.84, 11.8, .52, 17, "76E4CB")
     if bundle.warnings:
         warning = ("Injected test case. Demo only." if any(e.injected for e in bundle.recovery)
                    else "Teacher review required. See presenter notes before classroom use.")
         _text(slide, warning,
               .72, 5.75, 11.9, .6, 16, "FFC89D")
-    slide.notes_slide.notes_text_frame.text = "\n".join(bundle.warnings + [
+    textbook_note = [f"{topic.textbook}: {topic.textbook_url}"] if topic.textbook else []
+    slide.notes_slide.notes_text_frame.text = "\n".join(bundle.warnings + textbook_note + [
         f"{a.duration_mins} min • {a.title}\n{a.teacher_actions}\n{a.student_actions}" for a in bp.activities])
 
     for start in range(0, len(bp.objectives), 3):
@@ -232,7 +233,7 @@ def _render(bundle: LessonBundle, image: Path | BinaryIO, path: Path | BinaryIO,
     diagnostic("Post-test")
 
     for start in range(0, len(bundle.mapping_table), 5):
-        slide = page(f"Teacher reference    /    EDB, {topic.version}", "Curriculum mapping")
+        slide = page(f"Teacher reference    /    {topic.source.authority}, {topic.version}", "Curriculum mapping")
         for i, row in enumerate(bundle.mapping_table[start:start+5]):
             y = 1.9 + .95*i
             _text(slide, row.item_id, .72, y, 2.48, .8, 15, INK, True)

@@ -20,7 +20,7 @@ mcp = MCPServer("verilesson-lesson-planner")
 @mcp.tool()
 def generate_lesson_blueprint(teacher_brief_json: str, mode: str = "MOCK", run_id: str = "",
                               record: bool = False) -> str:
-    """Generate a blueprint grounded in approved EDB records."""
+    """Generate a blueprint grounded in approved curriculum records."""
     brief = TeacherBrief.model_validate_json(teacher_brief_json)
     try:
         label, bp = generate(FreeLLMRouter(ROOT_DIR, mode, run_id, record), brief)

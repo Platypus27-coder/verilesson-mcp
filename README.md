@@ -23,7 +23,9 @@ Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Exte
 
 ## Knowledge library
 
-Open **Knowledge library** to search 58 topics and filter six subjects. **Lesson available** marks 27 topics that can create a lesson with a quiz, teaching visual, editable PowerPoint and a curriculum map. Other entries provide a short explanation and a self-check. Use **Availability → Has Live AI** to see the topics with a tested live provider and Replay. All 27 lesson topics have an offline sample.
+Open **Knowledge library** to search 60 topics and filter six subjects. **Lesson available** marks 29 topics that can create a lesson with a quiz, teaching visual, editable PowerPoint and a curriculum map. Other entries provide a short explanation and a self-check. Use **Availability → Has Live AI** to see the topics with a tested live provider and Replay. All 29 lesson topics have an offline sample.
+
+**New lesson** groups topics by curriculum. Choose **Quadratic functions · PEP Grade 9** for the sample aligned to the Ministry of Education's 2022 curriculum standard and linked to the PEP publisher's graph activity. Choose **Differentiation and applications** for the Hong Kong Extended Part Module 2 sample. Both use original English exercises with exact answer checks and links to their respective sources.
 
 Physics, Chemistry and Biology lessons use official EDB section references, three graded multiple-choice diagnostics and three tiered numeric exercises. See the [Phase 3D science review](docs/review_phase3d.md), the [Phase 3C review and verified coverage](docs/review_phase3c.md) and the [guide to adding a topic](docs/review_phase3b.md).
 
@@ -49,6 +51,8 @@ The [Phase 3A review](docs/review_phase3a.md) covers the teacher workflow, four 
 The [Phase 4 report](docs/review_phase4.md) compares a one-shot AI, AI with curriculum retrieval hints, and VeriLesson's local verification and assembly using fixed assessment tasks. It reports exact numerical answers, curriculum references and measured draft times.
 
 Run `python -m eval.stress` offline. Use `python -m eval.benchmark --live --id phase4-repeat` to opt in to the configured free model. Raw results stay in the ignored `eval/results/` directory.
+
+The [24-brief report](docs/review_benchmark_24.md) includes the separate extension cohort. Reproduce the second cohort with `python -m eval.benchmark --live --suite extension --id extension-repeat`.
 
 ## Phase 5 teacher pilot and competition materials
 

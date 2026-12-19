@@ -8,6 +8,12 @@ def circle(radius):
 
 # Title, axes, chart style and named series. All can be reused by new lesson topics.
 VISUALS = {
+    "pep_parabolas": ("Symmetry and x-axis intersections", "x", "y", "line",
+                      {"y = (x − 1)²": [(x/8, (x/8-1)**2) for x in range(-24,33)],
+                       "y = (x − 1)² − 4": [(x/8, (x/8-1)**2-4) for x in range(-24,33)]}),
+    "calculus_turns": ("A cubic and its derivative", "x", "Function value", "line",
+                       {"f(x) = x³ − 3x": [(x/16, (x/16)**3-3*x/16) for x in range(-32,33)],
+                        "f′(x) = 3x² − 3": [(x/16, 3*(x/16)**2-3) for x in range(-32,33)]}),
     "newton_force": ("Acceleration and signed net force", "Net force (N)", "Acceleration (m/s²)", "line",
                      {"Mass 2 kg": [(force,force/2) for force in range(-8,9)],
                       "Mass 4 kg": [(force,force/4) for force in range(-8,9)]}),
@@ -87,6 +93,10 @@ VISUALS = {
 }
 
 COMPARISONS = {
+    "pep_parabolas": [("Graph touches the axis", "The vertex (1, 0) is the only intersection with the x-axis."),
+                      ("Graph crosses twice", "Shifting down by 4 gives x-intercepts at −1 and 3. The axis is still x = 1.")],
+    "calculus_turns": [("At x = −1", "The derivative switches from positive to negative. The cubic has a local maximum of 2."),
+                       ("At x = 1", "The derivative switches from negative to positive. The cubic has a local minimum of −2.")],
     "newton_force": [("Balanced forces", "Net force zero means acceleration zero for either mass."),
                       ("Net force −8 N", "The 2 kg object accelerates at −4 m/s². The 4 kg object accelerates at −2 m/s².")],
     "wave_relations": [("At 2 Hz", "The wavelengths are 6 m and 12 m at speeds of 12 m/s and 24 m/s."),

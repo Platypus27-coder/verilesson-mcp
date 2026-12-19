@@ -1,5 +1,182 @@
 [
   {
+    "id": "pep-quadratic-graphs",
+    "title": "Quadratic functions · PEP Grade 9",
+    "unit": "Quadratic functions — PEP Grade 9",
+    "strand": "Functions",
+    "concept": "Read an axis, an extreme value and the x-intercepts as three different features of the same quadratic graph.",
+    "explore": "Compare the vertex and x-intercepts of the two example parabolas.",
+    "curriculum": "CN_MOE_JSS_MATH_PEP",
+    "textbook": "PEP Grade 9, Volume 1 · graph resource §26.2",
+    "textbook_url": "https://www.pep.com.cn/xw/zt/xkzt/csazy/csax9s/",
+    "skills": [
+      [
+        "axis",
+        "3(3)②",
+        "Use the coefficients to find the axis of symmetry."
+      ],
+      [
+        "extreme_value",
+        "3(3)③",
+        "Find the maximum or minimum value of a quadratic function."
+      ],
+      [
+        "quadratic_zero_count",
+        "3(3)④",
+        "Connect x-axis intersections with distinct real roots of the related equation."
+      ]
+    ],
+    "examples": [
+      [
+        1,
+        -4,
+        2
+      ],
+      [
+        2,
+        -8,
+        3
+      ],
+      [
+        -1,
+        6,
+        -4
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        -6,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        -4,
+        4
+      ]
+    ],
+    "visual": "pep_parabolas",
+    "note": "Original English-language sample. The EDB and PEP courses use separate curriculum references.",
+    "diagnostic_options": {
+      "PRE": [
+        "-2",
+        "2",
+        "4"
+      ],
+      "MID": [
+        "5",
+        "-5",
+        "9"
+      ],
+      "POST": [
+        "0",
+        "2",
+        "1"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Confusing the sign of b with the sign of the axis coordinate.",
+      "MID": "Giving the x-coordinate instead of the maximum value.",
+      "POST": "Counting a point of tangency twice as distinct intersections."
+    }
+  },
+  {
+    "id": "differentiation",
+    "title": "Differentiation and applications",
+    "unit": "Applications of differentiation — Module 2",
+    "strand": "Calculus",
+    "concept": "A derivative gives the slope of the tangent. At a stationary point, use the sign or the second derivative to classify the turn.",
+    "explore": "Compare a cubic graph with the sign of its derivative near each stationary point.",
+    "curriculum": "HK_EDB_SS_MATH_M2",
+    "skills": [
+      [
+        "cubic_derivative_value",
+        "7.3",
+        "Differentiate a cubic polynomial and evaluate its derivative at a point."
+      ],
+      [
+        "cubic_tangent_intercept",
+        "8.1",
+        "Use the gradient and point to obtain the y-intercept of a tangent line."
+      ],
+      [
+        "cubic_local_minimum",
+        "8.2",
+        "Classify stationary points and find the value at a local minimum."
+      ]
+    ],
+    "examples": [
+      [
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        -6,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        -3,
+        1
+      ],
+      [
+        2,
+        -1,
+        4,
+        2
+      ],
+      [
+        -1,
+        4,
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "visual": "calculus_turns",
+    "note": "This Module 2 sample assumes familiarity with polynomial functions and tangent lines.",
+    "diagnostic_options": {
+      "PRE": [
+        "0",
+        "6",
+        "12"
+      ],
+      "MID": [
+        "-3",
+        "3",
+        "-5"
+      ],
+      "POST": [
+        "0",
+        "1",
+        "4"
+      ]
+    },
+    "diagnostic_focus": {
+      "PRE": "Evaluating the original polynomial instead of its derivative.",
+      "MID": "Confusing the point’s y-coordinate with the tangent’s y-intercept.",
+      "POST": "Reporting the stationary x-coordinate instead of the local minimum value."
+    }
+  },
+  {
     "id": "lines",
     "title": "Straight lines",
     "unit": "10. Equations of straight lines",

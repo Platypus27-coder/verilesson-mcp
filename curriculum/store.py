@@ -1,4 +1,4 @@
-"""Local SQLite FTS5 lexical search and provenance validator over EDB metadata."""
+"""Local SQLite FTS5 lexical search and provenance validation for curriculum sources."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ METADATA_PATH = Path(__file__).resolve().parent / "edb_202611" / "metadata.jsonl
 
 
 class CurriculumEvidenceStore:
-    """In-memory/local SQLite FTS5 index built strictly from verified EDB metadata."""
+    """In-memory SQLite FTS5 index of curated official curriculum metadata."""
 
     def __init__(self, metadata_path: Path = METADATA_PATH) -> None:
         self.metadata_path = metadata_path

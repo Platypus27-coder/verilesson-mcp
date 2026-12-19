@@ -35,6 +35,7 @@ Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng lu�
 | Phase 4 | Chạy benchmark có đối chứng về đáp án, liên kết chương trình và thời gian tạo bản nháp. Đánh giá thời gian chỉnh sửa với giáo viên ở đợt thử riêng. |
 | Phase 5 | Đã chuẩn bị kit pilot, proposal PowerPoint tiếng Anh 14 slide và video demo có phụ đề tiếng Anh. Còn chạy pilot và xác nhận thông tin đội. |
 | Duyệt bài trong Studio | Giáo viên duyệt riêng tổng quan, hoạt động, hình minh hoạ, mục tiêu, câu hỏi và từng slide. Chỉ bản được duyệt đủ mới mở tải PowerPoint dùng để dạy. |
+| Đối chiếu plan gốc · 19/12 | Thêm bài mẫu hàm bậc hai PEP lớp 9, bài đạo hàm ứng dụng HK Module 2 và 12 đề đối chứng mới. Tổng số bài trong Studio là 29. |
 
 Các mục P0 bên dưới ghi thiết kế ban đầu cho bài phương trình bậc hai. Các mốc mới ở trên cập nhật thứ tự triển khai.
 
@@ -98,6 +99,8 @@ Theo **Participant Handbook, trang 10–11**, Scenario (13) yêu cầu tạo ins
 | **P0** | HK Senior Secondary Mathematics Compulsory Part, Unit 1. Mục tiêu mặc định **1.1, 1.4, 1.5**, đọc giao điểm theo **1.3**, phần nâng cao dùng **8.3**. Chỉ tuyên bố 1.6 khi có bài toán ứng dụng phù hợp. | Ưu tiên 4 MCP, kiểm chứng, quiz, mapping và PPTX. Giảm số bộ thử ghép cặp trước khi giảm độ tin cậy. |
 | **P1 — chỉ sau khi P0 xong** | Mở rộng **Functions and graphs**, thêm 1 adapter chương trình có giấy phép nguồn hợp lệ; hoặc Physics Force & Motion dạng công thức gia tốc không đổi | G3 hoàn tất, còn quota và thời gian |
 | **P2 — bán kết** | Nhiều chủ đề/môn, A2A thật, đánh giá với giáo viên, LMS integration, hardening triển khai | Sau vòng 1 / có thêm nguồn lực |
+
+**Phạm vi đã mở rộng.** Bản PEP lớp 9 đối chiếu mục 3(3)②–④ trong chuẩn Toán 2022 và liên kết tài nguyên của nhà xuất bản ở §26.2. Bài đạo hàm dùng LO 7.3, 8.1 và 8.2 thuộc phần mở rộng Module 2 của Hồng Kông. Cả hai bài đều có quiz, hình và PPTX chạy offline. Đây là các bài mẫu có giới hạn chương và phiên bản.
 
 **Lưu ý về số điều khoản:** EDB bản November 2026 liệt kê Learning Unit 1 gồm **1.1** factor method, **1.2** form equations from roots, **1.3** read x-intercepts from parabola, **1.4** quadratic formula, **1.5** discriminant–nature of roots, **1.6** problem solving, và các mục tiêu tiếp theo. Đây là **Learning Objective labels** trong tài liệu EDB, không nên tự gọi là “official clause code” duy nhất trong mọi textbook. Trong UI lưu cả `official_label`, `source_document`, `source_version`, `page`, `quote_excerpt` và `internal_evidence_id`. Kiểm tra tài liệu Curriculum and Assessment Guide trước khi public release. Không đưa bài toán ngoài phạm vi mức độ chương trình mà không gắn nhãn enrichment.
 
@@ -407,6 +410,12 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 - Chỉ số chính là trung vị chênh lệch thời gian đến khi chấp nhận bài dùng được giữa hai điều kiện, tính trên giáo viên hoàn thành cả hai lượt. Báo thêm thời gian tới bản nháp đầu, số lượt chạm giới hạn 25 phút và lỗi kỹ thuật.
 - Người chấm độc lập xem bản đầu và bản cuối theo cùng rubric. Báo riêng lỗi nghiêm trọng và số cặp có đủ hai bản được chấm ở mỗi thời điểm.
 - Hai CSV trắng và lệnh `python -m eval.teacher_pilot` có sẵn. Hồ sơ cá nhân giữ riêng theo đồng thuận với người tham gia. Chưa có dữ liệu giáo viên hoặc kết luận về thời gian soạn bài.
+
+### 7.5. Đối chứng 24 đề theo plan gốc
+
+[Báo cáo 24 đề](docs/review_benchmark_24.md) giữ 12 đề Phase 4 và thêm 12 đề độc lập theo cùng cách chấm và model. Trên toàn bộ đề được giao, A/B/C lần lượt khớp 128/168, 137/168 và 154/168 đáp án. C hoàn tất 22/24 bản nháp, gồm 154/154 đáp án kiểm được. Hai lượt B không dùng được khiến hai lượt C ghép cặp không chạy. Báo riêng lỗi mạng, JSON và thời gian theo từng đợt.
+
+Đợt bổ sung qua **29/29** chủ đề với bốn MCP và **206/206** pytest. Trình duyệt xác nhận cả hai chủ đề hiển thị đúng nguồn và quiz của bài PEP chấm đúng. Trên 12 đề mới, bộ xác minh chấp nhận 84/84 đáp án chuẩn và từ chối cả 60 đáp án sai được chèn.
 
 ## 8. Kế hoạch 2 người và lịch thực hiện (17/12/2026–03/01/2027)
 

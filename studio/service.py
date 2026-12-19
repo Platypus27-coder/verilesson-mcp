@@ -84,6 +84,7 @@ def generate(form: dict):
         brief = TeacherBrief(class_level=form.get("level", brief.class_level),
                              duration_mins=minutes, curriculum_id=topic.curriculum,
                              curriculum_version=topic.version, learning_unit=topic.unit,
+                             textbook_version=topic.textbook, chapter=topic.unit if topic.textbook else None,
                              target_labels=topic.labels, **preferences)
         if topic.id != DEFAULT_ID and mode == "MOCK":
             brief.learning_goals = " ".join(objective for _, _, objective in topic.skills)

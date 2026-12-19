@@ -102,6 +102,6 @@ def test_science_rejects_cross_subject_reference():
 
 def test_library_promotes_topics_without_duplicates():
     entries = catalog()
-    assert len(entries) == len({entry["id"] for entry in entries}) == 58
+    assert len(entries) == len({entry["id"] for entry in entries}) == 60
     assert {entry["id"] for entry in entries if entry["subject"] in {"Physics","Chemistry","Biology"}
             and entry["modes"]} == set(SOURCES)

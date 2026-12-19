@@ -15,6 +15,11 @@ class Source:
     directory: str
     id_format: str
     aliases: dict[str, str] | None = None
+    framework: str = "Hong Kong curriculum"
+    region: str = "Hong Kong"
+    stage: str = "Senior Secondary"
+    part: str = "Compulsory Part"
+    authority: str = "EDB"
 
     @property
     def metadata(self):
@@ -48,10 +53,20 @@ class Topic:
     live: bool = False
     diagnostic_options: dict[str, list[str]] | None = None
     diagnostic_focus: dict[str, str] | None = None
+    textbook: str | None = None
+    textbook_url: str | None = None
+
+    @property
+    def source(self):
+        return SOURCES[self.curriculum]
 
     @property
     def subject(self):
-        return SOURCES[self.curriculum].subject
+        return self.source.subject
+
+    @property
+    def objective_prefix(self):
+        return "LO " if self.subject == "Mathematics" and self.source.authority == "EDB" else ""
 
     @property
     def version(self):
@@ -64,7 +79,7 @@ class Topic:
         return list(dict.fromkeys(label for _, label, _ in self.skills))
 
     def evidence(self, label):
-        return SOURCES[self.curriculum].evidence(label)
+        return self.source.evidence(label)
 
     @property
     def allowed_evidence(self):
@@ -74,7 +89,9 @@ class Topic:
     def display(self):
         return dict(id=self.id, title=self.title, subject=self.subject, strand=self.strand,
                     concept=self.concept, explore=self.explore, unit=self.unit, note=self.note,
-                    modes=self.modes)
+                    framework=self.source.framework, region=self.source.region, stage=self.source.stage,
+                    authority=self.source.authority, objective_prefix=self.objective_prefix,
+                    textbook=self.textbook, textbook_url=self.textbook_url, modes=self.modes)
 
     @property
     def modes(self):
