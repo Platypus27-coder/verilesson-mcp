@@ -119,7 +119,7 @@ def _text(slide, text, x, y, w, h, size=19, color=INK, bold=False, url=None):
     return box
 
 
-def _render(bundle: LessonBundle, image: Path | BinaryIO, path: Path | BinaryIO, *, preview=False):
+def _render(bundle: LessonBundle, image: Path | BinaryIO, path: Path | BinaryIO, *, preview=False, demo=False):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13+1/3), Inches(7.5)
     bp = bundle.blueprint
@@ -144,7 +144,8 @@ def _render(bundle: LessonBundle, image: Path | BinaryIO, path: Path | BinaryIO,
         _text(slide, heading, .72, 1.35 if cover else .79, 11.9, 2.3 if cover else .88,
               41 if cover else 30, "FFFFFF" if cover else INK, True)
         status = "REVIEW PREVIEW" if preview else bundle.release_status.value
-        footer = _text(slide, f"VeriLesson    /    {bundle.mode_label}    /    {status}",
+        label = f"{bundle.mode_label}    /    DEMO COPY" if demo else bundle.mode_label
+        footer = _text(slide, f"VeriLesson    /    {label}    /    {status}",
                        .72, 6.89, 10.6, .28, 11, accent, True)
         if preview:
             footer.name = "VeriLesson release status"

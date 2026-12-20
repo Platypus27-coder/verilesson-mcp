@@ -92,3 +92,36 @@ def test_draft_deck_never_registered_for_direct_download(workspace):
 
     current, _ = workspace
     assert download_links({"example_slides.pptx": current["files"]["example_slides.pptx"]}) == {}
+
+
+def test_judge_demo_uses_offline_generation_and_never_shares_approvals(workspace, monkeypatch):
+    lesson, event = workspace
+
+    def generate_mock(form):
+        assert form == {"mode": "MOCK", "topic": "quadratics"}
+        return service.open_lesson(service.ARTIFACTS)
+
+    monkeypatch.setattr(service, "generate", generate_mock)
+    with pytest.raises(service.StudioError, match="Mathematics or Physics"):
+        service.generate_judge_lesson("trigonometry")
+    demo = service.generate_judge_lesson("quadratics")
+    other_demo = service.generate_judge_lesson("quadratics")
+    demo_review = service.review_data(demo)
+    approval = dict(event, scope=demo_review["scope"], version=demo["version"], reviewer="")
+    assert demo_review["scope"] != service.review_data(other_demo)["scope"]
+    with pytest.raises(service.StudioError, match="Complete"):
+        service.teaching_download(demo, approval)
+
+    for target in (*demo["_review"].content, *demo["_review"].slides):
+        service.review_content(demo, dict(approval, target=target))
+    assert {record["reviewer"] for record in service.review_data(demo)["decisions"].values()} == {"Demo reviewer"}
+    assert not service.review_data(lesson)["decisions"]
+    assert not service.review_data(other_demo)["decisions"]
+    deck = Presentation(BytesIO(service.teaching_download(demo, approval)))
+    for slide in deck.slides:
+        marker, = (shape for shape in slide.shapes if shape.name == "VeriLesson release status")
+        assert marker.text.endswith("DEMO COPY    /    READY")
+
+    service.review_content(demo, dict(approval, target="slide:1", decision="changes"))
+    with pytest.raises(service.StudioError, match="Complete"):
+        service.teaching_download(demo, approval)

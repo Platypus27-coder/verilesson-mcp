@@ -473,6 +473,14 @@ Trên Studio, sáu bài bổ sung đi qua luồng tạo bài, chấm một đáp
 
 Xem ma trận theo từng bài trong [báo cáo kiểm thử Conda sạch](docs/review_clean_conda_topics.md).
 
+### Trải nghiệm giám khảo offline · 20/12/2026
+
+Mở **Judge demo** trong Studio hoặc truy cập `/?judge=1` khi chạy theo [README](README.md). Giám khảo chọn phương trình bậc hai hoặc hợp lực và định luật II Newton. Studio mở thẳng câu hỏi giữa bài, dẫn đến đoạn trích chương trình EDB lưu cục bộ và cho duyệt từng mục nội dung, xem từng slide và ghi chú thuyết trình. Bản PDF gốc mở qua liên kết EDB.
+
+Mỗi lần mở một bài demo, backend tạo lượt MOCK mới với bốn MCP và tách hồ sơ duyệt theo lượt. Tên người duyệt giả lập do hệ thống đặt. Bản xuất phải qua cùng cổng kiểm tra, có nhãn `DEMO COPY` và `READY` trên từng slide. Yêu cầu sửa khóa lần tải kế tiếp.
+
+Trong Conda sạch, pytest đạt **207/207**. Trên Edge, cả hai bài chấm được đáp án sai và đúng, mở đúng nguồn, duyệt lần lượt 17 mục Toán hoặc 18 mục Vật lý và 12 slide mỗi bài, tải PowerPoint và khóa lại sau khi yêu cầu sửa. Đã thử thêm giao diện 390 px, mở lại bài demo với lượt duyệt mới và xác nhận luồng duyệt giáo viên giữ nguyên. Hai tệp tải về đạt kiểm tra bố cục và giữ đáp án trong ghi chú. Các lượt chạy chỉ dùng dữ liệu offline và không cần cấu hình OpenRouter.
+
 ## 10. Repository & cấu trúc dữ liệu tối thiểu
 
 ```text

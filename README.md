@@ -24,6 +24,10 @@ Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Exte
 
 **Recent lessons** covers the current session. Files generated in the studio are stored locally in `artifacts/studio`. The app binds to localhost. Stop it with Ctrl+C in the terminal that started it.
 
+### Offline judge demo
+
+Open [Judge demo](http://127.0.0.1:8501/?judge=1) after starting Studio, or select **Judge demo** in the sidebar. Choose Mathematics (quadratic equations) or Physics (net force and Newton’s second law). Start with the mid-test question, follow its curriculum reference and inspect the individual content items and slide previews. Each sample starts with fresh demo approvals. The **Download demo PowerPoint** button appears after every item and slide is approved, and requesting a change locks the next download. The resulting READY slides are labelled **DEMO COPY**. The examples, grading, source excerpts and export work offline without an API key. Opening an original EDB PDF requires internet access.
+
 ## Knowledge library
 
 Open **Knowledge library** to search 60 topics and filter six subjects. **Lesson available** marks 29 topics that can create a lesson with a quiz, teaching visual, editable PowerPoint and a curriculum map. Other entries provide a short explanation and a self-check. Use **Availability → Has Live AI** to see the topics with a tested live provider and Replay. All 29 lesson topics have an offline sample.

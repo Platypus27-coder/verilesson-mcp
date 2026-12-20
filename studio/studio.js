@@ -28,7 +28,7 @@ const levelName = {Mixed:"Mixed ability",Foundation:"Foundation",Extended:"Exten
 const pages = {
   plan:"Lesson plan", quiz:"Practice & quiz", graph:"Graph explorer", library:"Knowledge library",
   source:"Curriculum map", shield:"AI verification", teacher:"Teacher review", download:"Export materials",
-  plus:"New lesson", folder:"Recent lessons", help:"Quick guide",
+  plus:"New lesson", judge:"Judge demo", folder:"Recent lessons", help:"Quick guide",
 }
 const logo = `<svg viewBox="0 0 40 38" width="37" height="35" aria-hidden="true">
   <path fill="#5244cd" d="M2 6Q11 4 19 10V36Q12 30 2 31Z"/><path fill="#887afe" d="M38 6Q29 4 21 10V36Q28 30 38 31Z"/>
@@ -58,6 +58,7 @@ const panelTitle = (text,key) => `<h2>${icon(key,22)}${text}</h2>`
 export default function studio({parentElement,data,setTriggerValue}) {
   const host = parentElement.querySelector("#workspace")
   const {lesson,report,response,version,topic,catalog,comparison,teacherReview} = data
+  const judgeDemo = data.judgeDemo
   const quadratic = topic.id === "quadratics"
   const pageLabel = key => key === "graph" && !quadratic ? "Subject explorer" : pages[key]
   const bp = lesson.blueprint
@@ -70,9 +71,12 @@ export default function studio({parentElement,data,setTriggerValue}) {
   const items = [...quiz,...lesson.worked_examples]
   const count = items.filter(passed).length
   const title = bp.lesson_title
-  const state = host.ui ??= {page:"plan", version}
-  const reset = () => Object.assign(state,{version,page:"plan",idx:0,answers:{},coeff:[1,-2,-3],open:0,menu:false,form:null,caseIndex:0,
-    reviewType:"content",reviewTarget:"lesson",reviewNote:""})
+  const state = host.ui ??= {}
+  let focusReview = false
+  const reset = () => Object.assign(state,{version,page:judgeDemo?"quiz":(!state.version&&data.openJudge)?"judge":"plan",
+    idx:judgeDemo?Math.max(0,quiz.findIndex(item=>item.diagnostic_stage==="Mid-test")):0,
+    answers:{},coeff:[1,-2,-3],open:0,menu:false,form:null,caseIndex:0,
+    reviewType:"content",reviewTarget:"lesson",reviewNote:"",nextReviewTarget:null})
   if (state.idx === undefined || state.version!==version) reset()
   if (response.nonce && response.nonce!==state.last) {
     state.last=response.nonce
@@ -80,7 +84,16 @@ export default function studio({parentElement,data,setTriggerValue}) {
     state.error=response.error
     if(response.grade) state.answers[state.idx]={...response.grade,value:state.value}
     if(response.download && state.job==="export") saveTeachingCopy(response.download)
-    if(!state.error && state.job==="review") state.reviewNote=""
+    if(state.job==="review") {
+      if(!state.error) {
+        state.reviewNote=""
+        if(state.nextReviewTarget) {
+          state.reviewTarget=state.nextReviewTarget
+          focusReview=true
+        }
+      }
+      state.nextReviewTarget=null
+    }
     if(injected && state.job==="generate" && !state.error) state.page="shield"
   }
   const ask = (type, args) => {
@@ -92,13 +105,13 @@ export default function studio({parentElement,data,setTriggerValue}) {
   }
   const question = item => math(item.question_text)
   const header = (heading,description) => `<div class="page-heading"><h1>${heading}</h1><p>${description}</p></div>`
-  const nav = key => button(pageLabel(key),"go-"+key,{library:"book",teacher:"check"}[key]||key,state.page===key?"selected":"")
-  const mode = injected?"Repair demo":modeName(report.mode)
+  const nav = key => button(pageLabel(key),"go-"+key,{library:"book",teacher:"check",judge:"play"}[key]||key,state.page===key?"selected":"")
+  const mode = judgeDemo?"Judge demo":injected?"Repair demo":modeName(report.mode)
   const ready = teacherReview.ready
   const classroomButton = () => ready
-    ? button("Download teaching PowerPoint","export","download","primary")
-    : button("Review for classroom use","go-teacher","check","primary")
-  const jobs={grade:"Checking your answer…",switch:"Opening lesson…",generate:"Creating your lesson…",
+    ? button(judgeDemo?"Download demo PowerPoint":"Download teaching PowerPoint","export","download","primary")
+    : button(judgeDemo?"Review demo lesson":"Review for classroom use","go-teacher","check","primary")
+  const jobs={grade:"Checking your answer…",switch:"Opening lesson…",generate:"Creating your lesson…",judge:"Opening offline demo…",
     review:"Saving review…",export:"Checking approvals and preparing PowerPoint…"}
   function saveTeachingCopy(encoded){
     const type="application/vnd.openxmlformats-officedocument.presentationml.presentation"
@@ -106,7 +119,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
     const url=URL.createObjectURL(new Blob([bytes],{type}))
     const link=document.createElement("a")
     link.href=url
-    link.download="VeriLesson-teaching-READY.pptx"
+    link.download=judgeDemo?`VeriLesson-demo-${topic.id}-READY.pptx`:"VeriLesson-teaching-READY.pptx"
     document.body.appendChild(link)
     link.click()
     link.remove()
@@ -118,6 +131,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
       <aside>
         <div class="brand">${logo}VeriLesson</div>
         ${button("New lesson","go-plus","plus","primary create")}
+        ${nav("judge")}
         <nav><small>Teaching</small>
           ${["plan","quiz","graph","library"].map(nav).join("")}
           <div class="rule"></div><small>Review & export</small>
@@ -131,11 +145,33 @@ export default function studio({parentElement,data,setTriggerValue}) {
       <main>
         <header><button class="mobile" data-do="menu" aria-label="Menu">${icon("menu")}</button>
         <div class="bread">${icon("book")}<span>${esc(topic.subject)}</span>${icon("right",15)}<strong>${pageLabel(state.page)}</strong></div>
-        <div class="tools">${classroomButton()}</div></header>
-        <div class="body">${state.error?`<div role="alert" class="error">${esc(state.error)}</div>`:""}${content}</div>
+        <div class="tools">${state.page==="judge"?"":classroomButton()}</div></header>
+        <div class="body">${state.error?`<div role="alert" class="error">${esc(state.error)}</div>`:""}${judgeDemo&&state.page!=="judge"?judgeSteps():""}${content}</div>
       </main>
       ${state.busy?`<div class="loading" role="status"><div class="panel"><div class="spinner"></div><h3>${jobs[state.job]}</h3>${state.job==="generate"?`<p>Four MCP servers are preparing and verifying your materials. ${state.form?.mode==="LIVE_FREE"?"Live generation may take a few minutes.":""}</p>`:""}</div></div>`:""}
     </div>`
+  }
+
+  function judgeSteps(){
+    const steps=[["quiz","Quiz","quiz"],["source","Sources","source"],["teacher","Review","check"],["download","PowerPoint","slides"]]
+    return `<section class="judge-progress" aria-label="Offline demo">
+      <div class="between"><strong>${esc(title)}</strong>${button("Change demo lesson","go-judge","reset","link")}</div>
+      <nav aria-label="Judge demo steps">${steps.map(([page,label,glyph])=>
+        button(label,"go-"+page,glyph,state.page===page?"selected":"outline")).join("")}</nav>
+    </section>`
+  }
+
+  function judge(){
+    const descriptions={quadratics:"Use the discriminant to check how many real roots an equation has.",
+      forces:"Use Newton’s second law to relate net force, mass and acceleration."}
+    return header("Judge demo","Choose an offline lesson. You can grade a quiz answer, inspect the curriculum source, and review the slides before exporting a demo PowerPoint.")+
+      `<div class="judge-lessons">${data.judgeTopics.map(entry=>`<article class="panel judge-lesson ${entry.id==="forces"?"judge-physics":""}">
+        <span class="judge-emblem">${icon(entry.id==="forces"?"target":"graph",26)}</span>
+        <small>${esc(entry.subject)}</small><h2>${esc(entry.title)}</h2>
+        <p>${esc(descriptions[entry.id])}</p>
+        ${button("Try "+esc(entry.subject),"judge-"+entry.id,"arrow","primary")}
+      </article>`).join("")}</div>
+      <p class="judge-note">No API key or reviewer name is needed. Your practice approvals apply only to the demo copy.</p>`
   }
 
   function plan(){
@@ -205,6 +241,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
     return header("Practice & quiz",`Completed ${answered.length}/${quiz.length} · Correct ${answered.filter(r=>r.is_correct).length}`)+
       `<div class="columns"><div class="panel">
         ${passed(item)?questionBox:"This question is awaiting teacher review."}
+        ${judgeDemo?`<p>${button("See this question’s source","go-source","source","link")}</p>`:""}
         <div class="between">${button("Previous","prev",null,"outline")}${button(`Next question ${icon("arrow",16)}`,"next",null,"link")}</div>
       </div><div class="panel pick">${quiz.map((q,i)=>`${i===0?"<small>Diagnostics</small>":i===lesson.diagnostics.length?"<small>Practice</small>":""}
         ${button(label(i),"pick-"+i,state.answers[i]?.is_correct?"circle":"quiz",idx===i?"selected":"")}`).join("")}</div></div>
@@ -216,9 +253,12 @@ export default function studio({parentElement,data,setTriggerValue}) {
     const records = new Map(lesson.evidence_records.map(r=>[r.evidence_id,r]))
     const reference = label => esc(topic.objective_prefix+label)
     const alignmentReviewed = row => teacherReview.decisions["item:"+row.item_id]?.decision==="approved"
+    const focus = judgeDemo?quiz[state.idx].item_id:null
+    const rows = focus?[...lesson.mapping_table].sort((a,b)=>Number(b.item_id===focus)-Number(a.item_id===focus)):lesson.mapping_table
     return header("Curriculum map",`${esc(topic.framework)} · ${esc(topic.subject)} · ${esc(lesson.brief.curriculum_version)}`)+
+      (judgeDemo?`<div class="actions judge-source"><p>Source excerpts are available offline. The original PDFs open online.</p>${button("Continue to review","go-teacher","check","outline")}</div>`:"")+
       `${topic.textbook?`<section class="panel"><a href="${esc(topic.textbook_url)}" target="_blank" rel="noopener noreferrer">${esc(topic.textbook)} ${icon("send",15)}</a></section>`:""}
-      <section class="panel">${lesson.mapping_table.map(row=>`<details>
+      <section class="panel">${rows.map(row=>`<details ${row.item_id===focus?"open":""}>
         <summary><small>${esc(row.item_id)} · ${row.official_labels.map(reference).join(", ")}</small>${math(row.item_label)}</summary>
         ${tag(row.provenance_status==="PROVENANCE_VALID"?"Source verified":"Check source")}
         ${tag(alignmentReviewed(row)?"Alignment reviewed":"Alignment pending",alignmentReviewed(row)?"green":"amber")}
@@ -305,9 +345,12 @@ export default function studio({parentElement,data,setTriggerValue}) {
     ["run.json","Verification report","Tool calls and repairs · JSON","shield"]
   ]
   function files(){
-    return header("Export materials",esc(title)+" · "+(ready?"Approved for classroom use":"Classroom export locked"))+
+    const status = judgeDemo?(ready?"Demo export unlocked":"Demo export locked"):(ready?"Approved for classroom use":"Classroom export locked")
+    const description = ready?(judgeDemo?"Editable READY deck marked DEMO COPY. For evaluation only.":
+      "Editable slides with answer keys in the presenter notes."):"Approve every content item and slide to unlock."
+    return header("Export materials",esc(title)+" · "+status)+
     `<section class="panel"><div class="file">
-      ${icon("slides",25)}<span><b>Teaching PowerPoint</b><em>${ready?"Editable slides with answer keys in the presenter notes.":"Approve every content item and slide to unlock."}</em></span>${classroomButton()}</div></section>
+      ${icon("slides",25)}<span><b>${judgeDemo?"Demo PowerPoint":"Teaching PowerPoint"}</b><em>${description}</em></span>${classroomButton()}</div></section>
     <section class="panel"><h2>Review materials</h2>${downloads.map(([name,h,info,key])=>`<div class="file">
     ${icon(key,25)}<span><b>${h}</b><em>${info}</em></span>${downloadLink(name,"Download","outline")}</div>`).join("")}</section>`
   }
@@ -359,11 +402,12 @@ export default function studio({parentElement,data,setTriggerValue}) {
             : `<div style="${box};font-size:${shape.size}cqw;color:#${esc(shape.color)};font-weight:${shape.bold?700:400}">${esc(shape.text)}</div>`
         }).join("")}</div>
       <h3>Presenter notes</h3><div class="review-notes">${esc(slide.notes || "No presenter notes.")}</div>`
-    return header("Teacher review","Check the accuracy, curriculum fit and teaching suitability of each item. Inspect each slide and its presenter notes.")+
+    return header("Teacher review",judgeDemo?"Inspect and approve each content item, then review the slides and presenter notes. Approvals apply to this demo copy only.":
+      "Check the accuracy, curriculum fit and teaching suitability of each item. Inspect each slide and its presenter notes.")+
       `${teacherReview.blockers.length?`<div class="error" role="alert"><strong>Classroom release is blocked</strong>
         <ul>${teacherReview.blockers.map(reason=>`<li>${esc(reason)}</li>`).join("")}</ul></div>`:""}
       <section class="panel review-toolbar">
-        <label>Reviewer name or ID<input id="reviewer" maxlength="80" value="${esc(state.reviewer || "")}" autocomplete="off"></label>
+        ${judgeDemo?"":`<label>Reviewer name or ID<input id="reviewer" maxlength="80" value="${esc(state.reviewer || "")}" autocomplete="off"></label>`}
         <div class="actions" aria-label="Review sections">
           ${button("Lesson content","reviewtab-content","plan",state.reviewType==="content"?"selected":"outline")}
           ${button("Slides","reviewtab-slides","slides",state.reviewType==="slides"?"selected":"outline")}
@@ -380,10 +424,12 @@ export default function studio({parentElement,data,setTriggerValue}) {
         ${slide?preview():selected.activity?reviewActivity(selected.activity):selected.row?reviewItem(selected.row):
           selected.id==="visual"?reviewVisual():plan()}
         ${record?.note?`<p class="review-notes">${esc(record.note)}</p>`:""}
-        <label>Review note<input id="review-note" maxlength="600" value="${esc(state.reviewNote || "")}" placeholder="Required when requesting changes"></label>
+        ${judgeDemo?"":`<label>Review note<input id="review-note" maxlength="600" value="${esc(state.reviewNote || "")}" placeholder="Required when requesting changes"></label>`}
         <div class="actions">
           ${teacherReview.blockers.length?"":button("Approve this "+(slide?"slide":"content item"),"decision-approved","check","primary")}
           ${button("Request changes","decision-changes",null,"outline")}
+          ${judgeDemo&&completed===entries.length?(slide?button("Open export","go-download","arrow","outline"):
+            button("Continue to slides","reviewtab-slides","slides","outline")):""}
         </div>
       </section>`
   }
@@ -466,7 +512,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
   function history(){
     return header("Recent lessons","Switch between lessons in this session. Generated files are saved in artifacts/studio.")+
     `<section class="panel">${data.history.map((item,i)=>`<div class="file">${icon("book",24)}<span><b>${esc(item.title)}</b>
-    <em>${modeName(item.mode)} · ${esc(item.profile)} ${item.injected?"· Injected test case":""}</em></span>
+    <em>${item.judge_demo?"Judge demo":modeName(item.mode)} · ${esc(item.profile)} ${item.injected?"· Injected test case":""}</em></span>
     ${button(data.active===i?"Current":"Open lesson","switch-"+i,"right",data.active===i?"selected":"outline")}</div>`).join("")}</section>`
   }
 
@@ -479,7 +525,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
     ${button("New lesson","go-plus","plus","primary")}</section>`
   }
 
-  const views={plan,library,quiz:practice,source:evidence,shield:review,teacher:reviewLesson,download:files,graph,plus:create,folder:history,help}
+  const views={plan,judge,library,quiz:practice,source:evidence,shield:review,teacher:reviewLesson,download:files,graph,plus:create,folder:history,help}
   function render(){
     host.innerHTML=frame(views[state.page]())
     if(state.page==="library") filterLibrary()
@@ -502,9 +548,17 @@ export default function studio({parentElement,data,setTriggerValue}) {
     const [cmd,key]=action.split("-")
     const n=Number(key)
     if(cmd==="go")return navigate(key)
+    if(cmd==="judge")return ask("judge",{topic:key})
     if(cmd==="export")return ask("export",{scope:teacherReview.scope})
-    if(cmd==="decision")return ask("review",{scope:teacherReview.scope,target:host.querySelector("#review-target").value,
-      reviewer:state.reviewer || "",note:state.reviewNote || "",decision:key})
+    if(cmd==="decision"){
+      const select=host.querySelector("#review-target")
+      if(judgeDemo&&key==="approved") {
+        state.nextReviewTarget=Array.from(select.options).slice(select.selectedIndex+1)
+          .find(option=>teacherReview.decisions[option.value]?.decision!=="approved")?.value
+      }
+      return ask("review",{scope:teacherReview.scope,target:select.value,reviewer:state.reviewer || "",
+        note:state.reviewNote || "",decision:key})
+    }
     if(cmd==="reviewtab"){
       state.reviewType=key
       state.reviewTarget=key==="slides"?teacherReview.slides[0].id:"lesson"
@@ -621,4 +675,5 @@ export default function studio({parentElement,data,setTriggerValue}) {
     if(e.target.id==="creator")ask("generate",{...state.form,...values,inject:Boolean(values.inject)})
   }
   render()
+  if(focusReview) host.querySelector("#review-target")?.focus()
 }

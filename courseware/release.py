@@ -31,7 +31,7 @@ class CoursewareReview:
         return not self.blockers and all(key in approvals for key in (*self.content, *self.slides))
 
 
-def prepare_review(lesson: LessonBundle, image: bytes) -> CoursewareReview:
+def prepare_review(lesson: LessonBundle, image: bytes, *, demo=False) -> CoursewareReview:
     """Derive the exact review version from verified lesson content and generated slides."""
     checked = evaluate_bundle(lesson, sha256(image).hexdigest())
     blockers = [issue for issue in checked.warnings if issue not in (CONTENT_REVIEW_PENDING, LESSON_REVIEW_PENDING)]
@@ -44,7 +44,7 @@ def prepare_review(lesson: LessonBundle, image: bytes) -> CoursewareReview:
     }
     checked.warnings = blockers
     preview = BytesIO()
-    _render(checked, BytesIO(image), preview, preview=True)
+    _render(checked, BytesIO(image), preview, preview=True, demo=demo)
     layout = audit_pptx_layout(preview)
     if not layout["passed"]:
         blockers = [*blockers, "Slide layout check failed.", *layout["issues"]]
@@ -57,9 +57,9 @@ def prepare_review(lesson: LessonBundle, image: bytes) -> CoursewareReview:
 
 
 def release_courseware(lesson: LessonBundle, image: bytes, scope: str,
-                       approvals: Collection[str]) -> bytes:
+                       approvals: Collection[str], *, demo=False) -> bytes:
     """Rebuild the reviewed version and promote only its status labels."""
-    review = prepare_review(lesson, image)
+    review = prepare_review(lesson, image, demo=demo)
     if review.scope != scope:
         raise ReleaseBlocked("This lesson or its slides changed. Review the current version before downloading.")
     if not review.complete(approvals):

@@ -7,8 +7,8 @@ import subprocess
 import streamlit as st
 
 from schemas.lesson import TeacherBrief
-from studio.service import (ARTIFACTS, RECORDINGS, StudioError, generate, grade, open_lesson, recordings,
-                            review_content, review_data, teaching_download)
+from studio.service import (ARTIFACTS, JUDGE_TOPICS, RECORDINGS, StudioError, generate, generate_judge_lesson,
+                            grade, open_lesson, recordings, review_content, review_data, teaching_download)
 from topics.registry import catalog, TOPICS, topic_for_brief
 from topics.visuals import COMPARISONS
 
@@ -62,8 +62,8 @@ def handle_action():
         return
     result = dict(nonce=event["nonce"])
     try:
-        if event["type"] == "generate":
-            lesson = generate(event)
+        if event["type"] in {"generate", "judge"}:
+            lesson = generate_judge_lesson(event.get("topic")) if event["type"] == "judge" else generate(event)
             state.lessons.append(lesson)
             state.active = len(state.lessons) - 1
         elif event["type"] == "switch":
@@ -130,11 +130,14 @@ def main():
         "version": current["version"], "files": download_links(current["files"]), "teacherReview": review,
         "response": state.response, "recordings": recording_choices(),
         "defaultBrief": TeacherBrief().model_dump(), "active": state.active,
+        "openJudge": st.query_params.get("judge") == "1",
+        "judgeDemo": current.get("judge_demo", False),
+        "judgeTopics": [TOPICS[key].display() for key in JUDGE_TOPICS],
         "catalog": catalog(), "comparison": COMPARISONS.get(topic.visual, []),
         "visualUrl": visual_url,
         "history": [dict(title=entry["lesson"]["blueprint"]["lesson_title"],
                          profile=profile_label(entry["lesson"]["brief"]),
-                         mode=entry["report"]["mode"], injected=any(
+                         mode=entry["report"]["mode"], judge_demo=entry.get("judge_demo", False), injected=any(
                              event["injected"] for event in entry["report"].get("recovery", [])))
                     for entry in state.lessons],
     })
