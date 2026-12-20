@@ -6,6 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 import requests
+import yaml
 
 from providers.generation import generate
 from providers.openrouter_adapter import check_free_catalog
@@ -75,10 +76,20 @@ def test_unknown_cost_or_model_stops(http, tmp_path, cost, mismatch):
     assert router.guard.history[0].estimated_cost_usd == cost
 
 
-def test_prompt_bound_record_and_replay(http, tmp_path):
+@pytest.mark.parametrize("historical_capture", [False, True])
+def test_prompt_bound_record_and_replay(http, tmp_path, monkeypatch, historical_capture):
+    config_path = tmp_path / "configs/llm_free.yaml"
+    original = config_path.read_text("utf-8")
+    if historical_capture:
+        config = yaml.safe_load(original)
+        provider = config["llm"]["providers"]["openrouter"]
+        provider["model_id"] = provider["replay_model_ids"][0]
+        config_path.write_text(yaml.safe_dump(config), "utf-8")
     fixtures = json.loads((ROOT / "tests/fixtures/mock_lesson_fixture.json").read_text("utf-8"))
     bp = fixtures.pop("blueprint")
     router = FreeLLMRouter(tmp_path, "LIVE_FREE", "synthetic", record=True)
+    if historical_capture:
+        monkeypatch.setattr(router, "prompt_version", lambda task: 2)
     model = router.guard.providers["openrouter"]["model_id"]
     http.side_effect = [response(model, data, usage={"cost": 0}) for data in (bp, fixtures)]
     brief = TeacherBrief()
@@ -92,6 +103,12 @@ def test_prompt_bound_record_and_replay(http, tmp_path):
         assert "topic_numeric" not in system["content"]
         assert "allowed_evidence" in user["content"]
     assert "blueprint" in json.loads(user["content"])
+    config_path.write_text(original, "utf-8")
+    if historical_capture:
+        live_guard = FreeLLMRouter(tmp_path, "LIVE_FREE").guard
+        assert live_guard.providers["openrouter"]["model_id"] != model
+        with pytest.raises(ZeroBudgetViolationError):
+            live_guard.assert_provider_allowed("openrouter", model)
     replay = FreeLLMRouter(tmp_path, "REPLAY", "synthetic")
     assert generate(replay, brief)[1] == plan
     assert generate(replay, brief, plan)[1] == batch

@@ -63,6 +63,8 @@ Run `python -m eval.stress` offline. Use `python -m eval.benchmark --live --id p
 
 The [24-brief report](docs/review_benchmark_24.md) includes the separate extension cohort. Reproduce the second cohort with `python -m eval.benchmark --live --suite extension --id extension-repeat`.
 
+The published cohorts used `nvidia/nemotron-3-ultra-550b-a55b:free`. To use that model for a historical reproduction, start from commit `5d246db` in a separate checkout. New runs use the currently pinned model and need their own results.
+
 ## Phase 5 teacher pilot and competition materials
 
 Use the [teacher pilot kit](competition/phase5/pilot/README.md) to measure time and errors when preparing a lesson with VeriLesson and with a general AI tool. The [competition package](competition/phase5/README.md) contains the English pitch, recorded Studio demo, captions and resource disclosures.
@@ -102,7 +104,7 @@ Decisions persist on the local machine in `logs/studio-reviews.sqlite3` under th
 
 ## Cloud and replay
 
-Only use synthetic or public briefs. There is no automatic personal-data filter. Verify the account, billing, model and quota before opting into LIVE_FREE. Copy `.env.example` only if `.env` does not exist. Keep the key local. The baseline configuration is MOCK. Cloud requests use only the configured OpenRouter free model, up to six attempts per run ID with one in flight per run. Missing or nonzero reported cost, model mismatch, HTTP errors and timeouts stop the run. The local check cannot guarantee provider billing behavior.
+Only use synthetic or public briefs. There is no automatic personal-data filter. Verify the account, billing, model and quota before opting into LIVE_FREE. Copy `.env.example` only if `.env` does not exist. Keep the key local. The baseline configuration is MOCK. Live AI pins `nvidia/nemotron-3.5-super-vl:free` with up to six attempts per run ID and one in flight per run. Missing or nonzero reported cost, model mismatch, HTTP errors and timeouts stop the run. The local check cannot guarantee provider billing behavior.
 
 ```powershell
 # Optional, uses cloud quota and records responses locally
@@ -111,7 +113,7 @@ python -m orchestrator.workflow --mode LIVE_FREE --record --run-id demo01 --outp
 python -m orchestrator.workflow --mode REPLAY --run-id demo01 --output artifacts/replay
 ```
 
-The CLI checks the public model catalogue before LIVE generation and requests zero price caps. Use a new ID for each new lesson. REPLAY uses the same prompts, schema, model and run ID. Quadratics uses two recorded responses. The typed Math topics use one. New captures carry a checksum for accidental edits. Older captures require matching receipts in `logs/quota.sqlite`. Keep `logs/replays` local. The repository ships only a smoke record. Missing records stop the workflow. Use `--brief` with a TeacherBrief JSON document for custom runs. MOCK adapts the sample timing and scaffolding without a model. LIVE uses the free-text goals to guide lesson generation or choose problem inputs within the supported topic. A recording retains its original prompt version. Replaying it applies the current verification and teaching rules.
+The CLI checks the public model catalogue before LIVE generation and requests zero price caps. Use a new ID for each new lesson. REPLAY uses the prompts, schema, model and run ID of the original capture. The configuration recognises the previous Ultra model for replaying its local captures. Quadratics uses two recorded responses from one model. The typed Math topics use one. New captures carry a checksum for accidental edits. Older captures require matching receipts in `logs/quota.sqlite`. Keep `logs/replays` local. The repository ships only a smoke record. Missing records stop the workflow. Use `--brief` with a TeacherBrief JSON document for custom runs. MOCK adapts the sample timing and scaffolding without a model. LIVE uses the free-text goals to guide lesson generation or choose problem inputs within the supported topic. A recording retains its original prompt version. Replaying it applies the current verification and teaching rules.
 
 On the machine with the 17 December pilot recording, reproduce the checked deck offline using
 

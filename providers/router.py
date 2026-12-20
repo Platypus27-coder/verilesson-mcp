@@ -35,7 +35,7 @@ class FreeLLMRouter:
 
     def prompt_version(self, task: str) -> int:
         if self.guard.mode != "REPLAY":
-            return 1 if task == "topic_parameters" else 2
+            return 1 if task == "topic_parameters" else 3
         try:
             entry = json.loads((self.recordings / (task + ".json")).read_text("utf-8"))
             return entry.get("prompt_version", 1)
@@ -54,6 +54,21 @@ class FreeLLMRouter:
             receipts = db.execute("SELECT metrics FROM calls WHERE run=? AND metrics IS NOT NULL",
                                   (self.guard.run_id,))
             return any(all(entry.get(k) == v for k, v in json.loads(row[0]).items()) for row in receipts)
+
+    def _matches_replay_model(self, model: str, task: str) -> bool:
+        provider = self.guard.providers["openrouter"]
+        previous = provider.get("replay_model_ids", [])
+        if (not isinstance(model, str) or not model.endswith(":free")
+                or not isinstance(previous, list) or model not in [provider["model_id"], *previous]):
+            return False
+        # A quadratic lesson reuses its original planner and assessment responses as a pair.
+        sibling = {"lesson_blueprint": "assessment_items", "assessment_items": "lesson_blueprint"}.get(task)
+        if sibling:
+            path = self.recordings / (sibling + ".json")
+            if path.is_file():
+                recorded = json.loads(path.read_text("utf-8"))
+                return isinstance(recorded, dict) and recorded.get("model_id") == model
+        return True
 
     def generate_json(self, task: str, system_prompt: str, user_prompt: str) -> dict[str, Any]:
         mode = self.guard.mode
@@ -78,10 +93,10 @@ class FreeLLMRouter:
             try:
                 entry = json.loads(path.read_text("utf-8"))
                 bound = isinstance(entry, dict) and self._matches_recording(entry, task)
+                model_matches = bound and self._matches_replay_model(entry.get("model_id"), task)
             except (ValueError, sqlite3.Error, OSError) as exc:
                 raise ReplayUnavailable("REPLAY_UNAVAILABLE: unreadable recording.") from exc
-            expected = self.guard.providers["openrouter"]["model_id"]
-            if (not bound or entry.get("input_hash") != fingerprint or entry.get("model_id") != expected
+            if (not model_matches or entry.get("input_hash") != fingerprint
                     or entry.get("status_code") != 200 or entry.get("error") is not None
                     or entry.get("mode_label") != "LIVE_FREE" or not entry.get("request_id")
                     or entry.get("estimated_cost_usd") != 0 or not isinstance(entry.get("data"), dict)):
@@ -95,7 +110,7 @@ class FreeLLMRouter:
         result = {**asdict(resp.metrics), "mode_label": mode, "input_hash": fingerprint,
                   "data": resp.parsed_json}
         if self.record:
-            result.update(run_id=self.guard.run_id, task=task, prompt_version=1 if task == "topic_parameters" else 2)
+            result.update(run_id=self.guard.run_id, task=task, prompt_version=self.prompt_version(task))
             result["record_hash"] = sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
             self.recordings.mkdir(parents=True, exist_ok=True)
             with path.open("x", encoding="utf-8") as out:

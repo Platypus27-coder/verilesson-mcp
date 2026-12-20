@@ -161,7 +161,7 @@ flowchart TD
 **Quy trình kích hoạt một provider (checklist bắt buộc):**
 - [ ] Đọc bảng pricing và Free tier **đúng model** / region / tài khoản, xác nhận không yêu cầu nạp tiền.
 - [ ] Không liên kết billing / không bật auto-top-up / không cấp quyền mua usage có phí.
-- [ ] Gọi 1 prompt test JSON nhỏ, xác nhận `HTTP 200`, model ID và output hợp lệ.
+- [x] Xác nhận Live AI với model dự phòng ngày 20/12/2026. Super VL trả JSON đúng trong smoke test và tạo được 7/7 bài Toán với mức phí báo về bằng 0 USD.
 - [ ] Test quá quota hoặc đọc headers/doc để biết `429`, `403`, `retry-after`; không cố vượt giới hạn.
 - [ ] Xác minh giới hạn **RPM, input/output TPM, RPD**; ghi ngày kiểm tra và ảnh dashboard trong tài liệu nội bộ.
 - [ ] Kiểm tra điều khoản **sử dụng prompt/response cho cải thiện mô hình và lưu trữ dữ liệu**; chỉ dùng nội dung công khai/giả lập.
@@ -480,6 +480,14 @@ Mở **Judge demo** trong Studio hoặc truy cập `/?judge=1` khi chạy theo [
 Mỗi lần mở một bài demo, backend tạo lượt MOCK mới với bốn MCP và tách hồ sơ duyệt theo lượt. Tên người duyệt giả lập do hệ thống đặt. Bản xuất phải qua cùng cổng kiểm tra, có nhãn `DEMO COPY` và `READY` trên từng slide. Yêu cầu sửa khóa lần tải kế tiếp.
 
 Trong Conda sạch, pytest đạt **207/207**. Trên Edge, cả hai bài chấm được đáp án sai và đúng, mở đúng nguồn, duyệt lần lượt 17 mục Toán hoặc 18 mục Vật lý và 12 slide mỗi bài, tải PowerPoint và khóa lại sau khi yêu cầu sửa. Đã thử thêm giao diện 390 px, mở lại bài demo với lượt duyệt mới và xác nhận luồng duyệt giáo viên giữ nguyên. Hai tệp tải về đạt kiểm tra bố cục và giữ đáp án trong ghi chú. Các lượt chạy chỉ dùng dữ liệu offline và không cần cấu hình OpenRouter.
+
+### Model OpenRouter dự phòng cho Live AI · 20/12/2026
+
+Ghim `nvidia/nemotron-3.5-super-vl:free` làm model cho Live AI. Danh mục OpenRouter xác nhận giá 0 trước khi gọi. Giá tối đa cho prompt, completion và request đều bằng 0. Studio vẫn mặc định MOCK. Khi lượt LIVE lỗi, Studio dừng và cho người dùng tự chọn MOCK hoặc REPLAY. [Thông tin model trên OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free)
+
+Gemma 4 31B free trả HTTP 429. Nemotron 3.5 Lightning free qua sáu chủ đề dùng tham số nhưng trả sai cấu trúc JSON khi tạo bài phương trình bậc hai. Với Super VL, prompt phiên bản 3 yêu cầu trả đúng một đối tượng dữ liệu và ghi rõ điều kiện nghiệm kép trong hai câu tham số. Bộ kiểm tra schema, đáp án, nguồn chương trình, bố cục và khóa READY vẫn áp dụng.
+
+Trong Conda riêng, **7/7** chủ đề Toán hiện bật Live AI tạo được bài với dữ liệu giả lập và phát lại được chính bộ câu hỏi; mỗi bài có 7 câu được xác minh. Tám yêu cầu sinh bài đều trả HTTP 200, phí OpenRouter báo là **0 USD**, và mức sử dụng tính phí của tài khoản giữ nguyên. Bản ghi Ultra cũ vẫn REPLAY được qua danh sách model lịch sử với đúng phiên bản prompt và biên nhận gốc. Đã kiểm tra lại ba bản ghi Ultra cục bộ và đạt **208/208** pytest. Benchmark 24 đề giữ nguyên số liệu và model Ultra ban đầu.
 
 ## 10. Repository & cấu trúc dữ liệu tối thiểu
 
