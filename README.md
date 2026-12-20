@@ -6,14 +6,17 @@ The default offline workflow builds a 45-minute lesson on quadratic equations th
 
 ## Run the English teacher workspace on Windows
 
-If the Conda environment already exists, start with the activation step.
+Open a PowerShell window where Conda is initialized and run these commands from the repository root. If the Conda environment already exists, start with the activation step. From Miniconda Prompt or Anaconda Prompt, use `set PYTHONNOUSERSITE=1` for the environment variable line.
 
 ```powershell
 conda create -y -n verilesson python=3.11
 conda activate verilesson
+$env:PYTHONNOUSERSITE = "1"
 python -m pip install -r requirements.lock
 python -m streamlit run app.py
 ```
+
+Keep `PYTHONNOUSERSITE=1` in the terminal when installing, running or testing the app so Python uses the locked packages from the Conda environment.
 
 Open [VeriLesson](http://127.0.0.1:8501) in a browser on the same computer. The initial lesson is a 45-minute offline sample. Choose **Open question** to try the pre-test, or use **Graph explorer** to change the coefficients and inspect the roots. **Curriculum map** links each objective and question to its EDB source. Open **Teacher review** to see the slides and their presenter notes.
 
@@ -40,6 +43,8 @@ python -m orchestrator.workflow --mode MOCK
 ```
 
 The [Phase 3A review](docs/review_phase3a.md) covers the teacher workflow, four live trials, limitations and competition criteria. The offline review creates 12 new local lessons and checks each quiz choice. The lock targets Windows. Tests, MOCK and the diagnostic require no API key. The workflow replaces the sample files under [artifacts](artifacts/). Use `--output path/to/new-folder` to keep a previous run.
+
+The [clean Conda report](docs/review_clean_conda_topics.md) lists the offline generation and READY checks for all 29 lessons and the seven browser-tested lessons.
 
 - [Lesson JSON](artifacts/example_lesson.json) contains current proofs, review hashes and teacher feedback.
 - [Mapping CSV](artifacts/example_mapping.csv) includes source URLs, printed pages and PDF page numbers.

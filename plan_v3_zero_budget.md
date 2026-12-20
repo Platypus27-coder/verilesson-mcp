@@ -33,7 +33,7 @@ Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng lu�
 | Phase 3C | Đã bổ sung tám bài Toán và kiểm tra sáu chủ đề Live AI mới. Tập nghiệm bất phương trình được chấm theo tập hợp. Nghiệm thu sư phạm độc lập ở Phase 4. |
 | Phase 3D | Bổ sung chín bài khoa học có chấm quiz và xuất tài liệu. Đối chiếu mã nguồn theo từng môn. |
 | Phase 4 | Chạy benchmark có đối chứng về đáp án, liên kết chương trình và thời gian tạo bản nháp. Đánh giá thời gian chỉnh sửa với giáo viên ở đợt thử riêng. |
-| Phase 5 | Đã chuẩn bị kit pilot, proposal PowerPoint tiếng Anh 14 slide và video demo có phụ đề tiếng Anh. Còn chạy pilot và xác nhận thông tin đội. |
+| Phase 5 | Đã chuẩn bị kit pilot, proposal PowerPoint tiếng Anh 14 slide và video demo có phụ đề tiếng Anh. Đợt nghiệm thu hiện tại ưu tiên trải nghiệm Studio và kiểm thử kỹ thuật. |
 | Duyệt bài trong Studio | Giáo viên duyệt riêng tổng quan, hoạt động, hình minh hoạ, mục tiêu, câu hỏi và từng slide. Chỉ bản được duyệt đủ mới mở tải PowerPoint dùng để dạy. |
 | Đối chiếu plan gốc · 19/12 | Thêm bài mẫu hàm bậc hai PEP lớp 9, bài đạo hàm ứng dụng HK Module 2 và 12 đề đối chứng mới. Tổng số bài trong Studio là 29. |
 
@@ -410,6 +410,7 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 - Chỉ số chính là trung vị chênh lệch thời gian đến khi chấp nhận bài dùng được giữa hai điều kiện, tính trên giáo viên hoàn thành cả hai lượt. Báo thêm thời gian tới bản nháp đầu, số lượt chạm giới hạn 25 phút và lỗi kỹ thuật.
 - Người chấm độc lập xem bản đầu và bản cuối theo cùng rubric. Báo riêng lỗi nghiêm trọng và số cặp có đủ hai bản được chấm ở mỗi thời điểm.
 - Hai CSV trắng và lệnh `python -m eval.teacher_pilot` có sẵn. Hồ sơ cá nhân giữ riêng theo đồng thuận với người tham gia. Chưa có dữ liệu giáo viên hoặc kết luận về thời gian soạn bài.
+- Hoãn pilot với giáo viên trong đợt nghiệm thu hiện tại theo quyết định của đội. Trải nghiệm người dùng và kiểm thử Studio được ghi nhận ở mục 9. Dữ liệu thời gian và lỗi khi giáo viên soạn bài vẫn đang chờ đợt pilot.
 
 ### 7.5. Đối chứng 24 đề theo plan gốc
 
@@ -454,7 +455,23 @@ Ngày 17/12/2026, chạy toàn bộ pytest trên Windows đạt **88/88** trong 
 - [ ] Logs ghi MCP invocation, token/quota, verifier outcome; không log API secret/PII.
 - [x] Đã chạy đối chứng A/B/C trên cùng bộ đề và model cố định. Lưu phản hồi đọc được và mẫu thất bại cục bộ. Công bố số liệu và ghi rõ thời gian giáo viên chưa được đo.
 - [ ] Proposal PPT + demo video + application number + disclosure đầy đủ.
-- [ ] Có thể dựng lại từ README và `.env.example`; `requirements.lock`/`uv.lock` được commit.
+- [x] Dựng lại Studio offline trên Windows theo [README](README.md), từ mã nguồn Git sạch và Conda Python 3.11 mới. Cài theo `requirements.lock`; cấu hình Live AI nằm trong `.env.example`.
+
+### Kiểm thử cài đặt sạch · 20/12/2026
+
+Bản kiểm thử lấy từ Git `510a38b`, không có `.env` hoặc log cũ. Conda tạo môi trường Python 3.11.18 riêng và cài đủ 68 gói đúng phiên bản từ `requirements.lock`. Kiểm tra vị trí từng gói trong môi trường và chạy `python -m pip check` đều đạt. README bổ sung cách mở terminal có Conda và dùng `PYTHONNOUSERSITE=1` cho cả lúc cài và chạy. Trong lần thử đầu, pip đã nhận `colorama` từ thư mục gói người dùng.
+
+- **Studio trên Edge.** Tạo mới bài phương trình bậc hai 50 phút ở chế độ MOCK qua bốn MCP server, không gọi OpenRouter. Câu `DIAG-MID-01` chấm −7 sai, 25 đúng và hiển thị liên kết nguồn EDB trong curriculum map.
+- **Khóa phát hành.** Tải được PowerPoint `READY` sau khi duyệt đủ 17 mục nội dung và 12 slide bằng tên người duyệt giả lập. Xuất vẫn bị khóa khi đang duyệt dở, sau thao tác `Request changes` và với ca chèn đáp án sai đã được sửa từ −7 thành 25.
+- **Kiểm tra PowerPoint và hồi quy.** Tệp tải từ trình duyệt có 12 slide mang nhãn `READY`, bảy đáp án trong phần ghi chú và không có lỗi theo bộ kiểm tra bố cục. `python -m pytest -q` đạt 206/206 trong cùng môi trường.
+
+### Kiểm thử mở rộng theo chủ đề · 20/12/2026
+
+Chạy `python -m docs.review_phase3b` trong cùng môi trường Conda sạch. **29/29 bài** ở chế độ MOCK tạo thành công qua bốn MCP, gồm 19 bài Toán, bốn bài Vật lý, ba bài Hóa học và ba bài Sinh học. Với mỗi bài, ma trận kiểm tra thời lượng, đáp án quiz, số phương án trắc nghiệm đúng, bản đồ nguồn và bố cục PowerPoint bản nháp. Kiểm tra thêm dịch vụ xuất của Studio với dữ liệu duyệt giả lập trong SQLite riêng. Cả 29 bài đều bị chặn trước khi duyệt và xuất được đủ 12 slide có nhãn `READY` sau khi duyệt đủ.
+
+Trên Studio, sáu bài bổ sung đi qua luồng tạo bài, chấm một đáp án sai rồi một đáp án đúng, xem nguồn chương trình, duyệt đủ 18 mục và 12 slide, tải PowerPoint `READY` rồi khóa lại khi yêu cầu sửa. Các bài gồm hàm bậc hai PEP lớp 9, đạo hàm Module 2, xác suất, hợp lực và định luật II Newton, nồng độ và pha loãng, quang hợp và dữ liệu ánh sáng. Cả sáu tệp tải về qua kiểm tra bố cục, nhãn `READY` trên từng slide và đáp án giữa bài trong ghi chú. Các lượt duyệt dùng tên giả lập trong môi trường kiểm thử.
+
+Xem ma trận theo từng bài trong [báo cáo kiểm thử Conda sạch](docs/review_clean_conda_topics.md).
 
 ## 10. Repository & cấu trúc dữ liệu tối thiểu
 
