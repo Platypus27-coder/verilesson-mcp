@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections import Counter
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 import json
+import re
 import sqlite3
-from dataclasses import asdict
 from contextlib import closing, contextmanager
 import yaml
+
+PINNED_OPENROUTER_ID = re.compile(r"(?!openrouter/)[a-z0-9-]+/[a-z0-9.-]+:free")
 
 
 class ZeroBudgetViolationError(RuntimeError):
@@ -89,6 +92,27 @@ class ZeroBudgetGuard:
             raise ZeroBudgetViolationError("Expected at most six sequential calls per lesson.")
         if self.mode not in {"LIVE_FREE", "MOCK", "REPLAY"}:
             raise ZeroBudgetViolationError(f"Unsupported llm.mode: {self.mode}")
+        provider = self.providers.get("openrouter", {})
+        fallbacks = provider.get("fallback_models", {})
+        if not isinstance(fallbacks, dict) or provider.get("model_id") in fallbacks:
+            raise ZeroBudgetViolationError("Expected distinct fallback models with qualified topics.")
+        per_topic = Counter()
+        for model, settings in fallbacks.items():
+            if not isinstance(model, str) or not PINNED_OPENROUTER_ID.fullmatch(model):
+                raise ZeroBudgetViolationError("Every fallback must be a pinned :free model ID.")
+            topics = settings.get("topics") if isinstance(settings, dict) else None
+            if (not isinstance(topics, list) or not topics or any(
+                    not isinstance(topic, str) or not re.fullmatch(r"[a-z][a-z0-9_-]*", topic) for topic in topics)
+                    or type(settings.get("default_reasoning", False)) is not bool):
+                raise ZeroBudgetViolationError("Each fallback requires qualified topics and valid reasoning settings.")
+            per_topic.update(set(topics))
+        if any(count > 2 for count in per_topic.values()):
+            raise ZeroBudgetViolationError("At most two free fallbacks are allowed per topic.")
+
+    def openrouter_models(self, topic: str | None = None) -> tuple[str, ...]:
+        provider = self.providers["openrouter"]
+        return (provider["model_id"], *(model for model, settings in provider.get("fallback_models", {}).items()
+                                         if topic is None or topic in settings["topics"]))
 
     def assert_provider_allowed(self, provider: str, model_id: str) -> None:
         """Ensure the target provider and model are explicitly allowlisted as free."""
@@ -99,15 +123,13 @@ class ZeroBudgetGuard:
         configured_model = str(cfg.get("model_id", ""))
         if not configured_model or configured_model == "SET_VERIFIED_FREE_MODEL_ID":
             raise ZeroBudgetViolationError(f"Provider '{provider}' has no verified model_id.")
-        if model_id != configured_model:
+        allowed = self.openrouter_models() if provider == "openrouter" else (configured_model,)
+        if model_id not in allowed:
             raise ZeroBudgetViolationError(
-                f"Model '{model_id}' does not match pinned config model '{configured_model}'."
+                f"Model '{model_id}' is outside the pinned free model list."
             )
-        if provider == "openrouter":
-            if model_id == "openrouter/auto" or not model_id.endswith(":free"):
-                raise ZeroBudgetViolationError(
-                    f"OpenRouter model '{model_id}' must end with ':free' and never use auto."
-                )
+        if provider == "openrouter" and not PINNED_OPENROUTER_ID.fullmatch(model_id):
+            raise ZeroBudgetViolationError(f"OpenRouter model '{model_id}' must be a pinned ':free' ID.")
 
     def acquire_call_slot(self) -> None:
         """Reserve one call slot before issuing a network request (counts failed calls too)."""
@@ -130,18 +152,23 @@ class ZeroBudgetGuard:
         """Durably reserve a slot before HTTP. A crashed run stays blocked."""
         if not self.ledger or not self.run_id:
             raise ZeroBudgetViolationError("LIVE_FREE requires a shared lesson run ID.")
+        self.assert_provider_allowed("openrouter", model)
         self.ledger.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(self.ledger, timeout=5)) as conn:
             conn.execute("""CREATE TABLE IF NOT EXISTS calls(
                 run TEXT, model TEXT, slot INTEGER, tokens INTEGER, metrics TEXT,
                 PRIMARY KEY(run, slot))""")
             conn.execute("BEGIN IMMEDIATE")
-            used, reserved, busy, other = conn.execute(
-                "SELECT count(*), coalesce(sum(tokens),0), sum(metrics IS NULL), sum(model != ?) "
-                "FROM calls WHERE run=?", (model, self.run_id)).fetchone()
-            if busy or other or tokens < 1 or reserved + tokens > self.output_budget:
-                raise QuotaExhaustedError("Busy lesson, model change or exhausted output budget.")
-            self.calls_used = used
+            existing = conn.execute("SELECT model, tokens, metrics FROM calls WHERE run=?", (self.run_id,)).fetchall()
+            allowed = self.openrouter_models()
+            if (tokens < 1 or sum(row[1] for row in existing) + tokens > self.output_budget
+                    or any(old_model not in allowed or receipt is None
+                           for old_model, _, receipt in existing)):
+                raise QuotaExhaustedError("Busy lesson, unexpected model or exhausted output budget.")
+            if any(json.loads(receipt).get("error") == ZeroBudgetViolationError.__name__
+                   for _, _, receipt in existing):
+                raise ZeroBudgetViolationError("The lesson stopped after a budget or model check failed.")
+            self.calls_used = len(existing)
             self.acquire_call_slot()
             slot = self.calls_used
             conn.execute("INSERT INTO calls VALUES (?,?,?,?,NULL)", (self.run_id, model, slot, tokens))

@@ -1,4 +1,5 @@
 """Request only numerical inputs for fixed, locally verified assessment slots."""
+from functools import partial
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -76,5 +77,7 @@ def generate_topic_parameters(router, topic, brief):
                            stem=TASKS[skill].question, sample=example, restrictions=RULES[skill])
     payload = dict(topic=topic.id, profile=brief.class_level, minutes=brief.duration_mins,
                    teaching_emphasis=brief.learning_goals, differentiation=brief.differentiation_focus, slots=slots)
-    result = router.generate_json("topic_parameters", PROMPT, json.dumps(payload, sort_keys=True))
-    return validate_cases(topic, result["data"])
+    validate = partial(validate_cases, topic)
+    result = router.generate_json("topic_parameters", PROMPT, json.dumps(payload, sort_keys=True),
+                                  topic=topic.id, validate=validate)
+    return validate(result["data"])

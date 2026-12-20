@@ -104,7 +104,18 @@ Decisions persist on the local machine in `logs/studio-reviews.sqlite3` under th
 
 ## Cloud and replay
 
-Only use synthetic or public briefs. There is no automatic personal-data filter. Verify the account, billing, model and quota before opting into LIVE_FREE. Copy `.env.example` only if `.env` does not exist. Keep the key local. The baseline configuration is MOCK. Live AI pins `nvidia/nemotron-3.5-super-vl:free` with up to six attempts per run ID and one in flight per run. Missing or nonzero reported cost, model mismatch, HTTP errors and timeouts stop the run. The local check cannot guarantee provider billing behavior.
+Only use synthetic or public briefs. There is no automatic personal-data filter. Verify the account, billing, model and quota before opting into LIVE_FREE. Copy `.env.example` only if `.env` does not exist. Keep the key local. Studio opens in MOCK mode by default.
+
+Live AI starts with `nvidia/nemotron-3.5-super-vl:free`. For each generation step, Studio checks the current OpenRouter catalogue and only calls exact model IDs with confirmed zero pricing. A temporary model error or invalid lesson input can trigger the next qualified model for that topic.
+
+| Topic | Qualified free backups, in order |
+| --- | --- |
+| Straight lines and sequences | GLM 5.3, Nemotron 3.5 Lightning |
+| Probability | Nemotron 3 Nano Omni, Nemotron 3.5 Lightning |
+| Functions, polynomials and variation | Nemotron 3.5 Lightning |
+| Quadratic equations | Use Sample lesson or Replay if Super VL is unavailable |
+
+Every attempt uses a zero price cap for input, output and request and shares the lesson limit of six attempts and one local request at a time. Unexpected model identity, unknown cost on a successful response, nonzero cost, and billing or access errors halt generation. OpenRouter availability and account quota are shared dependencies. The **AI verification** page lists the models attempted and shows reported costs alongside any attempts that lack a cost receipt. Alternate responses still go through schema checks, curriculum and computation verification, and the same teacher approval gate for READY export.
 
 ```powershell
 # Optional, uses cloud quota and records responses locally

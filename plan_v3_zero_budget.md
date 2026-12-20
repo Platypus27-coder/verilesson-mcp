@@ -173,12 +173,12 @@ flowchart TD
 **Chế độ:** `LIVE_FREE`, `MOCK`, `REPLAY`. Không có `PAID_FALLBACK` trong prototype.
 
 - `MOCK` mặc định, dùng bài mẫu 45 phút và điều chỉnh được trong khoảng 40–60 phút với ba trình độ. Thiếu bằng chứng hoặc thời lượng không khớp phải báo lỗi. Không dùng kết quả này để tuyên bố khả năng cá nhân hóa.
-- `LIVE_FREE` bật tường minh, 1 model OpenRouter ghim trong YAML, có hậu tố `:free`. Hai lượt chính cho blueprint và assessment batch. Ghi mã run dùng chung vào `logs/quota.sqlite` trước mỗi yêu cầu. Tối đa 6 lượt và 24.576 token **đầu ra đã đặt trước** cho một run, chỉ một yêu cầu đang thực hiện trong cùng run. Lượt lỗi cũng chiếm quota. Chưa giới hạn tổng token đầu vào hay toàn tài khoản.
+- `LIVE_FREE` bật tường minh, model chính và các model dự phòng đủ điều kiện theo chủ đề, ghim bằng ID `:free` trong YAML. Hai lượt chính cho blueprint và assessment batch. Ghi mã run dùng chung vào `logs/quota.sqlite` trước mỗi yêu cầu. Tối đa 6 lượt và 24.576 token **đầu ra đã đặt trước** cho một run, chỉ một yêu cầu đang thực hiện trong cùng run. Lượt lỗi cũng chiếm quota. Chưa giới hạn tổng token đầu vào hay toàn tài khoản.
 - Dừng khi HTTP 402/403/429, timeout, model khác cấu hình, chi phí thiếu hoặc khác 0. Không tự retry hoặc chuyển sang provider khác trong bản hiện tại. Kiểm soát tài khoản và giá trước khi bật LIVE. Việc kiểm tra chi phí sau phản hồi không ngăn được một khoản phí đã phát sinh.
 - `REPLAY` phải khớp run, prompt, schema trong prompt và model. Ghi response khi bật `--record` với dữ liệu giả lập. Bản smoke test ngắn chỉ kiểm tra kết nối. Thiếu bản ghi bài học trả `REPLAY_UNAVAILABLE`. Chọn lại chế độ bằng tay để tránh trộn kết quả. Không đưa file ghi cá nhân lên repo.
 - Log trạng thái HTTP, thời gian, request ID, token, lỗi và chi phí nếu biết. Không ghi key hoặc prompt vào sổ quota. Đội tự kiểm tra dữ liệu đầu vào, chưa có bộ lọc PII tự động.
 
-**Cấu hình đang chạy** nằm trong [configs/llm_free.yaml](configs/llm_free.yaml). CLI kiểm tra giá model trong danh mục công khai trước khi sinh bài LIVE. Adapter đặt trần giá bằng 0 cho prompt, completion và request. Ghi mới kèm ID, tác vụ và checksum. Bản ghi cũ cần khớp biên nhận trong SQLite. Chưa kích hoạt nhà cung cấp khác.
+**Cấu hình đang chạy** nằm trong [configs/llm_free.yaml](configs/llm_free.yaml). Mỗi bước sinh bài LIVE kiểm tra giá các model đủ điều kiện trong danh mục công khai. Adapter đặt trần giá bằng 0 cho prompt, completion và request. Ghi mới kèm ID, tác vụ và checksum. Bản ghi cũ cần khớp biên nhận trong SQLite. Có thể dùng endpoint của Z.ai hoặc NVIDIA qua cùng OpenRouter, theo danh sách đã kiểm thử.
 
 ### 3.3. Ước tính quota với số liệu cụ thể
 
@@ -483,11 +483,18 @@ Trong Conda sạch, pytest đạt **207/207**. Trên Edge, cả hai bài chấm 
 
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026
 
-Ghim `nvidia/nemotron-3.5-super-vl:free` làm model cho Live AI. Danh mục OpenRouter xác nhận giá 0 trước khi gọi. Giá tối đa cho prompt, completion và request đều bằng 0. Studio vẫn mặc định MOCK. Khi lượt LIVE lỗi, Studio dừng và cho người dùng tự chọn MOCK hoặc REPLAY. [Thông tin model trên OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free)
+Ghim `nvidia/nemotron-3.5-super-vl:free` làm model cho Live AI. Danh mục OpenRouter xác nhận giá 0 trước khi gọi. Giá tối đa cho prompt, completion và request đều bằng 0. Studio vẫn mặc định MOCK. Sau triển khai chuyển model theo chủ đề, Studio thử model dự phòng đã đạt kiểm chứng trước khi dừng và cho người dùng chọn MOCK hoặc REPLAY. [Thông tin model trên OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free)
 
 Gemma 4 31B free trả HTTP 429. Nemotron 3.5 Lightning free qua sáu chủ đề dùng tham số nhưng trả sai cấu trúc JSON khi tạo bài phương trình bậc hai. Với Super VL, prompt phiên bản 3 yêu cầu trả đúng một đối tượng dữ liệu và ghi rõ điều kiện nghiệm kép trong hai câu tham số. Bộ kiểm tra schema, đáp án, nguồn chương trình, bố cục và khóa READY vẫn áp dụng.
 
 Trong Conda riêng, **7/7** chủ đề Toán hiện bật Live AI tạo được bài với dữ liệu giả lập và phát lại được chính bộ câu hỏi; mỗi bài có 7 câu được xác minh. Tám yêu cầu sinh bài đều trả HTTP 200, phí OpenRouter báo là **0 USD**, và mức sử dụng tính phí của tài khoản giữ nguyên. Bản ghi Ultra cũ vẫn REPLAY được qua danh sách model lịch sử với đúng phiên bản prompt và biên nhận gốc. Đã kiểm tra lại ba bản ghi Ultra cục bộ và đạt **208/208** pytest. Benchmark 24 đề giữ nguyên số liệu và model Ultra ban đầu.
+
+### Tự chuyển model miễn phí theo chủ đề
+
+- Phạm vi đã kiểm chứng là **6/7 chủ đề Live AI**. Lightning qua Đường thẳng, Dãy số, Xác suất, Hàm số, Đa thức và Biến thiên trực tiếp rồi qua REPLAY. GLM 5.3 qua Đường thẳng và Dãy số. Nano Omni qua Xác suất. Phương trình bậc hai vẫn dùng Super VL và có bài mẫu hoặc REPLAY khi Live AI dừng.
+- Studio kiểm tra lại giá công khai trước mỗi bước, giữ trần giá 0 cho từng yêu cầu và chỉ thử endpoint đã ghim cho chủ đề hiện tại. Mỗi bước có tối đa hai model dự phòng. Lỗi tạm thời hoặc đầu ra sai kiểu có thể kích hoạt chuyển model. Lỗi thanh toán, sai model, chi phí dương hoặc không xác minh được chi phí trên phản hồi thành công sẽ dừng lượt sinh bài. Tất cả lượt gọi chung trần 6 lượt, 24.576 token đầu ra đã đặt trước và một yêu cầu cục bộ tại một thời điểm.
+- Mô phỏng Super VL trả 503 trong checkout thử nghiệm, rồi chạy Nano Omni thật trên Edge. Xác suất chấm đúng 6/6 và từ chối một đáp án sai. Sau khi duyệt 18 mục và 12 slide, Studio xuất PowerPoint READY đạt kiểm tra bố cục. Yêu cầu sửa khóa tải xuống và duyệt lại mở khóa. Biên nhận Nano Omni báo **0 USD**, tài khoản giữ mức tính phí 0. Trang AI verification hiển thị từng lần thử và phân biệt biên nhận thiếu chi phí.
+- Đầu ra của model dự phòng vẫn phải qua schema, kiến thức, nguồn và cổng giáo viên. REPLAY dùng cặp bản ghi gốc gắn theo lượt và prompt kể cả khi hai bước dùng model khác nhau. OpenRouter và quota tài khoản vẫn là điểm phụ thuộc chung.
 
 ## 10. Repository & cấu trúc dữ liệu tối thiểu
 

@@ -271,6 +271,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
 
   function review(){
     const usage=report.usage || {}
+    const requests=usage.requests || []
     const ordered=[...lesson.recovery].sort((a,b)=>Number(a.outcome==="UNCHANGED")-Number(b.outcome==="UNCHANGED"))
     return header("AI verification",`${mode} · ${count}/${items.length} answers verified · ${ready?"Approved":"Awaiting teacher review"}`)+
       `<section class="panel">${panelTitle("Question checks and repairs","shield")}
@@ -287,6 +288,10 @@ export default function studio({parentElement,data,setTriggerValue}) {
       }).join("")}</section>
       <section class="panel">${panelTitle("Agent activity","list")}
       <p>${esc(report.mode)} · ${esc(report.run_id)} · ${usage.calls??"—"} AI calls · ${usage.total_tokens??"—"} tokens · ${usage.cost_usd??"—"} USD</p>
+      ${usage.unreported_cost_calls?`<p>Reported cost ${esc(usage.reported_cost_usd)} USD · No cost receipt for ${esc(usage.unreported_cost_calls)} of ${esc(usage.calls)} attempts</p>`:""}
+      ${requests.length?`<details><summary>Model attempts</summary>${requests.map(row=>`<div class="between trace">
+        <span>${esc(row.model_id)} · ${row.error?"Failed":"Accepted"}</span>
+        <span>${row.status_code?`HTTP ${esc(row.status_code)}`:"No HTTP response"}</span></div>`).join("")}</details>`:""}
       ${lesson.warnings.map(w=>`<p>${esc(w)}</p>`).join("")}
       ${(report.metadata_corrections || []).map(c=>`<p>${esc(c.item_id)} · Removed inapplicable labels (${esc(Object.values(c.removed).join(", "))}) before verification.</p>`).join("")}
       <details><summary>${report.trace.length} MCP tool calls</summary>
@@ -458,7 +463,7 @@ export default function studio({parentElement,data,setTriggerValue}) {
     ${replay?"":`<label>Topic<select name="topic">${groups.map(group=>`<optgroup label="${esc(group)}">${available.filter(entry=>groupFor(entry)===group).map(entry=>`<option value="${esc(entry.id)}" ${entry.id===selected.id?"selected":""}>${esc(entry.title)}</option>`).join("")}</optgroup>`).join("")}</select></label>
     <div class="inline"><label>Class profile<select name="level">${Object.entries(levelName).map(([key,label])=>`<option value="${key}" ${form.level===key?"selected":""}>${label}</option>`).join("")}</select></label>
       <label>Duration (minutes)<input type="number" name="duration" min="40" max="60" required value="${esc(form.duration)}"></label></div>`}
-    ${live?`<p>Your brief goes to a free OpenRouter model. Use an anonymous class profile. Responses are saved locally for replay.</p>
+    ${live?`<p>Use an anonymous class profile. Studio may try another qualified free OpenRouter model if the first attempt fails. Responses are saved locally for replay.</p>
       ${selected.id==="quadratics"?"":`<p>The AI proposes new problem inputs. The curriculum, lesson structure, questions and worked answers use verified local rules.</p>`}
       <label>${selected.id==="quadratics"?"Learning objectives":"Teaching emphasis"}<textarea name="goals" maxlength="600" required>${esc(form.goals)}</textarea></label>
       <label>Differentiation strategy<textarea name="focus" maxlength="400" required>${esc(form.focus)}</textarea></label>`:

@@ -8,14 +8,33 @@ import sqlite3
 from contextlib import closing
 from typing import Any
 
+import requests
+
 from providers.mock_adapter import MockLLMAdapter
-from providers.openrouter_adapter import OpenRouterFreeAdapter
-from providers.quota_guard import ZeroBudgetGuard
+from providers.openrouter_adapter import InvalidCompletion, OpenRouterFreeAdapter, OpenRouterRateLimited, listed_free_models
+from providers.quota_guard import ZeroBudgetGuard, ZeroBudgetViolationError
 from providers.replay_adapter import ReplayLLMAdapter
 
 
 class ReplayUnavailable(ValueError):
     """No matching real recording. Never substitute a mock."""
+
+
+def _can_try_next_model(error: requests.HTTPError) -> bool:
+    response = error.response
+    if response is None:
+        return False
+    if response.status_code in {404, 408, 500, 502, 503, 504}:
+        return True
+    if response.status_code == 400:
+        # NVIDIA's free endpoint may return HTTP 400 for a model outage.
+        try:
+            data = response.json()["error"]
+            message = str(data.get("message", "")) + str((data.get("metadata") or {}).get("raw", ""))
+            return re.search(r"\bDEGRADED\b", message, flags=re.IGNORECASE) is not None
+        except (ValueError, KeyError, AttributeError, TypeError):
+            return False
+    return False
 
 
 class FreeLLMRouter:
@@ -55,22 +74,43 @@ class FreeLLMRouter:
                                   (self.guard.run_id,))
             return any(all(entry.get(k) == v for k, v in json.loads(row[0]).items()) for row in receipts)
 
-    def _matches_replay_model(self, model: str, task: str) -> bool:
+    def _matches_replay_model(self, entry, task: str) -> bool:
+        model = entry.get("model_id")
         provider = self.guard.providers["openrouter"]
         previous = provider.get("replay_model_ids", [])
         if (not isinstance(model, str) or not model.endswith(":free")
-                or not isinstance(previous, list) or model not in [provider["model_id"], *previous]):
+                or not isinstance(previous, list) or model not in (*self.guard.openrouter_models(), *previous)):
             return False
-        # A quadratic lesson reuses its original planner and assessment responses as a pair.
+        # Older captures are single-model. New pairs are bound by run, prompt and routing version.
         sibling = {"lesson_blueprint": "assessment_items", "assessment_items": "lesson_blueprint"}.get(task)
         if sibling:
             path = self.recordings / (sibling + ".json")
             if path.is_file():
                 recorded = json.loads(path.read_text("utf-8"))
-                return isinstance(recorded, dict) and recorded.get("model_id") == model
+                return isinstance(recorded, dict) and (recorded.get("model_id") == model or (
+                    entry.get("routing_version") == recorded.get("routing_version") == 1
+                    and self._matches_recording(recorded, sibling)))
         return True
 
-    def generate_json(self, task: str, system_prompt: str, user_prompt: str) -> dict[str, Any]:
+    def _live_completion(self, system_prompt, user_prompt, topic, validate):
+        models = listed_free_models(self.guard, self.guard.openrouter_models(topic))
+        if not models:
+            raise ZeroBudgetViolationError("No qualified OpenRouter model has confirmed zero pricing.")
+        for index, model in enumerate(models):
+            adapter = OpenRouterFreeAdapter(self.guard, self.root_dir / ".env", model_id=model)
+            last = index == len(models) - 1
+            try:
+                return adapter.chat_json(system_prompt, user_prompt, max_tokens=4096, validate=validate)
+            except requests.HTTPError as exc:
+                if last or not _can_try_next_model(exc):
+                    raise
+            except (InvalidCompletion, OpenRouterRateLimited, requests.Timeout, requests.ConnectionError,
+                    requests.exceptions.ChunkedEncodingError):
+                if last:
+                    raise
+
+    def generate_json(self, task: str, system_prompt: str, user_prompt: str, *,
+                      topic: str = "", validate=None) -> dict[str, Any]:
         mode = self.guard.mode
         fixtures = self.root_dir / "tests" / "fixtures"
         if task == "smoke_test_quadratic" and mode == "REPLAY":
@@ -93,7 +133,7 @@ class FreeLLMRouter:
             try:
                 entry = json.loads(path.read_text("utf-8"))
                 bound = isinstance(entry, dict) and self._matches_recording(entry, task)
-                model_matches = bound and self._matches_replay_model(entry.get("model_id"), task)
+                model_matches = bound and self._matches_replay_model(entry, task)
             except (ValueError, sqlite3.Error, OSError) as exc:
                 raise ReplayUnavailable("REPLAY_UNAVAILABLE: unreadable recording.") from exc
             if (not model_matches or entry.get("input_hash") != fingerprint
@@ -105,12 +145,11 @@ class FreeLLMRouter:
 
         if self.record and path.exists():
             raise ValueError("Recording already exists. Choose a new run ID.")
-        adapter = OpenRouterFreeAdapter(guard=self.guard, env_path=self.root_dir / ".env")
-        resp = adapter.chat_json(system_prompt, user_prompt, max_tokens=4096)
+        resp = self._live_completion(system_prompt, user_prompt, topic, validate)
         result = {**asdict(resp.metrics), "mode_label": mode, "input_hash": fingerprint,
                   "data": resp.parsed_json}
         if self.record:
-            result.update(run_id=self.guard.run_id, task=task, prompt_version=self.prompt_version(task))
+            result.update(run_id=self.guard.run_id, task=task, prompt_version=self.prompt_version(task), routing_version=1)
             result["record_hash"] = sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
             self.recordings.mkdir(parents=True, exist_ok=True)
             with path.open("x", encoding="utf-8") as out:

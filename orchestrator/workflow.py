@@ -19,7 +19,6 @@ from schemas.lesson import TeacherBrief
 from schemas.assessment import ItemSpec, VerificationProof
 from schemas.evidence import VerificationGateStatus
 from orchestrator.recovery import recover
-from providers.openrouter_adapter import check_free_catalog
 from providers.quota_guard import ZeroBudgetGuard
 from topics.registry import DEFAULT_ID, topic_for_brief
 
@@ -122,7 +121,9 @@ def _usage(run_id: str, mode: str):
     def total(key):
         return sum(e[key] for e in entries) if entries and all(e.get(key) is not None for e in entries) else None
     return {"calls": len(entries), "cost_usd": total("estimated_cost_usd"),
-            "total_tokens": total("total_tokens"), "requests": entries}
+            "total_tokens": total("total_tokens"), "requests": entries,
+            "reported_cost_usd": sum(e["estimated_cost_usd"] for e in entries if e.get("estimated_cost_usd") is not None),
+            "unreported_cost_calls": sum(e.get("estimated_cost_usd") is None for e in entries)}
 
 
 async def run(brief: TeacherBrief, output: Path, mode="MOCK", run_id="", record=False, inject=False):
@@ -137,8 +138,6 @@ async def run(brief: TeacherBrief, output: Path, mode="MOCK", run_id="", record=
         raise ValueError("Only LIVE_FREE runs can be recorded.")
     run_id = run_id or uuid4().hex
     policy = ZeroBudgetGuard.from_yaml(ROOT / "configs/llm_free.yaml")
-    if mode == "LIVE_FREE":
-        check_free_catalog(policy)
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     trace = []

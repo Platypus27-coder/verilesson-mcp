@@ -45,6 +45,11 @@ def test_recorded_provider_only_supplies_inputs(tmp_path, monkeypatch):
     brief = TeacherBrief(learning_unit=topic.unit, target_labels=topic.labels)
     live = FreeLLMRouter(tmp_path, "LIVE_FREE", "typed-live", record=True)
     calls = []
+    primary = live.guard.openrouter_models()[0]
+    catalog = requests.Response()
+    catalog.status_code = 200
+    catalog._content = json.dumps({"data": [{"id": primary, "pricing": {"prompt": "0", "completion": "0"}}]}).encode()
+    monkeypatch.setattr(requests, "get", lambda *args, **kwargs: catalog)
 
     def post(url, **kwargs):
         payload = kwargs["json"]

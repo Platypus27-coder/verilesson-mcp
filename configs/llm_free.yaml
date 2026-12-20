@@ -10,6 +10,15 @@ llm:
     openrouter:
       enabled: true
       model_id: nvidia/nemotron-3.5-super-vl:free
+      fallback_models:  # Ordered. A model is eligible only for a topic it passed end to end.
+        z-ai/glm-5.3:free:
+          topics: [lines, sequences]
+          default_reasoning: true
+        nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free:
+          topics: [probability]
+          default_reasoning: true
+        nvidia/nemotron-3.5-lightning:free:
+          topics: [lines, sequences, probability, functions, polynomials, variation]
       replay_model_ids:
         - nvidia/nemotron-3-ultra-550b-a55b:free  # Existing captures only.
       base_url: https://openrouter.ai/api/v1
@@ -25,7 +34,7 @@ llm:
   max_repair_attempts_per_item: 2
   max_concurrent_requests: 1
   request_timeout_seconds: 45
-  failure_policy: STOP_OR_REPLAY  # never switch to paid
+  failure_policy: STOP_OR_REPLAY  # after the qualified free model list is exhausted
 
 privacy:
   send_real_student_data: false

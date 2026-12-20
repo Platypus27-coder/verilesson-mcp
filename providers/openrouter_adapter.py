@@ -20,18 +20,36 @@ from providers.quota_guard import (
 )
 
 
-def check_free_catalog(guard: ZeroBudgetGuard) -> None:
-    """Check the public OpenRouter catalogue without loading credentials or sending a brief."""
-    model_id = guard.providers["openrouter"]["model_id"]
-    guard.assert_provider_allowed("openrouter", model_id)
+def listed_free_models(guard: ZeroBudgetGuard, models: tuple[str, ...]) -> tuple[str, ...]:
+    """Keep only configured IDs whose current public prices are all zero."""
+    for model_id in models:
+        guard.assert_provider_allowed("openrouter", model_id)
     response = requests.get("https://openrouter.ai/api/v1/models", timeout=20, allow_redirects=False)
     response.raise_for_status()
-    model = next((m for m in response.json()["data"] if m["id"] == model_id), None)
-    prices = (model or {}).get("pricing", {})
-    if (not isinstance(prices, dict) or not {"prompt", "completion"} <= prices.keys()
-            or any(type(x) not in (int, float, str) or not re.fullmatch(r"0(?:\.0+)?", str(x))
-                   for x in prices.values())):
+    if response.status_code != 200:
+        raise ZeroBudgetViolationError("OpenRouter pricing could not be verified.")
+    prices_by_model = {entry["id"]: entry.get("pricing") for entry in response.json()["data"]}
+
+    def confirmed_free(prices):
+        return (isinstance(prices, dict) and {"prompt", "completion"} <= prices.keys()
+                and all(type(x) in (int, float, str) and re.fullmatch(r"0(?:\.0+)?", str(x))
+                        for x in prices.values()))
+
+    return tuple(model for model in models if confirmed_free(prices_by_model.get(model)))
+
+
+def check_free_catalog(guard: ZeroBudgetGuard) -> None:
+    """Check the primary model for single-model smoke tests and benchmarks."""
+    if not listed_free_models(guard, (guard.providers["openrouter"]["model_id"],)):
         raise ZeroBudgetViolationError("Free model not listed or pricing not confirmed.")
+
+
+class OpenRouterRateLimited(QuotaExhaustedError):
+    """The remote endpoint returned HTTP 429."""
+
+
+class InvalidCompletion(ValueError):
+    """An allowed zero-cost completion did not contain the requested data."""
 
 
 def load_dotenv_file(env_path: Path) -> None:
@@ -80,12 +98,12 @@ class OpenRouterResponse:
 class OpenRouterFreeAdapter:
     """Calls OpenRouter chat completions strictly for allowlisted ':free' models."""
 
-    def __init__(self, guard: ZeroBudgetGuard, env_path: Path | None = None) -> None:
+    def __init__(self, guard: ZeroBudgetGuard, env_path: Path | None = None, *, model_id: str | None = None) -> None:
         if env_path is not None:
             load_dotenv_file(env_path)
         self.guard = guard
         self.cfg = guard.providers.get("openrouter", {})
-        self.model_id = str(self.cfg.get("model_id", ""))
+        self.model_id = model_id if model_id is not None else str(self.cfg.get("model_id", ""))
         self.base_url = str(self.cfg.get("base_url", "https://openrouter.ai/api/v1")).rstrip("/")
         if self.base_url != "https://openrouter.ai/api/v1":
             raise ZeroBudgetViolationError("Unexpected OpenRouter API host.")
@@ -103,6 +121,7 @@ class OpenRouterFreeAdapter:
         max_tokens: int = 512,
         temperature: float = 0.0,
         timeout_seconds: int | None = None,
+        validate=None,
     ) -> OpenRouterResponse:
         """Issue one guarded JSON-oriented request; never spin-retry on 403/429."""
         if self.guard.mode != "LIVE_FREE":
@@ -127,8 +146,10 @@ class OpenRouterFreeAdapter:
             "temperature": temperature,
             "max_tokens": max_tokens,
             "provider": {"max_price": {"prompt": 0, "completion": 0, "request": 0}},
-            "reasoning": {"enabled": False},
         }
+        settings = self.cfg.get("fallback_models", {}).get(self.model_id, {})
+        if not settings.get("default_reasoning"):
+            payload["reasoning"] = {"enabled": False}
 
         with self.guard.reservation(self.model_id, max_tokens) as metrics:
             start = time.perf_counter()
@@ -138,11 +159,20 @@ class OpenRouterFreeAdapter:
                                      allow_redirects=False)
                 metrics.status_code = resp.status_code
                 metrics.request_id = resp.headers.get("x-request-id")
-                if resp.status_code in (402, 403, 429):
+                if resp.status_code == 429:
+                    raise OpenRouterRateLimited("HTTP 429 from OpenRouter.")
+                if resp.status_code in (402, 403):
                     raise QuotaExhaustedError(f"HTTP {resp.status_code}. Stop or replay explicitly.")
                 resp.raise_for_status()
-                body = resp.json()
-                usage = body.get("usage") or {}
+                try:
+                    if resp.status_code != 200:
+                        raise ValueError("Unexpected HTTP success status.")
+                    body = resp.json()
+                    usage = body.get("usage") or {}
+                    if not isinstance(usage, dict):
+                        raise ValueError("Malformed usage.")
+                except (AttributeError, ValueError) as exc:
+                    raise ZeroBudgetViolationError("Could not confirm billing on the provider response.") from exc
                 metrics.request_id = body.get("id") or metrics.request_id
                 metrics.model_id = body.get("model", "")
                 metrics.prompt_tokens = usage.get("prompt_tokens")
@@ -152,10 +182,15 @@ class OpenRouterFreeAdapter:
                 if type(cost) not in (int, float):
                     raise ZeroBudgetViolationError("Unknown cost. Stop to confirm billing.")
                 metrics.estimated_cost_usd = float(cost)
-                if metrics.model_id != self.model_id or cost != 0:
-                    raise ZeroBudgetViolationError("Unexpected model or nonzero cost.")
-                content = body["choices"][0]["message"]["content"]
-                parsed = extract_json_object(content)
+                if metrics.model_id != self.model_id or cost != 0 or not isinstance(metrics.request_id, str) or not metrics.request_id:
+                    raise ZeroBudgetViolationError("Unexpected model, cost or request ID.")
+                try:
+                    content = body["choices"][0]["message"]["content"]
+                    parsed = extract_json_object(content)
+                    if validate is not None:
+                        validate(parsed)
+                except (ValueError, ArithmeticError, AttributeError, KeyError, IndexError, TypeError):
+                    raise InvalidCompletion("The model response did not pass the lesson input checks.") from None
                 limits = {k: v for k, v in resp.headers.items()
                           if k.lower().startswith("x-ratelimit") or k.lower() == "retry-after"}
                 return OpenRouterResponse(parsed, content, metrics, limits)
