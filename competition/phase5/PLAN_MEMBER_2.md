@@ -117,11 +117,11 @@ Theo *Participant Handbook*, trang 17–18. Mỗi hàng cần một câu trả l
 
 | Việc | Trạng thái ban đầu | Bằng chứng của đội | Người chịu trách nhiệm và hạn |
 |---|---|---|---|
-| Soát nguồn, ba tầng bài tập và quiz | Chờ kiểm | — | TV2 · 26/12 |
-| Kiểm bốn nhóm MCP và khóa READY | Chờ kiểm | — | TV1 chạy, TV2 đối chiếu · 26/12 |
-| Mở và sửa PowerPoint, thử demo mất mạng | Chờ kiểm | — | TV2 · 28/12 |
-| Chốt số liệu, quyền xem video và diễn tập | Chờ kiểm | — | TV2 · 30/12 |
-| G5 · Hai người xác nhận bản cuối | Chờ đối chiếu | — | Cả đội · 31/12 |
-| G6 · Lưu bằng chứng gửi | Chờ G5 | — | Trưởng nhóm gửi, TV2 kiểm tra · 02/01 |
+| Soát nguồn, ba tầng bài tập và quiz | Đạt (28/12) | [Báo cáo kiểm thử Scenario 13](../../docs/review_scenario13_qa.md) · Mixed 45p, Foundation 40p, Extended 60p | TV2 · 26/12 |
+| Kiểm bốn nhóm MCP và khóa READY | Đạt (28/12) | 227/227 pytest, 4 MCP server (13/13 tool), 84/84 + 0/60 stress, 29/29 chủ đề, khóa ở 11/12 & Request changes | TV1 chạy, TV2 đối chiếu · 26/12 |
+| Mở và sửa PowerPoint, thử demo mất mạng | Đạt (28/12) | Sửa chữ Slide 1 + thay ảnh Slide 4 (`Δ = 25`), Judge demo Toán & Vật lý `DEMO COPY` + `READY` (0 lỗi bố cục) | TV2 · 28/12 |
+| Chốt số liệu, quyền xem video và diễn tập | Đã cập nhật slide/script (28/12); chờ upload link video & diễn tập | Slide 4/9/10 đã đồng bộ 29 bài & 24 đề; video 3:34 đã kiểm trực quan | TV2 · 30/12 |
+| G5 · Hai người xác nhận bản cuối | Chờ điền tên đội, Application ID & link video trên bản nộp riêng | `eval/results/impact-submission/VeriLesson-Pitch-Submission.pptx` (cục bộ) | Cả đội · 31/12 |
+| G6 · Lưu bằng chứng gửi | Chờ G5 | Email gửi `aiagent_contest@cyberport.hk` | Trưởng nhóm gửi, TV2 kiểm tra · 02/01 |
 
 **Tài liệu gốc:** [Plan V3, mục 1 và 8](../../plan_v3_zero_budget.md), [bộ hồ sơ Phase 5](README.md), [thông báo Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/). Đối chiếu thêm *Participant Handbook* trang 10–11, 17–20 và thư xác nhận của đội.

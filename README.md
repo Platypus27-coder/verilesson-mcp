@@ -132,4 +132,4 @@ On the machine with the 17 December pilot recording, reproduce the checked deck 
 python -m orchestrator.workflow --mode REPLAY --run-id phase1-01 --output artifacts/replay/phase1-01
 ```
 
-See [V3.2](plan_v3_zero_budget.md) for pilot results and remaining work on the teacher UI and held-out evaluation.
+See [V3.2](plan_v3_zero_budget.md) for the competition blueprint, pilot results, benchmark summary and planned teacher-pilot status.

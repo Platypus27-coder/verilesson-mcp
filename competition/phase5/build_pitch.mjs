@@ -30,6 +30,8 @@ const repo = "https://github.com/Platypus27-coder/verilesson-mcp";
 const official = "https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/";
 const edb = "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf#page=6";
 const bench = repo + "/blob/main/docs/review_phase4.md";
+const bench24 = repo + "/blob/main/docs/review_benchmark_24.md";
+const topicsReport = repo + "/blob/main/docs/review_clean_conda_topics.md";
 const repair = repo + "/tree/main/artifacts/repair_demo";
 const pilot = repo + "/tree/main/competition/phase5/pilot";
 
@@ -106,12 +108,12 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
 }
 {
   const s = slide("One lesson gives teachers a package to review", "What teachers get",
-    ["The library has 58 topic entries. 27 have prepared lessons across four subjects, with reference entries displayed separately.",
-      "Seven maths topics support Live AI. The earlier benchmark covered six topics across four subjects."], [repo, bench]);
+    ["The library has 60 topic entries. 29 have prepared lessons across four subjects (Hong Kong EDB Compulsory, Module 2 and PEP Grade 9), with reference entries displayed separately.",
+      "Automated offline verification passed 29/29 lessons and 7 selected topics in Edge. Seven maths topics support Live AI."], [repo, topicsReport, bench24]);
   card(s, 70, 214, 550, 166, "A timed plan", "Worked examples and three levels of practice");
   card(s, 660, 214, 550, 166, "Checks for understanding", "Pre-, mid- and post-lesson questions with feedback");
   card(s, 70, 407, 550, 166, "Editable PowerPoint", "Classroom slides and a teacher answer key");
-  card(s, 660, 407, 550, 166, "27 prepared lessons", "Mathematics, physics, chemistry and biology", c.tint);
+  card(s, 660, 407, 550, 166, "29 prepared lessons", "Four STEM subjects across HK EDB and PEP", c.tint);
 }
 {
   const s = slide("Four MCP servers carry the work", "Architecture",
@@ -158,15 +160,15 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
   card(s, 743, 403, 467, 175, "Practice and feedback", "Check a response and read the explanation.", c.tint);
 }
 {
-  const s = slide("VeriLesson matched all 84 answer keys", "Fixed benchmark",
-    ["12 synthetic briefs span six topics across four subjects. Scores come from an answer and curriculum-link reference set.",
-      "The single-prompt arm had one response that could not be parsed as JSON. On the 11 shared cases, VeriLesson scored 77/77 and the single prompt scored 72/77.",
-      "The source-hint and VeriLesson methods shared model output. Values are counts, not broad claims about accuracy."], [bench]);
+  const s = slide("VeriLesson matched 154 of 168 answer keys", "Fixed benchmark",
+    ["The video shows our first 12 briefs. Across all 24, VeriLesson matched 154 of 168 answer keys and 220 of 240 curriculum links, with 22 complete drafts.",
+      "Across the 20 briefs where all three methods completed, the arms matched 121/140, 126/140 and 140/140 answer keys, and VeriLesson matched 200/200 curriculum links.",
+      "The source-hint and VeriLesson arms shared model output; two failed source-hint cloud calls left their paired VeriLesson drafts unavailable and stayed in the denominator."], [bench24, bench]);
   const labels = [
-    ["Method", "Answer keys", "Curriculum links", "Readable drafts"],
-    ["Single AI prompt", "72/84", "107/120", "11/12"],
-    ["AI with source hints", "78/84", "120/120", "12/12"],
-    ["VeriLesson", "84/84", "120/120", "12/12"],
+    ["Method", "Answer keys", "Curriculum links", "Complete drafts"],
+    ["Single AI prompt", "128/168", "207/240", "21/24"],
+    ["AI with source hints", "137/168", "220/240", "22/24"],
+    ["VeriLesson", "154/168", "220/240", "22/24"],
   ];
   const xs = [88, 455, 682, 963];
   const ws = [356, 220, 272, 240];
@@ -178,16 +180,16 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
         { size: row === 0 ? 22 : 25, bold: row === 0 || row === 3, color: row === 0 ? c.white : c.ink });
     }
   }
-  text(s, "12 briefs · 6 topics · 4 subjects   /   One unreadable AI draft is included in the denominator.",
+  text(s, "24 briefs · HK & PEP · 4 subjects   /   154/154 on completed drafts; failed cloud runs stay in denominator.",
     70, 541, 1140, 58, { size: 22, color: c.muted });
 }
 {
   const s = slide("The benchmark measured time to draft", "Timing",
-    ["The paired median difference between VeriLesson and the single prompt was +8.665 seconds on the cases that produced readable output from both.",
-      "This interval covers generation and local handling. PowerPoint export was timed separately.",
-      "Classroom-ready preparation includes review and edits. The pilot will measure that interval."], [bench], true);
+    ["The paired median difference between VeriLesson and the single prompt was +8.67 seconds across the 11 usable pairs in the initial 12-brief cohort, and +2.17 seconds across the 9 usable pairs in the concurrent 12-brief extension cohort.",
+      "VeriLesson is slower at raw draft generation because it performs local verification and structured assembly. PowerPoint export was timed separately.",
+      "Classroom-ready preparation includes teacher review and edits, which will be measured in the planned pilot."], [bench, bench24], true);
   text(s, "+8.67 s", 70, 209, 750, 145, { size: 112, color: c.white, bold: true });
-  text(s, "Paired median draft time vs. a single AI prompt", 75, 377, 1135, 58,
+  text(s, "Paired median vs. single AI (first 12 briefs; +2.17 s in extension)", 75, 377, 1135, 58,
     { size: 32, color: c.white });
   text(s, "Teacher review and editing time will be measured in the pilot.", 75, 489, 1135, 66,
     { size: 27, color: c.soft });

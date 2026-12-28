@@ -32,4 +32,4 @@ Both runs were captured in the local English Studio with synthetic class informa
 
 ## Scope of the evidence
 
-The video demonstrates the offline release workflow with synthetic approvals. The benchmark counts come from [Phase 4](../../docs/review_phase4.md), and teacher preparation time remains to be measured. The capture's teaching file and review database are stored locally.
+The video demonstrates the offline release workflow with synthetic approvals. The video shows our first 12 briefs ([Phase 4](../../docs/review_phase4.md), 84/84 answer keys and 120/120 curriculum links). Across all 24 briefs ([extended benchmark](../../docs/review_benchmark_24.md)), VeriLesson matched 154 of 168 answer keys and 220 of 240 curriculum links, with 22 complete drafts. Teacher preparation time remains to be measured in the planned pilot. The capture's teaching file and review database are stored locally.

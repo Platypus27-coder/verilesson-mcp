@@ -1,0 +1,43 @@
+# Scenario 13 pre-submission verification (28 December 2026)
+
+Verified on a second Windows machine from commit `f3390ca` using a fresh Python 3.11.9 virtual environment (`.venv`) with `PYTHONNOUSERSITE=1` and all 68 pinned packages from [`requirements.lock`](../requirements.lock). `pip check` passed with no broken dependencies.
+
+## Automated test and topic matrix summary
+
+| Check | Command | Result |
+|---|---|---|
+| Full test suite | `python -m pytest -q` | **227/227 passed** (131.48 s) |
+| Independent MCP stdio contract | `python -m pytest -v tests/test_mcp_contract.py` | **Passed** (4 servers, `tools/list` + `tools/call`) |
+| G0 tool & solver diagnostic | `python -m docs.review_g0` | **Passed** (13/13 MCP tools: planner 2/2, assessment 5/5, curriculum 3/3, pptx 3/3) |
+| Offline adversarial stress check | `python -m eval.stress` | **84/84** control keys accepted, **0/60** wrong keys accepted |
+| Full offline topic matrix | `python -m docs.review_phase3b` | **29/29 topics passed** end-to-end across 4 MCP servers (0 cloud calls) |
+
+## Six Scenario 13 requirements verified offline
+
+All checks used synthetic class profiles and an isolated local review SQLite database (`Member-2-QA` / `Demo reviewer`).
+
+| Scenario 13 requirement | Verification scope | Outcome |
+|---|---|---|
+| 1. Courseware structure, interactive quiz & subject tool | Generated `Mixed 45 min`, `Foundation 40 min`, and `Extended 60 min` quadratic lessons; verified activity durations sum to target duration (`45`, `40`, `60`), interactive grading, and parabola visuals for `Δ = 25 > 0`, `Δ = 0`, and `Δ = -16 < 0`. | **Pass** |
+| 2. Curriculum clause tagging & mapping table | Verified 10 mapping rows (3 objectives + 7 assessment items) per lesson with `PROVENANCE_VALID`; confirmed `DIAG-MID-01` links to Hong Kong EDB Learning Objective `1.5` (`EDB_202611_CP_U1_LO1_5`), PDF page `6`, official EDB URL. | **Pass** |
+| 3. Three-tier exercises | Verified cognitive progression across `Basic` (factorisation), `Intermediate` (nature of roots using Δ and EDB LO 1.5 Note), and `Advanced` (parameterised repeated root in `Foundation` vs. two-distinct-roots inequality with LO 8.3 in `Mixed`/`Extended`). | **Pass** |
+| 4. Pre / Mid / Post diagnostics | Graded every multiple-choice option (both by letter and by mathematical value) across all three stages in all three class profiles; confirmed exactly 1 correct answer per item and non-empty correct/incorrect feedback. | **Pass** |
+| 5. Editable PowerPoint text & image placeholder | Approved a clean 45-minute lesson (`17/17` content items + `12/12` slides) to export a `READY` deck (12 slides, 153 editable text boxes, 1 picture placeholder, 0 layout issues, all 7 answer keys in presenter notes). Reopened the file, edited Slide 1 text, replaced the Slide 4 picture placeholder image with a fresh parabola PNG (`2x² - 3x - 2`, `Δ = 25`), saved, reopened, and re-passed `audit_pptx_layout` with 0 issues. | **Pass** |
+| 6. Four independently invocable MCP servers | Connected an external MCP stdio client directly to `curriculum`, `planner`, `assessment`, and `pptx` servers; verified 13 discovered tools and live tool calls (including catching injected `-7` vs. computed `25` on `verify_stem_item`). | **Pass** |
+
+## Three competition demo flows verified
+
+1. **Injected-error repair (`Mixed 45 min`, error injection enabled):** `DIAG-MID-01` (`2x² − 3x − 2 = 0`) logged the injected key `-7`, repaired it to `25` (`COMPUTATION_PASS`), graded `-7` incorrect and `25` correct, preserved both values in the trace, and **blocked both approval and classroom PowerPoint download** (`Injected test case. Demo only.`).
+2. **Clean release gate (`Mixed 45 min`, injection off):** Download remained **locked at 11/12 slides** (with 17/17 content items approved), unlocked at **12/12 slides** with `READY` on all 12 slides, **re-locked immediately** after `Request changes` on Slide 12, and unlocked again after re-approval.
+3. **Offline Judge demo (`/?judge=1` backend, 0 API calls):** Verified both **Mathematics** (`quadratics`, 17 content items + 12 slides) and **Physics** (`forces`, 18 content items + 12 slides) — wrong/right mid-test grading, offline curriculum metadata, `DEMO COPY` + `READY` labels on all 12 slides, 0 layout issues, and re-locking after `Request changes`.
+
+## Pitch deck and documentation sync
+
+- Updated [`VeriLesson-Pitch.pptx`](../competition/phase5/VeriLesson-Pitch.pptx) and [`build_pitch.mjs`](../competition/phase5/build_pitch.mjs) so Slide 4 reflects **29 prepared lessons** (60-topic library across HK EDB and PEP), Slide 9 reports the full **24-brief benchmark** (`154/168` answer keys, `220/240` curriculum links, `22/24` complete drafts; `154/154` on completed drafts), and Slide 10 states both cohort timing medians (`+8.67 s` initial 12 briefs; `+2.17 s` extension).
+- Added the 12-brief video vs. 24-brief benchmark reconciliation note to Slide 9 speaker notes and [`demo-script.md`](../competition/phase5/demo-script.md).
+- Confirmed all 14 slides pass geometry/bounds checks (0 overflow issues) and verified the recorded English demo video (`VeriLesson-Competition-Demo.mp4`, 3:34) visually across all key timestamps.
+
+## Remaining pre-submission actions (private, outside repository)
+
+- Replace contributor names, Cyberport Application ID, and a shareable demo video URL on Slide 14 of the private submission copy (`eval/results/impact-submission/VeriLesson-Pitch-Submission.pptx`).
+- Upload `VeriLesson-Competition-Demo.mp4` to a shareable link and test access in an incognito browser and mobile device before sending the submission email.
