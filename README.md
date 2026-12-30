@@ -39,7 +39,7 @@ The Mathematics path demonstrates discriminant verification. The Physics path de
 
 ### Competition video links
 
-Use the [GitHub video page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4) as the stable, logged-out landing page. It exposes the file metadata and the raw download control. The [pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4) is an exact fallback for submission systems that accept direct files. Use an unlisted streaming mirror when the organiser requires in-browser playback. The [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt) are available separately.
+Use the [jsDelivr streaming link](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4) as the primary video URL. It is pinned to the validated commit and returns `video/mp4`. The [GitHub video page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4) is the logged-out landing page and the [pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4) is the exact download fallback. The [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt) are available separately.
 
 ## Knowledge library
 

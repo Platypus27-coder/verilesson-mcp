@@ -23,9 +23,11 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 ## Demo and link preflight
 
 - [x] GitHub landing page opens in a logged-out browser and shows the normal Sign in/Sign up controls.
+- [x] jsDelivr CDN returns HTTP 200 with `video/mp4` for the validated commit.
 - [x] Pinned raw MP4 returns HTTP 200 and matches the local 3:34 recording.
 - [x] English captions return HTTP 200 and match the public video.
 - [ ] Test the final video URL on a logged-out desktop browser and a mobile device.
+- [x] Use the jsDelivr URL as the primary email link. Keep GitHub and raw URLs as fallbacks.
 - [ ] If inline playback is required, replace the GitHub download link with an unlisted streaming URL in the email.
 
 ## What to say during review
@@ -49,5 +51,6 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 ## Current public links
 
 - [GitHub video landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4)
+- [jsDelivr streaming MP4](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4)
 - [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4)
 - [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt)

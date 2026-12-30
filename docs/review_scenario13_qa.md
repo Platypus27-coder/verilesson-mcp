@@ -47,5 +47,5 @@ All checks used synthetic class profiles and an isolated local review SQLite dat
 
 - The private proposal copy and local submission ZIP were rebuilt with the registered team details. They remain ignored by Git.
 - The GitHub video landing page was opened while logged out and exposed the expected Sign in/Sign up controls. The pinned raw MP4 returned HTTP 200 and matched the local 3:34 recording.
-- GitHub may download this large MP4 instead of playing it inline. Upload an unlisted streaming copy and test it on a logged-out desktop and mobile device if the organiser requires in-browser playback.
+- A jsDelivr URL pinned to the validated commit returned HTTP 200 with `video/mp4`, providing a stable streaming link without exposing private files. Test it on a logged-out desktop and mobile device before sending the submission email.
 - Send the private proposal manually and save the organiser’s receipt. Do not claim teacher-pilot timing until the pilot is actually run.

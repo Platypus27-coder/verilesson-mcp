@@ -487,7 +487,7 @@ Trong Conda sạch, pytest đạt **227/227** trên snapshot `c8b2b50`. Trên Ed
 
 - Đối chiếu Participant Handbook trang 17–20. Vòng đăng ký yêu cầu proposal PPT, demo video hoặc link online, gửi đến `aiagent_contest@cyberport.hk` với subject theo application number và hạn đăng ký 03/01/2027.
 - Thêm [submission checklist](competition/phase5/SUBMISSION_CHECKLIST.md) vào gói công khai. Checklist tách rõ việc đã kiểm thử, việc đội phải gửi thủ công và các giới hạn không được tuyên bố quá mức.
-- GitHub video landing page mở ở chế độ logged out và hiển thị Sign in/Sign up. Raw MP4 ghim commit trả HTTP 200. GitHub có thể tải file thay vì phát inline, nên streaming mirror vẫn là việc tùy chọn theo yêu cầu của BTC.
+- GitHub video landing page mở ở chế độ logged out và hiển thị Sign in/Sign up. Raw MP4 ghim commit trả HTTP 200. CDN jsDelivr ghim cùng commit trả HTTP 200 với `video/mp4`, nên dùng làm link phát chính trong email. GitHub và raw vẫn là bản sao có thể kiểm chứng.
 - Proposal riêng mở qua PowerPoint COM ở chế độ chỉ đọc, báo 14 slide 16:9 và cả 14 slide đều có nội dung văn bản. Hồ sơ riêng và mã đăng ký tiếp tục nằm ngoài Git.
 
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026

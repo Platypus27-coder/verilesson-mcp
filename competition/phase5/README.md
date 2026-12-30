@@ -22,11 +22,12 @@ This path uses MOCK data, local curriculum excerpts and a separate demo review r
 
 ## Stable video links
 
+- [jsDelivr streaming MP4](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4) pinned to the validated commit. The endpoint returns `video/mp4`.
 - [GitHub landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4) for logged-out access and the raw-download control.
 - [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4) for submission systems that accept a direct file.
 - [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt).
 
-GitHub may download a large MP4 instead of playing it inline. Use an unlisted streaming mirror if the organiser requires browser playback, then replace the link in the submission email while keeping this repository link as the reproducible copy.
+GitHub may download a large MP4 instead of playing it inline. The jsDelivr URL is the recommended submission link. Keep the GitHub page and pinned raw file as reproducible fallbacks.
 
 ## Before submission
 
