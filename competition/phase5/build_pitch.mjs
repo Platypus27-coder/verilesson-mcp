@@ -183,7 +183,7 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
   card(s, 743, 403, 467, 175, "Practice and feedback", "Check a response and read the explanation.", c.tint);
 }
 {
-  const s = slide(`VeriLesson matched ${totals.C.correct} answer keys`, "Fixed benchmark",
+  const s = slide(`VeriLesson matched ${totals.C.correct} of ${7 * totals.C.assigned} answer keys`, "Fixed benchmark",
     ["Two cohorts of 12 synthetic briefs used the same pinned model. Each brief had seven keys and ten links.",
       "The source-hint and VeriLesson arms share one cloud result. The two briefs with unusable source-hint responses had no live paired VeriLesson result.",
       "Across 20 briefs with all three drafts, the single prompt matched 121 of 140 keys, source hints matched 126 and VeriLesson matched all 140."],
