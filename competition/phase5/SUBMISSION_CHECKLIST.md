@@ -6,9 +6,9 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 
 - [x] Project proposal is a PowerPoint file in English.
 - [x] Proposal includes project overview, team responsibilities, pain points, user journey, technical architecture, workflow, expected outcomes and implementation path.
-- [ ] Demo video has one final shareable URL that opens while logged out.
+- [x] Demo video has one final shareable URL that opens while logged out.
 - [ ] The submission is sent to `aiagent_contest@cyberport.hk`.
-- [ ] The subject follows `[Application Number] - AI Agent Challenge Proposal Submission`.
+- [x] The email draft uses `[Application Number] - AI Agent Challenge Proposal Submission`.
 - [ ] The team confirms the exact closing time for 03 January 2027 with the organiser.
 
 ## Private package preflight
@@ -26,9 +26,9 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 - [x] jsDelivr CDN returns HTTP 200 with `video/mp4` for the validated commit.
 - [x] Pinned raw MP4 returns HTTP 200 and matches the local 3:34 recording.
 - [x] English captions return HTTP 200 and match the public video.
-- [ ] Test the final video URL on a logged-out desktop browser and a mobile device.
+- [x] Test the final video URL on a logged-out desktop browser and a 390×844 mobile-sized browser viewport.
+- [ ] Confirm the final video URL on a physical mobile device.
 - [x] Use the jsDelivr URL as the primary email link. Keep GitHub and raw URLs as fallbacks.
-- [ ] If inline playback is required, replace the GitHub download link with an unlisted streaming URL in the email.
 
 ## What to say during review
 
@@ -43,7 +43,7 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 ## Send and archive
 
 - [ ] Attach the private proposal, not the public generic deck.
-- [ ] Paste the same final video URL used in the preflight test.
+- [x] The email draft contains the same jsDelivr URL used in the preflight test.
 - [ ] Include the repository and benchmark links only if the organiser accepts supporting materials.
 - [ ] Save the sent email and the organiser's receipt or acknowledgement.
 - [ ] Keep the private proposal, ZIP, team metadata and email archive outside GitHub.
