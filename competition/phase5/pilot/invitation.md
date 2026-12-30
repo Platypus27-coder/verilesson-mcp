@@ -4,7 +4,7 @@
 
 Hello,
 
-We are the VeriLesson team, and we are inviting secondary mathematics teachers to try two tools for preparing a lesson on quadratic equations. We want to understand which parts of lesson planning, checking and editing take time and where either tool produces errors.
+We are the VeriLesson team, and we are inviting secondary mathematics teachers to try two tools for preparing a lesson on quadratic equations. We want to understand which parts of lesson planning, checking and editing take time and where either tool produces errors. This is an optional future study. The current competition submission contains no teacher pilot findings.
 
 The session takes about 60 minutes. You will plan two short fictitious lessons, one with a general AI tool and one with VeriLesson. We will time each task and review the drafts against the same checklist. We use synthetic class briefs. Please leave student names, records and school documents out of the session.
 
@@ -15,8 +15,8 @@ If you would like to participate, please reply with two times that work for you 
 Thank you,
 The VeriLesson team
 
-## Proposed schedule for the team
+## Proposed schedule for a future session
 
-- **19–23 December** · Invite teachers and record availability in a private contact list. Aim for four participants to cover all four task orders once.
-- **23–29 December** · Confirm consent, run the paired sessions and review the drafts against the same rubric.
-- **30 December** · Run the analyser and report how many teachers completed both tasks. If recruitment is still open, describe the pilot as planned in the proposal.
+- **Before the session** · Invite teachers and record availability in a private contact list. Aim for four participants to cover all four task orders once.
+- **During the agreed window** · Confirm consent, run the paired sessions and review the drafts against the same rubric.
+- **After the sessions** · Run the analyser and report how many teachers completed both tasks. Until sessions are complete, describe the pilot as planned in the proposal.

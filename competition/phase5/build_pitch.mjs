@@ -40,7 +40,10 @@ const repo = "https://github.com/Platypus27-coder/verilesson-mcp";
 const official = "https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/";
 const edb = "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf#page=6";
 const bench = repo + "/blob/main/docs/review_phase4.md";
-const extension = "VeriLesson 24-brief benchmark report, docs/review_benchmark_24.md.";
+const bench24 = repo + "/blob/main/docs/review_benchmark_24.md";
+const topicsReport = repo + "/blob/main/docs/review_clean_conda_topics.md";
+const pepGrade9 = "https://www.pep.com.cn/xw/zt/xkzt/csazy/csax9s/";
+const module2 = "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_M2_e_202611.pdf#page=23";
 const scored = await Promise.all(["phase4_summary.json", "extension_summary.json"].map(async (name) => (
   JSON.parse(await fs.readFile(path.join(root, "eval", name), "utf8"))
 )));
@@ -129,8 +132,7 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
   const s = slide("One lesson gives teachers a package to review", "What teachers get",
     ["The library has 60 topic entries. 29 can create lessons across four subjects.",
       "The additions include a PEP Grade 9 quadratic functions sample and a Hong Kong Module 2 differentiation lesson."],
-    [repo, "People’s Education Press Grade 9 resource index https://www.pep.com.cn/xw/zt/xkzt/csazy/csax9s/",
-      "Hong Kong EDB Module 2 https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_M2_e_202611.pdf#page=23"]);
+    [repo, topicsReport, pepGrade9, module2]);
   card(s, 70, 214, 550, 166, "A timed plan", "Worked examples and three levels of practice");
   card(s, 660, 214, 550, 166, "Checks for understanding", "Pre-, mid- and post-lesson questions with feedback");
   card(s, 70, 407, 550, 166, "Editable PowerPoint", "Classroom slides and a teacher answer key");
@@ -185,9 +187,9 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
     ["Two cohorts of 12 synthetic briefs used the same pinned model. Each brief had seven keys and ten links.",
       "The source-hint and VeriLesson arms share one cloud result. The two briefs with unusable source-hint responses had no live paired VeriLesson result.",
       "Across 20 briefs with all three drafts, the single prompt matched 121 of 140 keys, source hints matched 126 and VeriLesson matched all 140."],
-    [bench, extension]);
+    [bench, bench24]);
   const labels = [
-    ["Method", "Answer keys", "Curriculum links", "Readable drafts"],
+    ["Method", "Answer keys", "Curriculum links", "Complete drafts"],
     ...["A", "B", "C"].map((arm, index) => {
       const { correct, matching, completed, assigned } = totals[arm];
       return [["Single AI prompt", "AI with source hints", "VeriLesson"][index],
@@ -204,7 +206,9 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
         { size: row === 0 ? 22 : 25, bold: row === 0 || row === 3, color: row === 0 ? c.white : c.ink });
     }
   }
-  text(s, "24 briefs across two rounds. All assigned briefs count in the denominators.",
+  const completeKeys = totals.C.correct;
+  const completedKeyTotal = totals.C.completed * 7;
+  text(s, `24 briefs across two rounds. ${completeKeys}/${completedKeyTotal} on completed VeriLesson drafts; failed paired runs stay in the denominator.`,
     70, 541, 1140, 58, { size: 22, color: c.muted });
 }
 {
@@ -212,7 +216,7 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
     ["In the original 12-brief cohort, the paired median difference between VeriLesson and the single prompt was +8.665 seconds on the cases that produced readable output from both.",
       "The extension had a paired median difference of +2.17 seconds. Its cloud requests ran in separate concurrent shards.",
       "This interval covers generation and local handling. PowerPoint export was timed separately.",
-      "Classroom-ready preparation includes review and edits. The pilot will measure that interval."], [bench, extension], true);
+      "Classroom-ready preparation includes review and edits. The pilot will measure that interval."], [bench, bench24], true);
   text(s, "+8.67 s", 70, 209, 750, 145, { size: 112, color: c.white, bold: true });
   text(s, "Paired median draft time vs. a single AI prompt, original cohort", 75, 377, 1135, 58,
     { size: 32, color: c.white });
