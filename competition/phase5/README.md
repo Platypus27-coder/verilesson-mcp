@@ -9,10 +9,29 @@
 | [Resource disclosures](resources.md) | Sources, AI-assisted artwork, live dependencies and boundaries of the available evidence. |
 | [24-brief benchmark report](../../docs/review_benchmark_24.md) | Results from the original benchmark and the extension, including failed cloud runs. |
 
+## Two-minute judge path
+
+1. Start Studio with `python -m streamlit run app.py` and open `http://127.0.0.1:8501/?judge=1`.
+2. Select **Mathematics** or **Physics** from **Judge demo**.
+3. Grade the mid-test question once incorrectly and once correctly, then open its source excerpt.
+4. Approve every content item and every slide in **Teacher review**.
+5. Download the editable `DEMO COPY` PowerPoint after the `READY` gate opens.
+6. Request a change on the final slide. The next download must lock until that slide is approved again.
+
+This path uses MOCK data, local curriculum excerpts and a separate demo review record. It does not need an API key or a teacher account. The Mathematics sample covers discriminant reasoning. The Physics sample covers net force and Newton’s second law.
+
+## Stable video links
+
+- [GitHub landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4) for logged-out access and the raw-download control.
+- [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4) for submission systems that accept a direct file.
+- [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt).
+
+GitHub may download a large MP4 instead of playing it inline. Use an unlisted streaming mirror if the organiser requires browser playback, then replace the link in the submission email while keeping this repository link as the reproducible copy.
+
 ## Before submission
 
 - Use the private proposal copy for submission. It contains the registered team, roles and participant reference. Keep the private copy out of the public repository.
-- Use the video in the submission and check that the intended audience can open the shared copy. The recorded approvals are synthetic and the pilot remains pending.
+- Use one stable video link in the submission and test it while logged out on both desktop and mobile. The recorded approvals are synthetic and the pilot remains pending.
 - Check the submission instructions and any registration email. The [organiser’s public notice](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) lists an English or Chinese PowerPoint proposal and a demo video with a shareable link.
 - Keep teacher records private. If a pilot takes place before submission, add only approved, anonymised aggregate results and the number of teachers in each analysis.
 

@@ -26,7 +26,20 @@ Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Exte
 
 ### Offline judge demo
 
-Open [Judge demo](http://127.0.0.1:8501/?judge=1) after starting Studio, or select **Judge demo** in the sidebar. Choose Mathematics (quadratic equations) or Physics (net force and Newton’s second law). Start with the mid-test question, follow its curriculum reference and inspect the individual content items and slide previews. Each sample starts with fresh demo approvals. The **Download demo PowerPoint** button appears after every item and slide is approved, and requesting a change locks the next download. The resulting READY slides are labelled **DEMO COPY**. The examples, grading, source excerpts and export work offline without an API key. Opening an original EDB PDF requires internet access.
+Open [Judge demo](http://127.0.0.1:8501/?judge=1) after starting Studio, or select **Judge demo** in the sidebar. This is the shortest reliable path for a reviewer.
+
+1. Choose **Mathematics** or **Physics**.
+2. Open the mid-test question, submit one wrong answer and then the verified answer.
+3. Open the question source and continue to **Teacher review**.
+4. Approve every content item, open **Slides**, and approve all 12 slides.
+5. Download the `DEMO COPY` PowerPoint with the `READY` label.
+6. Use **Request changes** on the final slide and confirm that the next download is locked. Re-approve the slide to unlock it again.
+
+The Mathematics path demonstrates discriminant verification. The Physics path demonstrates net force and Newton’s second law. Each sample starts with fresh demo approvals. The examples, grading, source excerpts and export work offline without an API key. Opening an original EDB PDF requires internet access.
+
+### Competition video links
+
+Use the [GitHub video page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4) as the stable, logged-out landing page. It exposes the file metadata and the raw download control. The [pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4) is an exact fallback for submission systems that accept direct files. Use an unlisted streaming mirror when the organiser requires in-browser playback. The [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt) are available separately.
 
 ## Knowledge library
 
