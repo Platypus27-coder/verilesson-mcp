@@ -80,7 +80,7 @@ The published cohorts used `nvidia/nemotron-3-ultra-550b-a55b:free`. To use that
 
 ## Phase 5 teacher pilot and competition materials
 
-Use the [teacher pilot kit](competition/phase5/pilot/README.md) to measure time and errors when preparing a lesson with VeriLesson and with a general AI tool. The [competition package](competition/phase5/README.md) contains the English pitch, recorded Studio demo, captions and resource disclosures.
+Use the [teacher pilot kit](competition/phase5/pilot/README.md) to measure time and errors when preparing a lesson with VeriLesson and with a general AI tool. The [competition package](competition/phase5/README.md) contains the English pitch, recorded Studio demo, captions and resource disclosures. Use the [submission checklist](competition/phase5/SUBMISSION_CHECKLIST.md) for the final email and attachment handoff.
 
 ## Reproduce a repair
 

@@ -1,0 +1,53 @@
+# Submission checklist
+
+Use this checklist for the Scenario 13 first-round submission. Keep team identifiers in the private proposal copy and in the email draft only.
+
+## Required by the Participant Handbook
+
+- [x] Project proposal is a PowerPoint file in English.
+- [x] Proposal includes project overview, team responsibilities, pain points, user journey, technical architecture, workflow, expected outcomes and implementation path.
+- [ ] Demo video has one final shareable URL that opens while logged out.
+- [ ] The submission is sent to `aiagent_contest@cyberport.hk`.
+- [ ] The subject follows `[Application Number] - AI Agent Challenge Proposal Submission`.
+- [ ] The team confirms the exact closing time for 03 January 2027 with the organiser.
+
+## Private package preflight
+
+- [x] Private proposal contains the registered team details and participant reference.
+- [x] Private proposal was rebuilt from the current public deck builder.
+- [x] PowerPoint COM opened the private proposal in read-only mode and reported 14 slides in 16:9 layout.
+- [x] Private ZIP passes integrity testing.
+- [x] Private ZIP excludes `team.json` and other registration-only files.
+- [x] Public Git history contains no registration identifier or API key.
+
+## Demo and link preflight
+
+- [x] GitHub landing page opens in a logged-out browser and shows the normal Sign in/Sign up controls.
+- [x] Pinned raw MP4 returns HTTP 200 and matches the local 3:34 recording.
+- [x] English captions return HTTP 200 and match the public video.
+- [ ] Test the final video URL on a logged-out desktop browser and a mobile device.
+- [ ] If inline playback is required, replace the GitHub download link with an unlisted streaming URL in the email.
+
+## What to say during review
+
+- [x] Start with the Judge Demo path for Mathematics or Physics.
+- [x] Show a wrong answer being rejected, the verified answer being accepted and the curriculum source being opened.
+- [x] Approve every content item and slide before downloading the `DEMO COPY` `READY` PowerPoint.
+- [x] Request a change and show that the next download is locked until re-approval.
+- [x] State that approvals in the recording are synthetic.
+- [x] State that teacher-pilot timing has not been measured.
+- [x] Describe the benchmark denominator and unavailable paired runs accurately.
+
+## Send and archive
+
+- [ ] Attach the private proposal, not the public generic deck.
+- [ ] Paste the same final video URL used in the preflight test.
+- [ ] Include the repository and benchmark links only if the organiser accepts supporting materials.
+- [ ] Save the sent email and the organiser's receipt or acknowledgement.
+- [ ] Keep the private proposal, ZIP, team metadata and email archive outside GitHub.
+
+## Current public links
+
+- [GitHub video landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4)
+- [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4)
+- [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt)

@@ -30,6 +30,7 @@ GitHub may download a large MP4 instead of playing it inline. Use an unlisted st
 
 ## Before submission
 
+- Follow the [submission checklist](SUBMISSION_CHECKLIST.md) and keep its unchecked items for the final manual handoff.
 - Use the private proposal copy for submission. It contains the registered team, roles and participant reference. Keep the private copy out of the public repository.
 - Use one stable video link in the submission and test it while logged out on both desktop and mobile. The recorded approvals are synthetic and the pilot remains pending.
 - Check the submission instructions and any registration email. The [organiser’s public notice](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) lists an English or Chinese PowerPoint proposal and a demo video with a shareable link.

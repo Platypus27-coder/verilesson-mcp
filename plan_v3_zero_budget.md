@@ -431,7 +431,7 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 | **22–24/12** | Tích hợp UI với REPLAY, lịch sử sửa và thao tác LIVE chủ động | Quiz, đồ thị tương tác, lớp Foundation và Extended | **G2:** kiểm tra trọn luồng trên giao diện, báo riêng offline và LIVE |
 | **25–26/12** | Khóa prompt, gold, model, tách held-out | Review chéo và video dự phòng | **G3:** freeze P0 trước đo chính thức |
 | **27–29/12** | Benchmark A/B/C theo quota đo được | Proposal và pilot giáo viên nếu được | **G4:** báo n/N, lỗi và giới hạn |
-| **30–31/12** | Kiểm proposal, video và khả năng mở link chia sẻ | Proposal và video đã có. Bản riêng đã điền thông tin đội và mã đăng ký, còn kiểm link chia sẻ | **G5:** hồ sơ sẵn sàng nộp |
+| **30–31/12** | Kiểm proposal, video và khả năng mở link chia sẻ | Proposal riêng, checklist gửi hồ sơ và video GitHub đã được kiểm. Link streaming ngoài GitHub vẫn là tùy chọn nếu BTC yêu cầu phát inline | **G5:** hồ sơ sẵn sàng nộp |
 | **01–02/01** | End-to-end rehearsal, export raw artifacts | Nộp trước hạn nội bộ **02/01**, kiểm link incognito và lưu bằng chứng gửi | **G6:** chờ trưởng nhóm gửi |
 | **03/01** | Buffer hỗ trợ nộp, không thêm tính năng | Kiểm tra tiếp nhận nếu có | Deadline BTC |
 
@@ -453,6 +453,7 @@ Ngày 17/12/2026, chạy toàn bộ pytest trên Windows đạt **88/88** trong 
 - [x] Kiểm thử offline qua 4 MCP và phát lại bản ghi pilot có nhãn REPLAY.
 - [x] Có kiểm thử giới hạn sửa, đáp án trùng, mẫu thay thế, phiên bản proof và chặn duyệt ca chèn lỗi.
 - [x] PPTX có hộp văn bản và picture placeholder. Bản sao REPLAY đã được sửa chữ, lưu và mở lại trong PowerPoint.
+- [x] Proposal riêng mở được bằng PowerPoint COM ở chế độ chỉ đọc, có 14 slide, bố cục 16:9 và nội dung văn bản trên cả 14 slide.
 - [x] Rà log ngày 20/12/2026. Xác nhận có MCP invocation, token/quota và kết quả verifier trong các báo cáo hiện hành. Không phát hiện khóa API hoặc dấu hiệu dữ liệu cá nhân trong phạm vi đã quét.
 - [x] Đã chạy đối chứng A/B/C trên cùng bộ đề và model cố định. Lưu phản hồi đọc được và mẫu thất bại cục bộ. Công bố số liệu và ghi rõ thời gian giáo viên chưa được đo.
 - [x] Đã chuẩn bị proposal PPT, demo video, mã đăng ký và công bố tài nguyên trong bộ nộp riêng. Gửi hồ sơ và lưu xác nhận thuộc G6.
@@ -481,6 +482,13 @@ Mở **Judge demo** trong Studio hoặc truy cập `/?judge=1` khi chạy theo [
 Mỗi lần mở một bài demo, backend tạo lượt MOCK mới với bốn MCP và tách hồ sơ duyệt theo lượt. Tên người duyệt giả lập do hệ thống đặt. Bản xuất phải qua cùng cổng kiểm tra, có nhãn `DEMO COPY` và `READY` trên từng slide. Yêu cầu sửa khóa lần tải kế tiếp.
 
 Trong Conda sạch, pytest đạt **227/227** trên snapshot `c8b2b50`. Trên Edge, cả hai bài chấm được đáp án sai và đúng, mở đúng nguồn, duyệt lần lượt 17 mục Toán hoặc 18 mục Vật lý và 12 slide mỗi bài, tải PowerPoint và khóa lại sau khi yêu cầu sửa. Đã thử thêm giao diện 390 px, mở lại bài demo với lượt duyệt mới và xác nhận luồng duyệt giáo viên giữ nguyên. Hai tệp tải về đạt kiểm tra bố cục và giữ đáp án trong ghi chú. Các lượt chạy chỉ dùng dữ liệu offline và không cần cấu hình OpenRouter.
+
+### P0 submission hardening · 30/12/2026
+
+- Đối chiếu Participant Handbook trang 17–20. Vòng đăng ký yêu cầu proposal PPT, demo video hoặc link online, gửi đến `aiagent_contest@cyberport.hk` với subject theo application number và hạn đăng ký 03/01/2027.
+- Thêm [submission checklist](competition/phase5/SUBMISSION_CHECKLIST.md) vào gói công khai. Checklist tách rõ việc đã kiểm thử, việc đội phải gửi thủ công và các giới hạn không được tuyên bố quá mức.
+- GitHub video landing page mở ở chế độ logged out và hiển thị Sign in/Sign up. Raw MP4 ghim commit trả HTTP 200. GitHub có thể tải file thay vì phát inline, nên streaming mirror vẫn là việc tùy chọn theo yêu cầu của BTC.
+- Proposal riêng mở qua PowerPoint COM ở chế độ chỉ đọc, báo 14 slide 16:9 và cả 14 slide đều có nội dung văn bản. Hồ sơ riêng và mã đăng ký tiếp tục nằm ngoài Git.
 
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026
 
