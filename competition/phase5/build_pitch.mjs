@@ -17,8 +17,18 @@ const { Presentation, PresentationFile } = await import(pathToFileURL(
 const { finalizePresentation, makeSpeakerNotesParagraphs } = await import(pathToFileURL(
   path.join(skill, "container_tools/artifact_tool_utils.mjs")
 ));
-const output = path.join(root, "eval/results/phase5-build");
+const submission = process.env.VL_PITCH_TEAM_FILE
+  ? JSON.parse((await fs.readFile(process.env.VL_PITCH_TEAM_FILE, "utf8")).replace(/^\uFEFF/, ""))
+  : null;
+if (submission && ["team", "lead", "member", "reference", "track"].some(
+  (key) => typeof submission[key] !== "string" || !submission[key].trim(),
+)) {
+  throw new Error("The private team file needs a team, lead, member, reference and track.");
+}
+const output = path.join(root, "eval/results", submission ? "impact-pitch-build" : "phase5-build");
+const destination = submission ? path.join(root, "eval/results/impact-submission") : folder;
 await fs.mkdir(output, { recursive: true });
+await fs.mkdir(destination, { recursive: true });
 
 const deck = Presentation.create({ slideSize: { width: 1280, height: 720 } });
 const c = {
@@ -30,8 +40,17 @@ const repo = "https://github.com/Platypus27-coder/verilesson-mcp";
 const official = "https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/";
 const edb = "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf#page=6";
 const bench = repo + "/blob/main/docs/review_phase4.md";
-const bench24 = repo + "/blob/main/docs/review_benchmark_24.md";
-const topicsReport = repo + "/blob/main/docs/review_clean_conda_topics.md";
+const extension = "VeriLesson 24-brief benchmark report, docs/review_benchmark_24.md.";
+const scored = await Promise.all(["phase4_summary.json", "extension_summary.json"].map(async (name) => (
+  JSON.parse(await fs.readFile(path.join(root, "eval", name), "utf8"))
+)));
+const totals = Object.fromEntries(["A", "B", "C"].map((arm) => {
+  const sum = (field) => scored.reduce((n, result) => n + result.metrics[arm][field], 0);
+  const assigned = scored.reduce((n, result) => n + result.planned_briefs, 0);
+  return [arm, {
+    correct: sum("correct"), matching: sum("matching"), completed: sum("completed"), assigned,
+  }];
+}));
 const repair = repo + "/tree/main/artifacts/repair_demo";
 const pilot = repo + "/tree/main/competition/phase5/pilot";
 
@@ -108,12 +127,14 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
 }
 {
   const s = slide("One lesson gives teachers a package to review", "What teachers get",
-    ["The library has 60 topic entries. 29 have prepared lessons across four subjects (Hong Kong EDB Compulsory, Module 2 and PEP Grade 9), with reference entries displayed separately.",
-      "Automated offline verification passed 29/29 lessons and 7 selected topics in Edge. Seven maths topics support Live AI."], [repo, topicsReport, bench24]);
+    ["The library has 60 topic entries. 29 can create lessons across four subjects.",
+      "The additions include a PEP Grade 9 quadratic functions sample and a Hong Kong Module 2 differentiation lesson."],
+    [repo, "People’s Education Press Grade 9 resource index https://www.pep.com.cn/xw/zt/xkzt/csazy/csax9s/",
+      "Hong Kong EDB Module 2 https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_M2_e_202611.pdf#page=23"]);
   card(s, 70, 214, 550, 166, "A timed plan", "Worked examples and three levels of practice");
   card(s, 660, 214, 550, 166, "Checks for understanding", "Pre-, mid- and post-lesson questions with feedback");
   card(s, 70, 407, 550, 166, "Editable PowerPoint", "Classroom slides and a teacher answer key");
-  card(s, 660, 407, 550, 166, "29 prepared lessons", "Four STEM subjects across HK EDB and PEP", c.tint);
+  card(s, 660, 407, 550, 166, "29 lesson topics", "Mathematics, physics, chemistry and biology", c.tint);
 }
 {
   const s = slide("Four MCP servers carry the work", "Architecture",
@@ -160,15 +181,18 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
   card(s, 743, 403, 467, 175, "Practice and feedback", "Check a response and read the explanation.", c.tint);
 }
 {
-  const s = slide("VeriLesson matched 154 of 168 answer keys", "Fixed benchmark",
-    ["The video shows our first 12 briefs. Across all 24, VeriLesson matched 154 of 168 answer keys and 220 of 240 curriculum links, with 22 complete drafts.",
-      "Across the 20 briefs where all three methods completed, the arms matched 121/140, 126/140 and 140/140 answer keys, and VeriLesson matched 200/200 curriculum links.",
-      "The source-hint and VeriLesson arms shared model output; two failed source-hint cloud calls left their paired VeriLesson drafts unavailable and stayed in the denominator."], [bench24, bench]);
+  const s = slide(`VeriLesson matched ${totals.C.correct} answer keys`, "Fixed benchmark",
+    ["Two cohorts of 12 synthetic briefs used the same pinned model. Each brief had seven keys and ten links.",
+      "The source-hint and VeriLesson arms share one cloud result. The two briefs with unusable source-hint responses had no live paired VeriLesson result.",
+      "Across 20 briefs with all three drafts, the single prompt matched 121 of 140 keys, source hints matched 126 and VeriLesson matched all 140."],
+    [bench, extension]);
   const labels = [
-    ["Method", "Answer keys", "Curriculum links", "Complete drafts"],
-    ["Single AI prompt", "128/168", "207/240", "21/24"],
-    ["AI with source hints", "137/168", "220/240", "22/24"],
-    ["VeriLesson", "154/168", "220/240", "22/24"],
+    ["Method", "Answer keys", "Curriculum links", "Readable drafts"],
+    ...["A", "B", "C"].map((arm, index) => {
+      const { correct, matching, completed, assigned } = totals[arm];
+      return [["Single AI prompt", "AI with source hints", "VeriLesson"][index],
+        `${correct}/${7 * assigned}`, `${matching}/${10 * assigned}`, `${completed}/${assigned}`];
+    }),
   ];
   const xs = [88, 455, 682, 963];
   const ws = [356, 220, 272, 240];
@@ -180,16 +204,17 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
         { size: row === 0 ? 22 : 25, bold: row === 0 || row === 3, color: row === 0 ? c.white : c.ink });
     }
   }
-  text(s, "24 briefs · HK & PEP · 4 subjects   /   154/154 on completed drafts; failed cloud runs stay in denominator.",
+  text(s, "24 briefs across two rounds. All assigned briefs count in the denominators.",
     70, 541, 1140, 58, { size: 22, color: c.muted });
 }
 {
   const s = slide("The benchmark measured time to draft", "Timing",
-    ["The paired median difference between VeriLesson and the single prompt was +8.67 seconds across the 11 usable pairs in the initial 12-brief cohort, and +2.17 seconds across the 9 usable pairs in the concurrent 12-brief extension cohort.",
-      "VeriLesson is slower at raw draft generation because it performs local verification and structured assembly. PowerPoint export was timed separately.",
-      "Classroom-ready preparation includes teacher review and edits, which will be measured in the planned pilot."], [bench, bench24], true);
+    ["In the original 12-brief cohort, the paired median difference between VeriLesson and the single prompt was +8.665 seconds on the cases that produced readable output from both.",
+      "The extension had a paired median difference of +2.17 seconds. Its cloud requests ran in separate concurrent shards.",
+      "This interval covers generation and local handling. PowerPoint export was timed separately.",
+      "Classroom-ready preparation includes review and edits. The pilot will measure that interval."], [bench, extension], true);
   text(s, "+8.67 s", 70, 209, 750, 145, { size: 112, color: c.white, bold: true });
-  text(s, "Paired median vs. single AI (first 12 briefs; +2.17 s in extension)", 75, 377, 1135, 58,
+  text(s, "Paired median draft time vs. a single AI prompt, original cohort", 75, 377, 1135, 58,
     { size: 32, color: c.white });
   text(s, "Teacher review and editing time will be measured in the pilot.", 75, 489, 1135, 66,
     { size: 27, color: c.soft });
@@ -223,16 +248,21 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
   text(s, "School deployment and adoption are proposal hypotheses.", 70, 524, 1140, 58, { size: 24, color: c.muted });
 }
 {
-  const s = slide("Help us test VeriLesson with teachers", "Team and contact",
-    ["Confirm contributor names, roles and application details before submission.",
-      "Close by inviting secondary mathematics teachers to participate in a paired pilot."], [repo, official], true);
+  const s = slide(submission ? `Team ${submission.team}` : "Help us test VeriLesson with teachers", "Team and contact",
+    [submission ? "The team lead owns product direction, presentation and participant recruitment. The technical lead owns engineering and evaluation."
+      : "Confirm contributor names, roles and application details before submission.",
+    "Close by inviting secondary mathematics teachers to participate in a paired pilot."], [repo, official], true);
   text(s, "Product and teacher research", 70, 203, 550, 42, { size: 27, color: c.white, bold: true });
-  text(s, "[Confirm contributor]", 70, 252, 550, 45, { size: 25, color: c.soft });
+  text(s, submission ? `${submission.lead}, team lead` : "[Confirm contributor]", 70, 252, 550, 45, { size: 25, color: c.soft });
   text(s, "Engineering and evaluation", 660, 203, 550, 42, { size: 27, color: c.white, bold: true });
-  text(s, "[Confirm contributor]", 660, 252, 550, 45, { size: 25, color: c.soft });
+  text(s, submission ? `${submission.member}, technical lead` : "[Confirm contributor]", 660, 252, 550, 45, { size: 25, color: c.soft });
   rect(s, "Divider", 70, 348, 1140, 1, "#66558B");
   text(s, "github.com/Platypus27-coder/verilesson-mcp", 70, 397, 1140, 52, { size: 32, color: c.white, bold: true });
-  text(s, "Application reference  /  [Confirm with registered team]", 70, 484, 1140, 44, { size: 24, color: c.soft });
+  text(s, submission ? `Participant reference number ${submission.reference}` : "Application reference  /  [Confirm with registered team]",
+    70, 484, 1140, 44, { size: 24, color: c.soft });
+  if (submission) {
+    text(s, submission.track, 70, 540, 1140, 44, { size: 24, color: c.soft });
+  }
 }
 
 for (const [index, s] of deck.slides.items.entries()) {
@@ -242,7 +272,7 @@ for (const [index, s] of deck.slides.items.entries()) {
 const candidate = path.join(output, "candidate.pptx");
 await (await PresentationFile.exportPptx(deck)).save(candidate);
 const release = await fs.mkdtemp(path.join(output, "validated-"));
-const filename = "VeriLesson-Pitch.pptx";
+const filename = submission ? "Impact-VeriLesson-Project-Proposal.pptx" : "VeriLesson-Pitch.pptx";
 const validated = path.join(release, filename);
 await finalizePresentation({
   explicitTotalSlideCount: 14, workspaceDir: root,
@@ -254,4 +284,4 @@ await finalizePresentation({
   fontPolicy: { basis: "design", families: ["Arial"] },
   receiptPath: release + ".json",
 });
-await fs.rename(validated, path.join(folder, filename));
+await fs.rename(validated, path.join(destination, filename));

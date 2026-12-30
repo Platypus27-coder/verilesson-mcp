@@ -2,6 +2,8 @@
 
 The pilot measures elapsed time until a teacher accepts a lesson and independently reviewed errors in the first and final drafts. The unit of comparison is the teacher. Review the two conditions below on identical hardware and source access. This kit contains no participant results.
 
+Use the [teacher invitation and proposed schedule](invitation.md) to recruit participants.
+
 ## Participants and setup
 
 - Recruit secondary mathematics teachers on a voluntary basis. Aim for eight sessions if feasible. Four sessions can cover the four assignments once. Report the resulting sample and treat it as exploratory.
