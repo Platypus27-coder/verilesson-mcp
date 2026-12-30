@@ -1,12 +1,12 @@
 # Scenario 13 pre-submission verification (28 December 2026)
 
-Verified on a second Windows machine from commit `f3390ca` using a fresh Python 3.11.9 virtual environment (`.venv`) with `PYTHONNOUSERSITE=1` and all 68 pinned packages from [`requirements.lock`](../requirements.lock). `pip check` passed with no broken dependencies.
+The repository was revalidated from commit `c8b2b50deff058df647cfa25de1f03b959e8b3d2` in the `verilesson` Conda environment with Python 3.11.18. The clean snapshot kept the public repository files only. The earlier independent Windows run from `f3390ca` remains useful as a separate installation record.
 
 ## Automated test and topic matrix summary
 
 | Check | Command | Result |
 |---|---|---|
-| Full test suite | `python -m pytest -q` | **227/227 passed** (131.48 s) |
+| Full test suite | `python -m pytest -q` | **227/227 passed** (71.43 s on the c8b2b50 revalidation) |
 | Independent MCP stdio contract | `python -m pytest -v tests/test_mcp_contract.py` | **Passed** (4 servers, `tools/list` + `tools/call`) |
 | G0 tool & solver diagnostic | `python -m docs.review_g0` | **Passed** (13/13 MCP tools: planner 2/2, assessment 5/5, curriculum 3/3, pptx 3/3) |
 | Offline adversarial stress check | `python -m eval.stress` | **84/84** control keys accepted, **0/60** wrong keys accepted |
@@ -36,6 +36,12 @@ All checks used synthetic class profiles and an isolated local review SQLite dat
 - Updated [`VeriLesson-Pitch.pptx`](../competition/phase5/VeriLesson-Pitch.pptx) and [`build_pitch.mjs`](../competition/phase5/build_pitch.mjs) so Slide 4 reflects **29 prepared lessons** (60-topic library across HK EDB and PEP), Slide 9 reports the full **24-brief benchmark** (`154/168` answer keys, `220/240` curriculum links, `22/24` complete drafts; `154/154` on completed drafts), and Slide 10 states both cohort timing medians (`+8.67 s` initial 12 briefs; `+2.17 s` extension).
 - Added the 12-brief video vs. 24-brief benchmark reconciliation note to Slide 9 speaker notes and [`demo-script.md`](../competition/phase5/demo-script.md).
 - Confirmed all 14 slides pass geometry/bounds checks (0 overflow issues) and verified the recorded English demo video (`VeriLesson-Competition-Demo.mp4`, 3:34) visually across all key timestamps.
+
+## Benchmark improvement record
+
+- The 22 completed VeriLesson drafts matched **154/154** numerical answer keys and **200/200** curriculum links. The aggregate `154/168` and `220/240` figures include two unavailable paired drafts and remain the honest all-assigned denominator.
+- The two unavailable VeriLesson drafts came from failed source-hint calls in the shared benchmark pair. They were not silently replaced with replay or mock output.
+- No new cloud call was made during this revalidation. A recovery run must use a separate run ID and preserve the frozen 24-brief manifest, model, prompt, denominator and cost receipt before it can change the published benchmark.
 
 ## Remaining pre-submission actions (private, outside repository)
 

@@ -5,7 +5,7 @@
 **Track theo Participant Handbook:** Designated Track — Education & Cultural Creativity  
 **Scenario:** (13) Smart Courseware and Instructional Design (AI Lesson Planning Assistant)  
 **Đội:** 2 sinh viên | **Deadline Vòng 1:** 03/01/2027  
-**Cập nhật 17/12/2026** · Bản đang áp dụng cho prototype. `plan.md` là lịch sử V1. Không có bản V2 trong thư mục hiện tại.
+**Cập nhật 28/12/2026** · Bản đang áp dụng cho prototype và hồ sơ vòng 1. `plan.md` là lịch sử V1. Không có bản V2 trong thư mục hiện tại.
 
 > **Thông điệp dự án:** *Don't just generate a lesson. Show why it is trustworthy.*  
 > **Định vị kỹ thuật:** *Evidence-Carrying Lesson Pipeline*: mọi học liệu được mang theo nguồn chương trình, kết quả đối chiếu và trạng thái kiểm chứng tính đúng đắn.
@@ -18,13 +18,13 @@
 
 **Đã kiểm tra** bằng test offline, HTTP mô phỏng, MCP thật và PowerPoint trên Windows. Xem [hướng dẫn chạy](README.md), [kết quả workflow](artifacts/run.json), [bảng liên kết](artifacts/example_mapping.csv) và [bài mẫu](artifacts/example_slides.pptx). Báo cáo [review G0](docs/review_g0_plan_v3.md) mô tả phiên bản trước khi sửa.
 
-**Phase 3B.** Thư viện tiếng Anh có 57 chủ đề thuộc Toán, Vật lý, Hóa học, Sinh học, Tin học và Khoa học Trái Đất và Không gian. Có 10 chủ đề tạo được giáo án, quiz, bộ minh họa, bảng nguồn và PowerPoint qua đủ bốn MCP. Chín chủ đề mới dùng bộ bài ngoại tuyến với đáp án tính chính xác. Bài phương trình bậc hai tiếp tục hỗ trợ Live AI và Replay. Các mục còn lại có phần giải thích và câu hỏi tự kiểm tra. Phạm vi tại mốc này và hướng dẫn bổ sung nội dung nằm trong [review Phase 3B](docs/review_phase3b.md).
+**Phase 3B.** Thư viện tiếng Anh hiện có 60 chủ đề thuộc sáu nhóm môn. Có 29 chủ đề tạo được giáo án, quiz, bộ minh họa, bảng nguồn và PowerPoint qua đủ bốn MCP. Các mục tham khảo còn lại có phần giải thích và câu hỏi tự kiểm tra. Phạm vi và hướng dẫn bổ sung nội dung nằm trong [review Phase 3B](docs/review_phase3b.md).
 
-**Phase 3C.** Có 18 chủ đề tạo được giáo án và quiz, trong đó 17 chủ đề Toán và một chủ đề Vật lý. Tám bài Toán mới bao gồm hàm số, đa thức, hệ đường thẳng–parabol, biến thiên tỉ lệ, bất phương trình, biến đổi đồ thị, định lý đường tròn và quỹ tích. Tổng thư viện có 57 chủ đề. Bộ lọc **Availability** cho phép tìm riêng bài hoàn chỉnh hoặc bài có Live AI.
+**Phase 3C.** Bộ lesson hiện có 19 chủ đề Toán và một chủ đề Vật lý trong phần mở rộng đã kiểm chứng. Các bài Toán bao gồm hàm số, đa thức, hệ đường thẳng–parabol, biến thiên tỉ lệ, bất phương trình, biến đổi đồ thị, định lý đường tròn và quỹ tích. Bộ lọc **Availability** cho phép tìm riêng bài hoàn chỉnh hoặc bài có Live AI.
 
 Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng luồng hai yêu cầu hiện có. Sáu chủ đề đã qua thử nghiệm thực tế dùng một yêu cầu để sinh các bộ số cho bảy câu hỏi. Chương trình, dạng đề, đồ thị và đáp án do bộ quy tắc cục bộ tạo và kiểm tra. Đầu vào sai miền hoặc câu không qua xác minh dừng luồng. Bản ghi đi kèm phiên bản prompt để có thể chạy lại ngoại tuyến. Kết quả vẫn chờ giáo viên duyệt. Xem [review Phase 3C](docs/review_phase3c.md).
 
-**Phase 3D.** Studio có 27 chủ đề tạo được bài trong thư viện 58 mục. Bổ sung ba bài Vật lý, ba bài Hóa học và ba bài Sinh học. Bảng đối chiếu dùng ba tài liệu môn học riêng của EDB. Nguồn của bài chuyển động cũ đã được cập nhật sang tài liệu Vật lý. Các bài mới có ba câu chẩn đoán trắc nghiệm, ba bài luyện tập, lời giải tính theo mô hình, minh họa và PowerPoint 12 slide. Chín bài mới chạy ngoại tuyến và chờ giáo viên duyệt. Xem [review Phase 3D](docs/review_phase3d.md).
+**Phase 3D.** Studio có 29 chủ đề tạo được bài trong thư viện 60 mục. Phạm vi gồm 19 bài Toán, 4 bài Vật lý, 3 bài Hóa học và 3 bài Sinh học. Bảng đối chiếu dùng ba tài liệu môn học riêng của EDB. Các bài có ba câu chẩn đoán trắc nghiệm, ba bài luyện tập, lời giải tính theo mô hình, minh họa và PowerPoint 12 slide. Xem [review Phase 3D](docs/review_phase3d.md).
 
 | Giai đoạn cập nhật | Đích kiểm chứng |
 |---|---|
@@ -33,7 +33,7 @@ Bảy chủ đề Toán hỗ trợ Live AI. Phương trình bậc hai dùng lu�
 | Phase 3C | Đã bổ sung tám bài Toán và kiểm tra sáu chủ đề Live AI mới. Tập nghiệm bất phương trình được chấm theo tập hợp. Nghiệm thu sư phạm độc lập ở Phase 4. |
 | Phase 3D | Bổ sung chín bài khoa học có chấm quiz và xuất tài liệu. Đối chiếu mã nguồn theo từng môn. |
 | Phase 4 | Chạy benchmark có đối chứng về đáp án, liên kết chương trình và thời gian tạo bản nháp. Đánh giá thời gian chỉnh sửa với giáo viên ở đợt thử riêng. |
-| Phase 5 | Đã chuẩn bị kit pilot, proposal PowerPoint tiếng Anh 14 slide và video demo có phụ đề tiếng Anh. Đợt nghiệm thu hiện tại ưu tiên trải nghiệm Studio và kiểm thử kỹ thuật. |
+| Phase 5 | Đã chuẩn bị kit pilot, proposal PowerPoint tiếng Anh 14 slide và video demo có phụ đề tiếng Anh. Báo cáo [Scenario 13 QA](docs/review_scenario13_qa.md) ghi lại lần tái kiểm từ commit `c8b2b50`. Đợt nghiệm thu hiện tại ưu tiên trải nghiệm Studio và kiểm thử kỹ thuật. |
 | Duyệt bài trong Studio | Giáo viên duyệt riêng tổng quan, hoạt động, hình minh hoạ, mục tiêu, câu hỏi và từng slide. Chỉ bản được duyệt đủ mới mở tải PowerPoint dùng để dạy. |
 | Đối chiếu plan gốc · 19/12 | Thêm bài mẫu hàm bậc hai PEP lớp 9, bài đạo hàm ứng dụng HK Module 2 và 12 đề đối chứng mới. Tổng số bài trong Studio là 29. |
 
@@ -159,12 +159,12 @@ flowchart TD
 4. **Candidate D — provider phụ** (ví dụ Cerebras) chỉ bật khi tài khoản thực tế xác nhận free quota và điều khoản; **không tính** quota giả định vào timeline.
 
 **Quy trình kích hoạt một provider (checklist bắt buộc):**
-- [ ] Đọc bảng pricing và Free tier **đúng model** / region / tài khoản, xác nhận không yêu cầu nạp tiền.
-- [ ] Không liên kết billing / không bật auto-top-up / không cấp quyền mua usage có phí.
+- [x] Đối chiếu đúng model đã ghim và tài khoản OpenRouter ngày 20/12/2026. Model niêm yết giá 0, khóa thuộc Free tier và tài khoản có 0 USD credits.
+- [ ] Xác nhận trạng thái phương thức thanh toán và auto-top-up trên dashboard. API trả mức sử dụng tính phí 0 USD, còn trang cài đặt yêu cầu đăng nhập.
 - [x] Xác nhận Live AI với model dự phòng ngày 20/12/2026. Super VL trả JSON đúng trong smoke test và tạo được 7/7 bài Toán với mức phí báo về bằng 0 USD.
-- [ ] Test quá quota hoặc đọc headers/doc để biết `429`, `403`, `retry-after`; không cố vượt giới hạn.
-- [ ] Xác minh giới hạn **RPM, input/output TPM, RPD**; ghi ngày kiểm tra và ảnh dashboard trong tài liệu nội bộ.
-- [ ] Kiểm tra điều khoản **sử dụng prompt/response cho cải thiện mô hình và lưu trữ dữ liệu**; chỉ dùng nội dung công khai/giả lập.
+- [x] Đối chiếu hành vi `403/429` và `Retry-After` theo [tài liệu quota OpenRouter](https://openrouter.ai/docs/api/reference/limits). Test mô phỏng đã qua, bộ điều hợp dừng khi gặp lỗi quota.
+- [x] Xác nhận quota Free model tại thời điểm kiểm tra. API báo còn 50/50 lượt trong ngày sau phép thử. Tài liệu công bố tối đa 20 lượt/phút cho model free. Giới hạn token riêng của nhà cung cấp chưa đo.
+- [ ] Kiểm tra lựa chọn quyền riêng tư trước khi mở Live AI cho người dùng. API báo tài khoản chưa tắt định tuyến tới nhà cung cấp free có thể dùng dữ liệu để huấn luyện (`free_model_training_disabled=false`). Đợt kiểm tra này dùng câu hỏi giả lập.
 
 > **Không coi “gói free” = “quyền truy cập free được đảm bảo”.** Phần mềm phải có chế độ `mock/replay`, local deterministic engine và bộ artifact sample sẵn có để đội vẫn có thể phát triển khi nhà cung cấp hết quota.
 
@@ -409,14 +409,14 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 
 - Chỉ số chính là trung vị chênh lệch thời gian đến khi chấp nhận bài dùng được giữa hai điều kiện, tính trên giáo viên hoàn thành cả hai lượt. Báo thêm thời gian tới bản nháp đầu, số lượt chạm giới hạn 25 phút và lỗi kỹ thuật.
 - Người chấm độc lập xem bản đầu và bản cuối theo cùng rubric. Báo riêng lỗi nghiêm trọng và số cặp có đủ hai bản được chấm ở mỗi thời điểm.
-- Hai CSV trắng và lệnh `python -m eval.teacher_pilot` có sẵn. Hồ sơ cá nhân giữ riêng theo đồng thuận với người tham gia. Chưa có dữ liệu giáo viên hoặc kết luận về thời gian soạn bài.
+- Hai CSV trắng và lệnh `python -m eval.teacher_pilot` có sẵn. Đã chuẩn bị [thư mời và lịch dự kiến](competition/phase5/pilot/invitation.md). Hồ sơ cá nhân giữ riêng theo đồng thuận với người tham gia. Chưa có người tham gia hoặc kết luận về thời gian soạn bài.
 - Hoãn pilot với giáo viên trong đợt nghiệm thu hiện tại theo quyết định của đội. Trải nghiệm người dùng và kiểm thử Studio được ghi nhận ở mục 9. Dữ liệu thời gian và lỗi khi giáo viên soạn bài vẫn đang chờ đợt pilot.
 
 ### 7.5. Đối chứng 24 đề theo plan gốc
 
 [Báo cáo 24 đề](docs/review_benchmark_24.md) giữ 12 đề Phase 4 và thêm 12 đề độc lập theo cùng cách chấm và model. Trên toàn bộ đề được giao, A/B/C lần lượt khớp 128/168, 137/168 và 154/168 đáp án. C hoàn tất 22/24 bản nháp, gồm 154/154 đáp án kiểm được. Hai lượt B không dùng được khiến hai lượt C ghép cặp không chạy. Báo riêng lỗi mạng, JSON và thời gian theo từng đợt.
 
-Đợt bổ sung qua **29/29** chủ đề với bốn MCP và **206/206** pytest. Trình duyệt xác nhận cả hai chủ đề hiển thị đúng nguồn và quiz của bài PEP chấm đúng. Trên 12 đề mới, bộ xác minh chấp nhận 84/84 đáp án chuẩn và từ chối cả 60 đáp án sai được chèn.
+Đợt bổ sung qua **29/29** chủ đề với bốn MCP và **227/227** pytest. Studio trên Edge đã kiểm tra **7/7** chủ đề được chọn, gồm tạo bài, chấm đáp án sai và đúng, xem nguồn, duyệt nội dung, duyệt slide, xuất `READY` và khóa lại sau `Request changes`. Bộ stress offline trên 12 brief phase4 chấp nhận 84/84 đáp án chuẩn và từ chối cả 60 đáp án sai được chèn.
 
 ## 8. Kế hoạch 2 người và lịch thực hiện (17/12/2026–03/01/2027)
 
@@ -431,8 +431,8 @@ Báo **n/N**, CI nếu có ý nghĩa, file failures, timeouts, 429 và cases kh�
 | **22–24/12** | Tích hợp UI với REPLAY, lịch sử sửa và thao tác LIVE chủ động | Quiz, đồ thị tương tác, lớp Foundation và Extended | **G2:** kiểm tra trọn luồng trên giao diện, báo riêng offline và LIVE |
 | **25–26/12** | Khóa prompt, gold, model, tách held-out | Review chéo và video dự phòng | **G3:** freeze P0 trước đo chính thức |
 | **27–29/12** | Benchmark A/B/C theo quota đo được | Proposal và pilot giáo viên nếu được | **G4:** báo n/N, lỗi và giới hạn |
-| **30–31/12** | Kiểm proposal, video và khả năng mở link chia sẻ | Proposal và video đã có. Còn xác nhận thông tin đội và mã đăng ký | **G5:** hồ sơ có thể nộp hoàn chỉnh |
-| **01–02/01** | End-to-end rehearsal, export raw artifacts | Nộp trước hạn nội bộ **02/01**, kiểm link incognito/email/application no. | **G6:** đã gửi và lưu bằng chứng gửi |
+| **30–31/12** | Kiểm proposal, video và khả năng mở link chia sẻ | Proposal và video đã có. Bản riêng đã điền thông tin đội và mã đăng ký, còn kiểm link chia sẻ | **G5:** hồ sơ sẵn sàng nộp |
+| **01–02/01** | End-to-end rehearsal, export raw artifacts | Nộp trước hạn nội bộ **02/01**, kiểm link incognito và lưu bằng chứng gửi | **G6:** chờ trưởng nhóm gửi |
 | **03/01** | Buffer hỗ trợ nộp, không thêm tính năng | Kiểm tra tiếp nhận nếu có | Deadline BTC |
 
 **Critical path:** nguồn EDB → 4 MCP → end-to-end → PPTX editable → proposal/video → submission. Nếu thiếu thời gian, **cắt P1, embeddings, Z3, A2A extension, SaaS hosting, animation, theming** trước; không cắt 4 MCP/3-tier/3-node/evidence/PPTX. Nếu btc xác nhận A2A bắt buộc vòng 1, cần sửa priority lập tức và cắt P1 tương ứng.
@@ -446,15 +446,16 @@ Ngày 17/12/2026, chạy toàn bộ pytest trên Windows đạt **88/88** trong 
 - [x] Bốn server được gọi độc lập qua MCP stdio và có hướng dẫn trong README.
 - [x] Kiểm tra bản EDB tháng 11/2026 và bổ sung LO 8.3. Vẫn cần kiểm tra semantic alignment từng liên kết.
 - [x] Bản mẫu có 10 dòng mapping. Thiếu nguồn hoặc bảng gửi lên không đủ dòng sẽ chặn READY.
-- [ ] Three tiers + pre/mid/post + interactive quiz + math graph hoạt động thật.
+- [x] Three tiers + pre/mid/post + interactive quiz + math graph hoạt động thật.
 - [x] Có test nghiệm vô tỉ, đáp án sai, biên, trùng MCQ, miền không hỗ trợ, proof cũ, timeout và trạng thái chờ duyệt.
-- [ ] API `allow_paid=false`, không bật payment, không có paid provider fallback, project test 403/429 handling.
+- [x] VeriLesson ghim model `:free`, dùng `allow_paid=false`, ngân sách bằng 0 và trần giá 0 cho từng yêu cầu. Test mô phỏng `403/429` qua và chế độ dự phòng là MOCK/REPLAY.
+- [ ] Xác nhận cài đặt payment/auto-top-up trên dashboard. Quota và credits đã được đối chiếu qua API. Model Super VL đã qua kiểm thử Live AI ngày 20/12/2026.
 - [x] Kiểm thử offline qua 4 MCP và phát lại bản ghi pilot có nhãn REPLAY.
 - [x] Có kiểm thử giới hạn sửa, đáp án trùng, mẫu thay thế, phiên bản proof và chặn duyệt ca chèn lỗi.
 - [x] PPTX có hộp văn bản và picture placeholder. Bản sao REPLAY đã được sửa chữ, lưu và mở lại trong PowerPoint.
-- [ ] Logs ghi MCP invocation, token/quota, verifier outcome; không log API secret/PII.
+- [x] Rà log ngày 20/12/2026. Xác nhận có MCP invocation, token/quota và kết quả verifier trong các báo cáo hiện hành. Không phát hiện khóa API hoặc dấu hiệu dữ liệu cá nhân trong phạm vi đã quét.
 - [x] Đã chạy đối chứng A/B/C trên cùng bộ đề và model cố định. Lưu phản hồi đọc được và mẫu thất bại cục bộ. Công bố số liệu và ghi rõ thời gian giáo viên chưa được đo.
-- [ ] Proposal PPT + demo video + application number + disclosure đầy đủ.
+- [x] Đã chuẩn bị proposal PPT, demo video, mã đăng ký và công bố tài nguyên trong bộ nộp riêng. Gửi hồ sơ và lưu xác nhận thuộc G6.
 - [x] Dựng lại Studio offline trên Windows theo [README](README.md), từ mã nguồn Git sạch và Conda Python 3.11 mới. Cài theo `requirements.lock`; cấu hình Live AI nằm trong `.env.example`.
 
 ### Kiểm thử cài đặt sạch · 20/12/2026
@@ -463,7 +464,7 @@ Bản kiểm thử lấy từ Git `510a38b`, không có `.env` hoặc log cũ. C
 
 - **Studio trên Edge.** Tạo mới bài phương trình bậc hai 50 phút ở chế độ MOCK qua bốn MCP server, không gọi OpenRouter. Câu `DIAG-MID-01` chấm −7 sai, 25 đúng và hiển thị liên kết nguồn EDB trong curriculum map.
 - **Khóa phát hành.** Tải được PowerPoint `READY` sau khi duyệt đủ 17 mục nội dung và 12 slide bằng tên người duyệt giả lập. Xuất vẫn bị khóa khi đang duyệt dở, sau thao tác `Request changes` và với ca chèn đáp án sai đã được sửa từ −7 thành 25.
-- **Kiểm tra PowerPoint và hồi quy.** Tệp tải từ trình duyệt có 12 slide mang nhãn `READY`, bảy đáp án trong phần ghi chú và không có lỗi theo bộ kiểm tra bố cục. `python -m pytest -q` đạt 206/206 trong cùng môi trường.
+- **Kiểm tra PowerPoint và hồi quy.** Tệp tải từ trình duyệt có 12 slide mang nhãn `READY`, bảy đáp án trong phần ghi chú và không có lỗi theo bộ kiểm tra bố cục. `python -m pytest -q` đạt 227/227 trên snapshot `c8b2b50`.
 
 ### Kiểm thử mở rộng theo chủ đề · 20/12/2026
 
@@ -479,7 +480,7 @@ Mở **Judge demo** trong Studio hoặc truy cập `/?judge=1` khi chạy theo [
 
 Mỗi lần mở một bài demo, backend tạo lượt MOCK mới với bốn MCP và tách hồ sơ duyệt theo lượt. Tên người duyệt giả lập do hệ thống đặt. Bản xuất phải qua cùng cổng kiểm tra, có nhãn `DEMO COPY` và `READY` trên từng slide. Yêu cầu sửa khóa lần tải kế tiếp.
 
-Trong Conda sạch, pytest đạt **207/207**. Trên Edge, cả hai bài chấm được đáp án sai và đúng, mở đúng nguồn, duyệt lần lượt 17 mục Toán hoặc 18 mục Vật lý và 12 slide mỗi bài, tải PowerPoint và khóa lại sau khi yêu cầu sửa. Đã thử thêm giao diện 390 px, mở lại bài demo với lượt duyệt mới và xác nhận luồng duyệt giáo viên giữ nguyên. Hai tệp tải về đạt kiểm tra bố cục và giữ đáp án trong ghi chú. Các lượt chạy chỉ dùng dữ liệu offline và không cần cấu hình OpenRouter.
+Trong Conda sạch, pytest đạt **227/227** trên snapshot `c8b2b50`. Trên Edge, cả hai bài chấm được đáp án sai và đúng, mở đúng nguồn, duyệt lần lượt 17 mục Toán hoặc 18 mục Vật lý và 12 slide mỗi bài, tải PowerPoint và khóa lại sau khi yêu cầu sửa. Đã thử thêm giao diện 390 px, mở lại bài demo với lượt duyệt mới và xác nhận luồng duyệt giáo viên giữ nguyên. Hai tệp tải về đạt kiểm tra bố cục và giữ đáp án trong ghi chú. Các lượt chạy chỉ dùng dữ liệu offline và không cần cấu hình OpenRouter.
 
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026
 
@@ -487,7 +488,7 @@ Ghim `nvidia/nemotron-3.5-super-vl:free` làm model cho Live AI. Danh mục Open
 
 Gemma 4 31B free trả HTTP 429. Nemotron 3.5 Lightning free qua sáu chủ đề dùng tham số nhưng trả sai cấu trúc JSON khi tạo bài phương trình bậc hai. Với Super VL, prompt phiên bản 3 yêu cầu trả đúng một đối tượng dữ liệu và ghi rõ điều kiện nghiệm kép trong hai câu tham số. Bộ kiểm tra schema, đáp án, nguồn chương trình, bố cục và khóa READY vẫn áp dụng.
 
-Trong Conda riêng, **7/7** chủ đề Toán hiện bật Live AI tạo được bài với dữ liệu giả lập và phát lại được chính bộ câu hỏi; mỗi bài có 7 câu được xác minh. Tám yêu cầu sinh bài đều trả HTTP 200, phí OpenRouter báo là **0 USD**, và mức sử dụng tính phí của tài khoản giữ nguyên. Bản ghi Ultra cũ vẫn REPLAY được qua danh sách model lịch sử với đúng phiên bản prompt và biên nhận gốc. Đã kiểm tra lại ba bản ghi Ultra cục bộ và đạt **208/208** pytest. Benchmark 24 đề giữ nguyên số liệu và model Ultra ban đầu.
+Trong Conda riêng, **7/7** chủ đề Toán hiện bật Live AI tạo được bài với dữ liệu giả lập và phát lại được chính bộ câu hỏi; mỗi bài có 7 câu được xác minh. Tám yêu cầu sinh bài đều trả HTTP 200, phí OpenRouter báo là **0 USD**, và mức sử dụng tính phí của tài khoản giữ nguyên. Bản ghi Ultra cũ vẫn REPLAY được qua danh sách model lịch sử với đúng phiên bản prompt và biên nhận gốc. Đã kiểm tra lại ba bản ghi Ultra cục bộ và đạt **227/227** pytest trên snapshot `c8b2b50`. Benchmark 24 đề giữ nguyên số liệu và model Ultra ban đầu.
 
 ### Tự chuyển model miễn phí theo chủ đề
 
@@ -495,6 +496,12 @@ Trong Conda riêng, **7/7** chủ đề Toán hiện bật Live AI tạo đượ
 - Studio kiểm tra lại giá công khai trước mỗi bước, giữ trần giá 0 cho từng yêu cầu và chỉ thử endpoint đã ghim cho chủ đề hiện tại. Mỗi bước có tối đa hai model dự phòng. Lỗi tạm thời hoặc đầu ra sai kiểu có thể kích hoạt chuyển model. Lỗi thanh toán, sai model, chi phí dương hoặc không xác minh được chi phí trên phản hồi thành công sẽ dừng lượt sinh bài. Tất cả lượt gọi chung trần 6 lượt, 24.576 token đầu ra đã đặt trước và một yêu cầu cục bộ tại một thời điểm.
 - Mô phỏng Super VL trả 503 trong checkout thử nghiệm, rồi chạy Nano Omni thật trên Edge. Xác suất chấm đúng 6/6 và từ chối một đáp án sai. Sau khi duyệt 18 mục và 12 slide, Studio xuất PowerPoint READY đạt kiểm tra bố cục. Yêu cầu sửa khóa tải xuống và duyệt lại mở khóa. Biên nhận Nano Omni báo **0 USD**, tài khoản giữ mức tính phí 0. Trang AI verification hiển thị từng lần thử và phân biệt biên nhận thiếu chi phí.
 - Đầu ra của model dự phòng vẫn phải qua schema, kiến thức, nguồn và cổng giáo viên. REPLAY dùng cặp bản ghi gốc gắn theo lượt và prompt kể cả khi hai bước dùng model khác nhau. OpenRouter và quota tài khoản vẫn là điểm phụ thuộc chung.
+
+### Rà log, billing và quota Live AI · 20/12/2026
+
+- **Phạm vi log.** Quét nội dung chữ và SQLite của 1.190 tệp trong log và đầu ra VeriLesson, checkout Conda sạch và các lượt benchmark cục bộ. Kiểm tra thêm 21 đối tượng tệp văn bản liên quan trong lịch sử Git. Đối chiếu khóa đang cấu hình, các mẫu khóa và Bearer token, dữ liệu nhận dạng đội đã biết, mẫu email/điện thoại và các trường nhận dạng học sinh. Không có dấu hiệu khớp trong phạm vi này. Sổ quota có 69 biên nhận, 65 có số token và không có bản ghi chi phí khác 0.
+- **Dữ liệu ghi để phát lại.** Ledger chỉ lưu metadata. Studio Live AI vẫn lưu brief và bản ghi để REPLAY trong thư mục cục bộ đã bỏ qua khỏi Git. Kết quả quét phản ánh dữ liệu hiện có. Bản hiện tại chưa lọc tự động mọi dữ liệu cá nhân trong brief nhập tự do.
+- **Billing và quota.** OpenRouter xác nhận Free tier, 0 USD credits, 0 USD mức sử dụng tính phí và quota ngày còn 50/50 sau kiểm tra. Hai lần gọi model ghim `nvidia/nemotron-3-ultra-550b-a55b:free` trả HTTP 400, kèm chẩn đoán backend `DEGRADED` ở lần thứ hai. App giữ ngưỡng phí 0. Test provider/router đạt **20/20**. Dashboard yêu cầu đăng nhập nên chưa xác nhận payment/auto-top-up. Dùng MOCK hoặc REPLAY cho demo đang có. [API khóa OpenRouter](https://openrouter.ai/docs/api/api-reference/api-keys/get-current-api-key), [API credits](https://openrouter.ai/docs/api/api-reference/credits/get-remaining-credits).
 
 ## 10. Repository & cấu trúc dữ liệu tối thiểu
 
@@ -582,7 +589,7 @@ verilesson/
 
 [Video demo](competition/phase5/VeriLesson-Competition-Demo.mp4) dài 3 phút 34 giây, ghi lại hai lượt Studio chạy trong Conda `verilesson`. Lượt chèn sai có chủ đích xác minh và sửa −7 thành 25, chấm quiz đúng và giữ khoá xuất. Lượt sạch dùng danh tính người duyệt giả lập, ghi từng phê duyệt cho 17 mục nội dung và 12 slide, rồi tải PowerPoint `READY`. Yêu cầu sửa slide cuối khoá lại lần tải tiếp theo. [Lời dẫn và mốc thời gian](competition/phase5/demo-script.md) và [phụ đề tiếng Anh](competition/phase5/VeriLesson-Competition-Demo.en.srt) đi cùng video.
 
-**Trạng thái G5.** Bộ tài liệu và video đã có. Còn điền thông tin đội, mã đăng ký và xác nhận quyền phát của liên kết dùng để nộp. Kit pilot có thể dùng độc lập với việc quay. Đối chiếu yêu cầu nộp ở [thông báo công khai của Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/) và hướng dẫn dành cho đội đã đăng ký. Lượt pytest Phase 5 trong Conda qua 195/195.
+**Trạng thái G5.** Bộ tài liệu và video đã có. Bản proposal nộp riêng dùng tên đội, thành viên và mã đăng ký đã xác nhận. Bản nháp email sẵn để trưởng nhóm kiểm lại hướng dẫn trong thư xác nhận. Việc gửi và lưu xác nhận nhận bài thuộc G6. Xem [thông báo công khai của Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/).
 
 **Nguyên tắc video:** phản hồi chạy thật; nếu chỉnh thời gian hoặc dùng replay phải ghi. Không tự tạo số liệu “95%, 90s, 0.15$” rồi nói đã đạt. Đóng góp chính là kiểm chứng nguồn + solver + workflow có thể dùng, không phải chuyện có nhiều model miễn phí.
 
@@ -602,7 +609,7 @@ verilesson/
 | Phát hiện mọi lỗi toán | Không thể đảm bảo ngoài DSL | Hiển thị coverage + REVIEW_REQUIRED |
 | Thắng/top | Không có bảo đảm | Tập trung đúng đề bài, evidence, UX, reproducibility |
 
-## 13. Tài liệu và links kiểm chứng (truy cập đối chiếu 17/12/2026)
+## 13. Tài liệu và links kiểm chứng (truy cập đối chiếu 28/12/2026)
 
 **Nguồn nội bộ của đội:**
 - `Participant Handbook` — Scenario (13) p.10–11, judging p.17–18, registration/submission p.18–20.
