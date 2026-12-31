@@ -22,11 +22,13 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 
 ## Demo and link preflight
 
-- [x] GitHub landing page opens in a logged-out browser and shows the normal Sign in/Sign up controls.
+- [x] GitHub video landing page returns HTTP 200 without authentication.
 - [x] jsDelivr CDN returns HTTP 200 with `video/mp4` for the validated commit.
-- [x] Pinned raw MP4 returns HTTP 200 and matches the local 3:34 recording.
+- [x] Pinned raw MP4 returns HTTP 200 and matches the local 3:23 recording.
 - [x] English captions return HTTP 200 and match the public video.
-- [x] Test the final video URL on a logged-out desktop browser and a 390×844 mobile-sized browser viewport.
+- [x] Fresh signed-out Edge sessions played the fast-start MP4 at seven positions each at 1440×900 and 390×844.
+- [x] Slide 14 in both PowerPoint decks links to the same pinned video.
+- [x] The private ZIP excludes the older extended video and its captions.
 - [ ] Confirm the final video URL on a physical mobile device.
 - [x] Use the jsDelivr URL as the primary email link. Keep GitHub and raw URLs as fallbacks.
 
@@ -51,7 +53,7 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 
 ## Current public links
 
-- [GitHub video landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4)
-- [jsDelivr streaming MP4](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4)
-- [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4)
-- [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt)
+- [GitHub video landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4)
+- [jsDelivr streaming MP4](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4)
+- [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4)
+- [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.en.srt)

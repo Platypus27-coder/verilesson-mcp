@@ -4,7 +4,7 @@
 |---|---|
 | [Teacher pilot](pilot/README.md) | Run a paired comparison against a general AI workflow. Use the two task cards, CSV templates and analysis script. |
 | [VeriLesson pitch](VeriLesson-Pitch.pptx) | Editable English proposal with 14 slides, presenter notes and evidence references. |
-| [English demo video](VeriLesson-Competition-Demo.mp4) | Studio walkthrough of lesson generation, error repair, individual teacher-review decisions and the READY PowerPoint download. |
+| [English demo video](VeriLesson-Competition-Demo.mp4) | 3:23 offline walkthrough of Challenge the AI, Visual Agent Workflow, quiz grading, source evidence and simulated approvals for a separate READY demo copy. |
 | [English script](demo-script.md) and [captions](VeriLesson-Competition-Demo.en.srt) | Narration, timecodes and replay details. |
 | [Resource disclosures](resources.md) | Sources, AI-assisted artwork, live dependencies and boundaries of the available evidence. |
 | [24-brief benchmark report](../../docs/review_benchmark_24.md) | Results from the original benchmark and the extension, including failed cloud runs. |
@@ -37,10 +37,10 @@ The test starts its own launcher on loopback, blocks external browser requests, 
 
 ## Stable video links
 
-- [jsDelivr streaming MP4](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4) pinned to the validated commit. The endpoint returns `video/mp4`.
-- [GitHub landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4) for logged-out access and the raw-download control.
-- [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4) for submission systems that accept a direct file.
-- [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt).
+- [jsDelivr streaming MP4](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4) pinned to the validated commit. The endpoint returns `video/mp4`.
+- [GitHub landing page](https://github.com/Platypus27-coder/verilesson-mcp/blob/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4) for logged-out access and the raw-download control.
+- [Pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4) for submission systems that accept a direct file.
+- [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.en.srt).
 
 GitHub may download a large MP4 instead of playing it inline. The jsDelivr URL is the recommended submission link. Keep the GitHub page and pinned raw file as reproducible fallbacks.
 

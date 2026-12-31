@@ -53,7 +53,11 @@ The Mathematics path demonstrates discriminant verification. The Physics path de
 
 ### Competition video links
 
-Use the [jsDelivr streaming link](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4) as the primary video URL. It is pinned to the validated commit and returns `video/mp4`. The [GitHub video page](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.mp4) is the logged-out landing page and the [pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/c1fb2b69293e94dd92da68a26e55cbf96c2ab2f0/competition/phase5/VeriLesson-Competition-Demo.mp4) is the exact download fallback. The [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/main/competition/phase5/VeriLesson-Competition-Demo.en.srt) are available separately.
+[Watch the English demo (3:23)](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4)
+
+Start at **0:09** for Challenge the AI and **0:15** for the Visual Agent Workflow. See why the corrected test stays locked at **0:56**. Follow the clean lesson through quiz grading at **1:25**, curriculum evidence at **1:37**, simulated review at **1:44** and the READY demo download at **2:31**. Physics starts at **2:53** and the separate 24-brief benchmark at **3:01**.
+
+The [GitHub video page](https://github.com/Platypus27-coder/verilesson-mcp/blob/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4) is the logged-out landing page and the [pinned raw MP4](https://raw.githubusercontent.com/Platypus27-coder/verilesson-mcp/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4) is the exact download fallback. The [English captions](https://github.com/Platypus27-coder/verilesson-mcp/blob/914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.en.srt) are available separately.
 
 ## Knowledge library
 

@@ -11,7 +11,7 @@
 ## 1. Buổi đầu tiên của bạn — 80 phút
 
 - [ ] **15 phút** — Nhờ trưởng nhóm mở PowerPoint **bản nộp riêng**. Đối chiếu slide 4, 9, 10, 12, 13 và 14 theo mục 4. Bản công khai trên GitHub đang dùng số liệu đợt đầu.
-- [ ] **20 phút** — Xem [video tiếng Anh](VeriLesson-Competition-Demo.mp4) cùng [kịch bản](demo-script.md). Đánh dấu đoạn sửa lỗi **00:36–00:53**, khóa xuất **01:13–01:25**, tải bài sạch **02:39–02:54** và đọc số liệu **03:19–03:34**.
+- [ ] **20 phút** — Xem [video tiếng Anh](VeriLesson-Competition-Demo.mp4) cùng [kịch bản](demo-script.md). Đánh dấu Challenge the AI **00:09**, Visual Agent Workflow **00:15**, sửa lỗi **00:25–00:43**, khóa xuất **00:56–01:07**, tải bài sạch **02:31–02:44** và số liệu **03:01–03:16**.
 - [ ] **45 phút** — Tự chạy bài Toán theo mục 3. Ghi lại lần đầu phải hỏi người khác hoặc phải đoán nút cần bấm. Gửi trưởng nhóm lỗi nghiêm trọng nhất kèm ảnh đã che thông tin riêng.
 
 Sao chép bảng theo dõi ở mục 7 vào thư mục riêng mà cả hai mở được. Mỗi ngày chốt ba việc: đã làm được gì, bằng chứng ở đâu và ai cần xử lý tiếp.
@@ -73,7 +73,7 @@ Theo *Participant Handbook*, trang 17–18. Mỗi hàng cần một câu trả l
 
 | Tiêu chí | Điểm | Việc bạn cần chứng minh | Mở ở đâu |
 |---|---:|---|---|
-| Đổi mới và an toàn | 30 | Tính lại đáp án độc lập, lưu dấu vết sửa lỗi và buộc duyệt theo phiên bản. Giải thích dữ liệu nào đi ra ngoài khi bật Live AI. | Slide 5–7, 11. Video 00:36–01:25. [Công bố tài nguyên](resources.md). |
+| Đổi mới và an toàn | 30 | Tính lại đáp án độc lập, lưu dấu vết sửa lỗi và buộc duyệt theo phiên bản. Giải thích dữ liệu nào đi ra ngoài khi bật Live AI. | Slide 5–7, 11. Video 00:09–01:07. [Công bố tài nguyên](resources.md). |
 | Tính năng và trải nghiệm | 25 | Nhờ một bạn ngoài đội tự làm quiz, tìm nguồn và giải thích vì sao bị khóa tải. Ghi chỗ họ vướng và số lần cần trợ giúp. Gọi đúng đây là thử giao diện nội bộ. | Slide 3–4, 8, 12. Ảnh khóa xuất ở 11/12 slide và PPTX đã sửa thử. |
 | Phù hợp tình huống | 25 | Chọn giáo viên Toán trung học Hong Kong dạy lớp nhiều trình độ. Cho thấy lỗi dấu làm sai phản hồi cho học sinh thế nào và tại sao EDB 1.5 phù hợp. | Slide 2–3, 6–8. Một dòng mapping từ câu hỏi đến nguồn và bài tập phân tầng. |
 | Giá trị kinh doanh và tác động xã hội | 20 | Nêu người dùng, bên chi trả, chi phí duy trì và cách thử tại một trường. Đề xuất tổ Toán dùng thử, đo thời gian đến lúc duyệt xong và lỗi còn sót. | Slide 9–13. Ghi rõ giả thuyết trường trả phí hỗ trợ triển khai, đào tạo và cập nhật nguồn. Phân biệt phí API với chi phí thiết bị, nhân sự và vận hành. |
@@ -81,7 +81,7 @@ Theo *Participant Handbook*, trang 17–18. Mỗi hàng cần một câu trả l
 ### Đối soát bản pitch, video và GitHub
 
 - **Slide 4 và 12.** Bản nộp có 29 bài hoàn chỉnh trên 4 môn. Đã kiểm tự động 29/29 bài offline và thử 7 bài chọn lọc trên Edge. Bảy chủ đề Toán có Live AI là một tập riêng. Xem [báo cáo Conda sạch](../../docs/review_clean_conda_topics.md) và [hướng dẫn Live AI](../../README.md).
-- **Slide 9 và video 03:19.** Video dùng [12 đề đầu](../../docs/review_phase4.md) với 84/84 đáp án và 120/120 liên kết. Bản nộp dùng [cả 24 đề](../../docs/review_benchmark_24.md), tính cả lượt lỗi. Đặt câu sau trong phần ghi chú hoặc thẻ cuối video: *The video shows our first 12 briefs. Across all 24, VeriLesson matched 154 of 168 answer keys and 220 of 240 curriculum links, with 22 complete drafts.* Nếu sửa video, kiểm tra lại phụ đề.
+- **Slide 9 và video 03:01.** Đối chiếu [24 đề](../../docs/review_benchmark_24.md). VeriLesson khớp 154/168 đáp án và 220/240 liên kết, hoàn tất 22/24 bản nháp. Mẫu số gồm cả hai lượt không có bản nháp.
 - **Slide 10.** Chênh lệch trung vị thời gian tạo nháp ghép cặp là **+8,67 giây** trên nhóm đầu so với AI một lượt. VeriLesson chậm hơn ở phép đo này. Thời gian sửa và duyệt của giáo viên còn chờ [pilot](pilot/README.md). Chỉ nói về pilot như kế hoạch.
 - **Slide 13–14.** Thử link video thực tế trên máy khác. Mở bản nộp riêng để đối chiếu tên, vai trò và mã với thư đăng ký. Soát cả ghi chú, ảnh và thuộc tính tài liệu trước khi công khai bất kỳ bản nào.
 
@@ -93,7 +93,7 @@ Theo *Participant Handbook*, trang 17–18. Mỗi hàng cần một câu trả l
 |---|---|---|
 | 0–15 giây | Nêu giáo viên, lớp học và hậu quả của việc chấm sai. Mở câu giữa bài. | Chuẩn bị cửa sổ nguồn và lịch sử kiểm tra. |
 | 15–45 giây | Giải thích −7 → 25, mở EDB 1.5, cho thấy bản chèn lỗi bị khóa. | Mở đúng bản ghi sửa lỗi khi được hỏi. |
-| 45–70 giây | Chuyển sang lượt sạch riêng đã chuẩn bị. Nêu rõ các phê duyệt mô phỏng đã làm trước. Duyệt slide cuối, cho xem READY rồi yêu cầu sửa. | Mở đoạn video 02:22–03:19 nếu thiếu thời gian. |
+| 45–70 giây | Chuyển sang lượt sạch riêng đã chuẩn bị. Nêu rõ các phê duyệt mô phỏng đã làm trước. Duyệt slide cuối, cho xem READY rồi yêu cầu sửa. | Mở đoạn video 02:21–02:53 nếu thiếu thời gian. |
 | 70–90 giây | Đọc kết quả 24 đề, nêu hai bản nháp thiếu và chốt điều sẽ đo với giáo viên. | Mở bảng đối chứng và giải thích phương pháp. |
 
 **Ba câu phải trả lời được trong 20 giây mỗi câu**
@@ -106,7 +106,7 @@ Theo *Participant Handbook*, trang 17–18. Mỗi hàng cần một câu trả l
 
 - [ ] **Đủ bốn phần proposal.** PPT tiếng Anh hoặc Trung có giới thiệu và vai trò đội, vấn đề và hành trình giáo viên, giải pháp kỹ thuật và công cụ, kết quả cùng lộ trình triển khai. Nêu phạm vi HK/PEP theo từng ví dụ. Chỉ ghi tuân thủ A2A khi có bằng chứng.
 - [ ] **Đúng bản nộp.** Dùng bản riêng trong `eval/results/impact-submission/` trên máy đội. Nếu chỉ có [pitch công khai](VeriLesson-Pitch.pptx), nhờ trưởng nhóm chuyển bản riêng hoặc dựng lại theo [hướng dẫn Phase 5](README.md) rồi kiểm lại các slide nêu ở mục 4.
-- [ ] **Mở được video.** Xem đầu, giữa và cuối video tiếng Anh 3:34 trên điện thoại và máy tính đã đăng xuất. Kiểm tra âm thanh, [phụ đề](VeriLesson-Competition-Demo.en.srt), quyền xem, hạn link và khả năng mở từ chính slide sẽ gửi.
+- [ ] **Mở được video.** Xem đầu, giữa và cuối video tiếng Anh 3:23 trên điện thoại và máy tính đã đăng xuất. Kiểm tra âm thanh, [phụ đề](VeriLesson-Competition-Demo.en.srt), quyền xem, hạn link và khả năng mở từ chính slide sẽ gửi.
 - [ ] **Đủ nguồn và an toàn công khai.** Soát [nguồn, hình minh họa và tài nguyên](resources.md). Phân biệt phần nhóm tự làm với phần dùng thư viện, AI và tài liệu có sẵn. Giữ mã đăng ký, hồ sơ cá nhân, khóa API, dữ liệu lớp và thông tin người duyệt trong thư mục riêng.
 - [ ] **Đúng người và địa chỉ.** Đối chiếu thư đăng ký mới nhất. Theo [thông báo Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/), địa chỉ nhận là `aiagent_contest@cyberport.hk`, mẫu tiêu đề là `[Application ID] - AI Agent Challenge Proposal Submission`. Trưởng nhóm thay phần trong ngoặc bằng mã thật trên máy và tự gửi.
 - [ ] **Có bằng chứng gửi.** Lưu riêng PowerPoint đã gửi, URL video, commit, thời điểm gửi, bản sao email và xác nhận của BTC nếu có. Nếu mail bị trả lại hoặc link bị khóa, báo trưởng nhóm ngay. Khi được chọn vào bán kết, chuẩn bị thêm prototype chạy được, pitch deck và đề xuất kỹ thuật PPT/PDF theo hướng dẫn vòng đó.
@@ -120,8 +120,8 @@ Theo *Participant Handbook*, trang 17–18. Mỗi hàng cần một câu trả l
 | Soát nguồn, ba tầng bài tập và quiz | Đạt (28/12) | [Báo cáo kiểm thử Scenario 13](../../docs/review_scenario13_qa.md) · Mixed 45p, Foundation 40p, Extended 60p | TV2 · 26/12 |
 | Kiểm bốn nhóm MCP và khóa READY | Đạt (28/12) | 227/227 pytest, 4 MCP server (13/13 tool), 84/84 + 0/60 stress, 29/29 chủ đề, khóa ở 11/12 & Request changes | TV1 chạy, TV2 đối chiếu · 26/12 |
 | Mở và sửa PowerPoint, thử demo mất mạng | Đạt (28/12) | Sửa chữ Slide 1 + thay ảnh Slide 4 (`Δ = 25`), Judge demo Toán & Vật lý `DEMO COPY` + `READY` (0 lỗi bố cục) | TV2 · 28/12 |
-| Chốt số liệu, quyền xem video và diễn tập | Đạt về nội dung và kiểm thử; còn kiểm link video chia sẻ | [Scenario 13 QA](../../docs/review_scenario13_qa.md), 227/227 pytest, 29/29 topic, 7/7 bài Edge, video 3:34 đã kiểm trực quan | TV2 · 30/12 |
-| G5 · Hai người xác nhận bản cuối | Bản riêng đã có thông tin đội và mã đăng ký; chờ kiểm link video | `eval/results/impact-submission/VeriLesson-Pitch-Submission.pptx` (cục bộ) | Cả đội · 31/12 |
+| Chốt số liệu, quyền xem video và diễn tập | Đã kiểm tra phát và tua trên Edge, còn thử điện thoại thật | [Scenario 13 QA](../../docs/review_scenario13_qa.md), 29/29 chủ đề, 3/3 luồng Judge Demo, video 3:23 | TV2 · 31/12 |
+| G5 · Hai người xác nhận bản cuối | Bản riêng đã có thông tin đội và mã đăng ký, đã kiểm tra link trên slide 14 | `eval/results/impact-submission/Impact-VeriLesson-Project-Proposal.pptx` (cục bộ) | Cả đội · 31/12 |
 | G6 · Lưu bằng chứng gửi | Chờ G5 | Email gửi `aiagent_contest@cyberport.hk` và lưu bản đã gửi | Trưởng nhóm gửi, TV2 kiểm tra · 02/01 |
 
 **Tài liệu gốc:** [Plan V3, mục 1 và 8](../../plan_v3_zero_budget.md), [bộ hồ sơ Phase 5](README.md), [thông báo Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/). Đối chiếu thêm *Participant Handbook* trang 10–11, 17–20 và thư xác nhận của đội.

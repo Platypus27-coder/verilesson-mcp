@@ -37,6 +37,7 @@ const c = {
   soft: "#E0D5FA", teal: "#155F58", tealLight: "#DBEFEA", red: "#A23455",
 };
 const repo = "https://github.com/Platypus27-coder/verilesson-mcp";
+const demo = "https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4";
 const official = "https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/";
 const edb = "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/ma/curr/EN_CP_e_202611.pdf#page=6";
 const bench = repo + "/blob/main/docs/review_phase4.md";
@@ -255,13 +256,16 @@ const parabola = await fs.readFile(path.join(root, "artifacts/repair_demo/exampl
   const s = slide(submission ? `Team ${submission.team}` : "Help us test VeriLesson with teachers", "Team and contact",
     [submission ? "The team lead owns product direction, presentation and participant recruitment. The technical lead owns engineering and evaluation."
       : "Confirm contributor names, roles and application details before submission.",
-    "Close by inviting secondary mathematics teachers to participate in a paired pilot."], [repo, official], true);
+    "Select Watch the English demo to see Challenge the AI and the Visual Agent Workflow. The offline test case stays blocked. The clean lesson uses simulated approvals."], [demo, repo, official], true);
   text(s, "Product and teacher research", 70, 203, 550, 42, { size: 27, color: c.white, bold: true });
   text(s, submission ? `${submission.lead}, team lead` : "[Confirm contributor]", 70, 252, 550, 45, { size: 25, color: c.soft });
   text(s, "Engineering and evaluation", 660, 203, 550, 42, { size: 27, color: c.white, bold: true });
   text(s, submission ? `${submission.member}, technical lead` : "[Confirm contributor]", 660, 252, 550, 45, { size: 25, color: c.soft });
   rect(s, "Divider", 70, 348, 1140, 1, "#66558B");
-  text(s, "github.com/Platypus27-coder/verilesson-mcp", 70, 397, 1140, 52, { size: 32, color: c.white, bold: true });
+  text(s, "github.com/Platypus27-coder/verilesson-mcp", 70, 397, 706, 52,
+    { size: 28, color: c.white, bold: true }).hyperlink = { uri: repo, isExternal: true };
+  text(s, "Watch the English demo (3:23)", 792, 397, 418, 52,
+    { size: 27, color: c.soft, bold: true, align: "right" }).hyperlink = { uri: demo, isExternal: true };
   text(s, submission ? `Participant reference number ${submission.reference}` : "Application reference  /  [Confirm with registered team]",
     70, 484, 1140, 44, { size: 24, color: c.soft });
   if (submission) {

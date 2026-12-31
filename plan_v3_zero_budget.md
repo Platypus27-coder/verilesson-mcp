@@ -80,7 +80,7 @@ Theo **Participant Handbook, trang 10–11**, Scenario (13) yêu cầu tạo ins
 
 **Submission chính thức (Handbook p.18–20):** đăng ký trước **03/01/2027**, form <https://shorturl.at/8kt2m>; nhận application number trong **5 ngày làm việc** theo tài liệu; proposal **PPT**, demo **video/link**, gửi **aiagent_contest@cyberport.hk**, subject **`[Application Number] - AI Agent Challenge Proposal Submission`**. Bốn nhóm nội dung: thông tin đội, pain points/use cases/customer journey, technical solution, expected outcomes/business/social value/implementation. Có thể nộp kèm repo, demo link, reproduction, disclosure.
 
-**Cần xác nhận với BTC.** Thời điểm shortlist ghi “early December” không khớp 03/01/2027. Hỏi rõ giờ đóng cổng, yêu cầu A2A, số môn và chương trình tối thiểu được chấp nhận. Đăng ký ngay nếu chưa có mã. Vòng đầu cần PPT tiếng Anh hoặc Trung và video, có thể dùng link. Bán kết cần thêm pitch deck, prototype chạy được và đề xuất kỹ thuật. Bốn công cụ MCP là yêu cầu. Bốn tiến trình, 40–60 phút, video 3:30, 14 slide và số lượt benchmark là lựa chọn của đội.
+**Cần xác nhận với BTC.** Thời điểm shortlist ghi “early December” không khớp 03/01/2027. Hỏi rõ giờ đóng cổng, yêu cầu A2A, số môn và chương trình tối thiểu được chấp nhận. Đăng ký ngay nếu chưa có mã. Vòng đầu cần PPT tiếng Anh hoặc Trung và video, có thể dùng link. Bán kết cần thêm pitch deck, prototype chạy được và đề xuất kỹ thuật. Bốn công cụ MCP là yêu cầu. Bốn tiến trình, 40–60 phút, video 3:23, 14 slide và số lượt benchmark là lựa chọn của đội.
 
 ## 2. Chiến lược sản phẩm
 
@@ -624,7 +624,12 @@ verilesson/
 
 ### Video demo tiếng Anh
 
-[Video demo](competition/phase5/VeriLesson-Competition-Demo.mp4) dài 3 phút 34 giây, ghi lại hai lượt Studio chạy trong Conda `verilesson`. Lượt chèn sai có chủ đích xác minh và sửa −7 thành 25, chấm quiz đúng và giữ khoá xuất. Lượt sạch dùng danh tính người duyệt giả lập, ghi từng phê duyệt cho 17 mục nội dung và 12 slide, rồi tải PowerPoint `READY`. Yêu cầu sửa slide cuối khoá lại lần tải tiếp theo. [Lời dẫn và mốc thời gian](competition/phase5/demo-script.md) và [phụ đề tiếng Anh](competition/phase5/VeriLesson-Competition-Demo.en.srt) đi cùng video.
+**31/12/2026 · [Xem video tiếng Anh 3 phút 23 giây](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4).** Quay Judge Demo từ bản sạch `69f272f` trong Conda `verilesson`. Video kết hợp cảnh chạy thật và khung hình chọn lọc, tăng tốc tiến trình và rút ngắn thao tác lặp. Giọng đọc Microsoft Zira Desktop. [Kịch bản](competition/phase5/demo-script.md) và [38 đoạn phụ đề](competition/phase5/VeriLesson-Competition-Demo.en.srt) đi cùng bản phát hành `914cfde`.
+
+- **00:09–01:07** · Challenge the AI cố ý chèn −7. Visual Agent Workflow hiển thị quá trình kiểm chứng và 18 lượt gọi MCP, không gọi model. Solver tính lại 25 và kiểm tra lần hai. Lượt thử vẫn bị khoá xuất.
+- **01:07–02:53** · Bài Toán sạch tách riêng có quiz, bằng chứng EDB 1.5, 17 mục nội dung và 12 slide được duyệt giả lập. Duyệt 11/12 slide vẫn chưa thể tải. Đủ 12/12 mới tải được PowerPoint `DEMO COPY / READY`. Yêu cầu sửa sẽ khoá lần tải tiếp theo.
+- **02:53–03:23** · Ví dụ Vật lý và [benchmark riêng trên 24 đề](docs/review_benchmark_24.md), gồm cả hai lượt thiếu bản nháp.
+- **[Đối soát](docs/review_scenario13_qa.md)** · Link ghim trên slide 14 và bản nháp email trùng với bản đã thử. CDN và GitHub trả đúng tệp. Edge đăng xuất phát được tại 7/7 vị trí ở mỗi kích thước 1440×900 và 390×844. Chưa thử điện thoại thật. Hồ sơ chứa mã chỉ lưu cục bộ, đội tự gửi.
 
 **Trạng thái G5.** Bộ tài liệu và video đã có. Bản proposal nộp riêng dùng tên đội, thành viên và mã đăng ký đã xác nhận. Bản nháp email sẵn để trưởng nhóm kiểm lại hướng dẫn trong thư xác nhận. Việc gửi và lưu xác nhận nhận bài thuộc G6. Xem [thông báo công khai của Cyberport](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/).
 

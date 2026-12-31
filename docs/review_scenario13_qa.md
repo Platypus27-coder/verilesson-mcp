@@ -1,5 +1,14 @@
 # Scenario 13 pre-submission verification
 
+## English competition recording · 31 December 2026
+
+[Watch the 3:23 demo](https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4) · [Script and timestamps](../competition/phase5/demo-script.md) · [Release receipt](release_receipt.json)
+
+- Captured the offline Judge Demo from a clean checkout of `69f272f`. The challenge rejected −7, recomputed 25 and stayed blocked. The workflow trace showed 18 MCP calls and zero model calls. A separate clean run used simulated approvals. Slide 11 of 12 still left the download locked. We opened the downloaded 12-slide DEMO COPY in PowerPoint and verified that requesting a change locked the next download.
+- Checked full decoding of the 203.1 s fast-start MP4 (7,040,602 bytes, 1600×900, 24 fps, H.264/AAC) and timing of all 38 English captions. The edit shortens repetitive steps. The 24-brief comparison is a separate experiment.
+- Media commit `914cfde`. The pinned CDN returned HTTP 200 and `video/mp4`. The CDN and GitHub raw downloads matched the local MP4 byte for byte. GitHub raw captions also matched. Fresh signed-out Edge contexts played at 0, 19, 33, 103, 157, 191 and 200 seconds at both 1440×900 and 390×844. A physical phone still needs checking.
+- Both 14-slide decks passed package, layout and re-import checks. PowerPoint opened each read-only at 16:9 and reported the pinned video URL on slide 14. Text and notes on slides 1–13 matched the previous decks.
+
 ## Phase 6A and 6B · 31 December 2026
 
 The [tested source](https://github.com/Platypus27-coder/verilesson-mcp/commit/3ddf1ead2d517b49bd618625f1ae625c30767a74) ran in the existing `verilesson` Conda environment on Windows. The [browser test](check_judge_browser.py) started the batch launcher from a fresh Git clone without `.env`, previous reviews or private materials. It used headless Edge and blocked non-local browser requests. No external browser requests were observed during the test.
@@ -54,7 +63,7 @@ All checks used synthetic class profiles and an isolated local review SQLite dat
 
 - Updated [`VeriLesson-Pitch.pptx`](../competition/phase5/VeriLesson-Pitch.pptx) and [`build_pitch.mjs`](../competition/phase5/build_pitch.mjs) so Slide 4 reflects **29 prepared lessons** (60-topic library across HK EDB and PEP), Slide 9 reports the full **24-brief benchmark** (`154/168` answer keys, `220/240` curriculum links, `22/24` complete drafts; `154/154` on completed drafts), and Slide 10 states both cohort timing medians (`+8.67 s` initial 12 briefs; `+2.17 s` extension).
 - Added the 12-brief video vs. 24-brief benchmark reconciliation note to Slide 9 speaker notes and [`demo-script.md`](../competition/phase5/demo-script.md).
-- Confirmed all 14 slides pass geometry/bounds checks (0 overflow issues) and verified the recorded English demo video (`VeriLesson-Competition-Demo.mp4`, 3:34) visually across all key timestamps.
+- Confirmed all 14 slides pass geometry/bounds checks (0 overflow issues) and verified the previous English demo video (`VeriLesson-Competition-Demo.mp4`, 3:34) visually across all key timestamps.
 
 ## Benchmark improvement record
 
@@ -65,6 +74,6 @@ All checks used synthetic class profiles and an isolated local review SQLite dat
 ## Remaining pre-submission actions (private, outside repository)
 
 - The private proposal copy and local submission ZIP were rebuilt with the registered team details. They remain ignored by Git.
-- The GitHub video landing page was opened while logged out and exposed the expected Sign in/Sign up controls. The pinned raw MP4 returned HTTP 200 and matched the local 3:34 recording.
+- The GitHub video landing page was opened while logged out and exposed the expected Sign in/Sign up controls. The pinned raw MP4 returned HTTP 200 and matched the previous 3:34 recording.
 - A jsDelivr URL pinned to the validated commit returned HTTP 200 with `video/mp4`, providing a stable streaming link without exposing private files. It opened in a logged-out desktop browser and a 390×844 mobile-sized viewport. A physical mobile-device check remains a manual final step.
 - Send the private proposal manually and save the organiser’s receipt. Do not claim teacher-pilot timing until the pilot is actually run.
