@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "verilesson.release-receipt.v1",
+  "testedCommit": "8a142fdb122a8a696541781b2423d9c3674df267",
+  "generatedAtUtc": "2026-12-31T06:57:36.3053702Z",
+  "repository": "https://github.com/Platypus27-coder/verilesson-mcp",
+  "environment": {
+    "condaEnv": "verilesson",
+    "pythonExecutable": "C:\\Users\\ASUS\\miniconda3\\envs\\verilesson\\python.exe",
+    "pythonVersion": "3.11.18",
+    "streamlit": "1.68.0"
+  },
+  "tests": {
+    "pytest": {
+      "command": "python -m pytest -q",
+      "result": "227 passed",
+      "durationSeconds": 72.28
+    },
+    "topicMatrix": {
+      "command": "python -m docs.review_phase3b",
+      "result": "29 topics passed end-to-end"
+    },
+    "judgeLauncher": {
+      "wrapper": "competition/phase5/run_judge_demo.bat",
+      "portTested": 8515,
+      "mode": "MOCK",
+      "healthEndpoint": "/_stcore/health",
+      "healthResult": "HTTP 200"
+    }
+  },
+  "mcp": {
+    "serverCount": 4,
+    "toolCount": 13,
+    "status": "contracts covered by pytest"
+  },
+  "artifacts": [
+    {
+      "path": "competition/phase5/run_judge_demo.bat",
+      "sha256": "db0cb5d3361eb6414eda25f5325f08689e33d1e7af954941c413a717ddb7f6ac"
+    },
+    {
+      "path": "competition/phase5/run_judge_demo.ps1",
+      "sha256": "bd0d1089bab8179dc9a04eb39c0fc4b95239f4b29710bf17e873b663015ce40a"
+    },
+    {
+      "path": "competition/phase5/VeriLesson-Pitch.pptx",
+      "sha256": "83bb8e1077364c7e6dcbb35ca7f47e61f57c0b92b3cb6987c4c80641edec5691"
+    },
+    {
+      "path": "competition/phase5/VeriLesson-Competition-Demo.mp4",
+      "sha256": "15177a771d22f68c9a27edfcaf1b933951d1ffeb38acd4e59e70261f19aa7e4a"
+    },
+    {
+      "path": "competition/phase5/VeriLesson-Competition-Demo.en.srt",
+      "sha256": "6e77ed8cb376fed03474e351645af8021e57960881fa5082df7d152c324dbb92"
+    }
+  ],
+  "video": {
+    "url": "https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4",
+    "httpStatus": 200,
+    "contentType": "video/mp4",
+    "durationSeconds": 214.246
+  },
+  "zeroBudget": {
+    "defaultMode": "MOCK",
+    "apiCallsInTests": 0,
+    "reportedCostUsd": 0
+  },
+  "a2a": {
+    "status": "unconfirmed",
+    "review": "docs/review_a2a.md"
+  },
+  "limitations": [
+    "Teacher pilot and teacher preparation timing are not measured.",
+    "The organiser has not confirmed whether an A2A protocol endpoint is required for Scenario 13 first-round submission.",
+    "PowerPoint GUI on this machine reports an expired school Office license, while read-only PowerPoint COM inspection passed.",
+    "Physical mobile-device video check remains a manual submission step."
+  ]
+}

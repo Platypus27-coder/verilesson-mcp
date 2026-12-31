@@ -8,6 +8,7 @@
 | [English script](demo-script.md) and [captions](VeriLesson-Competition-Demo.en.srt) | Narration, timecodes and replay details. |
 | [Resource disclosures](resources.md) | Sources, AI-assisted artwork, live dependencies and boundaries of the available evidence. |
 | [24-brief benchmark report](../../docs/review_benchmark_24.md) | Results from the original benchmark and the extension, including failed cloud runs. |
+| [Release receipt](../../docs/release_receipt.json) | Tested commit, environment, artifact checksums, launcher result and limitations. |
 
 ## Two-minute judge path
 

@@ -36,6 +36,8 @@ From the repository root, the one-command Windows launcher is:
 
 It uses the `verilesson` Conda environment, starts Streamlit in `MOCK` mode, waits for the health endpoint and opens the Judge Demo route. No API key or paid provider is used. Use `-NoBrowser` with the PowerShell script when a browser should stay closed.
 
+The public [release receipt](docs/release_receipt.json) records the tested commit, environment, checksums, test results and known limitations.
+
 1. Choose **Mathematics** or **Physics**.
 2. Open the mid-test question, submit one wrong answer and then the verified answer.
 3. Open the question source and continue to **Teacher review**.

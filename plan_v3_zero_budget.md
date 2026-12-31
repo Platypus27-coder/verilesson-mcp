@@ -497,6 +497,13 @@ Trong Conda sạch, pytest đạt **227/227** trên snapshot `c8b2b50`. Trên Ed
 - Reviewed handbook pages 9–11. Scenario 13 requires four independent MCP tools and lists A2A/MCP compliance as an evaluation focus. An A2A endpoint is not stated as a first-round functional threshold. The full reasoning is in [`docs/review_a2a.md`](docs/review_a2a.md).
 - Current status is **MCP demonstrated, A2A unconfirmed**. The proposal does not claim A2A compliance. Ask BTC before adding an adapter.
 
+### Release receipt and final rehearsal · 31/12/2026
+
+- Added the public [release receipt](docs/release_receipt.json). It pins the tested source commit `8a142fdb122a8a696541781b2423d9c3674df267`, records the `verilesson` Python and Streamlit versions, checksums for the launcher, proposal, video and captions, and states the known limitations.
+- Re-ran `python -m pytest -q` with **227 passed in 72.28 seconds** and `python -m docs.review_phase3b` with **29 topics passed end-to-end**.
+- Ran `competition/phase5/run_judge_demo.bat -NoBrowser -Port 8515`. The wrapper reached the Streamlit health endpoint with HTTP 200 in MOCK mode. The receipt records this result and the zero-budget test posture.
+- The receipt intentionally excludes the private proposal, registration reference and email drafts. The remaining handoff actions are the team's manual submission, an organiser clarification about A2A, and the physical mobile-device video check.
+
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026
 
 Ghim `nvidia/nemotron-3.5-super-vl:free` làm model cho Live AI. Danh mục OpenRouter xác nhận giá 0 trước khi gọi. Giá tối đa cho prompt, completion và request đều bằng 0. Studio vẫn mặc định MOCK. Sau triển khai chuyển model theo chủ đề, Studio thử model dự phòng đã đạt kiểm chứng trước khi dừng và cho người dùng chọn MOCK hoặc REPLAY. [Thông tin model trên OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free)
