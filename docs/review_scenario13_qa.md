@@ -39,7 +39,7 @@ All checks used synthetic class profiles and an isolated local review SQLite dat
 
 ## Benchmark improvement record
 
-- The 22 completed VeriLesson drafts matched **154/154** numerical answer keys and **200/200** curriculum links. The aggregate `154/168` and `220/240` figures include two unavailable paired drafts and remain the honest all-assigned denominator.
+- The 22 completed VeriLesson drafts matched **154/154** numerical answer keys and **220/220** curriculum links. In the subset of 20 briefs completed by all three methods, VeriLesson matched **140/140** keys and **200/200** links. Across all 24 assigned briefs the results are **154/168** and **220/240**, including two unavailable paired drafts. See the [benchmark report](review_benchmark_24.md).
 - The two unavailable VeriLesson drafts came from failed source-hint calls in the shared benchmark pair. They were not silently replaced with replay or mock output.
 - No new cloud call was made during this revalidation. A recovery run must use a separate run ID and preserve the frozen 24-brief manifest, model, prompt, denominator and cost receipt before it can change the published benchmark.
 

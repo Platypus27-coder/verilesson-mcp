@@ -5,7 +5,7 @@
 **Track theo Participant Handbook:** Designated Track — Education & Cultural Creativity  
 **Scenario:** (13) Smart Courseware and Instructional Design (AI Lesson Planning Assistant)  
 **Đội:** 2 sinh viên | **Deadline Vòng 1:** 03/01/2027  
-**Cập nhật 28/12/2026** · Bản đang áp dụng cho prototype và hồ sơ vòng 1. `plan.md` là lịch sử V1. Không có bản V2 trong thư mục hiện tại.
+**Cập nhật 31/12/2026** · Phase 6A và 6B cho vòng 1. `plan.md` là lịch sử V1. Không có bản V2 trong thư mục hiện tại.
 
 > **Thông điệp dự án:** *Don't just generate a lesson. Show why it is trustworthy.*  
 > **Định vị kỹ thuật:** *Evidence-Carrying Lesson Pipeline*: mọi học liệu được mang theo nguồn chương trình, kết quả đối chiếu và trạng thái kiểm chứng tính đúng đắn.
@@ -497,12 +497,25 @@ Trong Conda sạch, pytest đạt **227/227** trên snapshot `c8b2b50`. Trên Ed
 - Reviewed handbook pages 9–11. Scenario 13 requires four independent MCP tools and lists A2A/MCP compliance as an evaluation focus. An A2A endpoint is not stated as a first-round functional threshold. The full reasoning is in [`docs/review_a2a.md`](docs/review_a2a.md).
 - Current status is **MCP demonstrated, A2A unconfirmed**. The proposal does not claim A2A compliance. Ask BTC before adding an adapter.
 
-### Release receipt and final rehearsal · 31/12/2026
+### Lần tổng duyệt trước Phase 6 · 31/12/2026
 
-- Added the public [release receipt](docs/release_receipt.json). It pins the tested source commit `8a142fdb122a8a696541781b2423d9c3674df267`, records the `verilesson` Python and Streamlit versions, checksums for the launcher, proposal, video and captions, and states the known limitations.
+- Bản kiểm thử trước Phase 6 dùng mã nguồn `8a142fd`. Checksum phụ đề ở bản cũ dựa trên CRLF của máy dựng, khác LF trong Git. Bản mới đối chiếu cả hai nguồn.
 - Re-ran `python -m pytest -q` with **227 passed in 72.28 seconds** and `python -m docs.review_phase3b` with **29 topics passed end-to-end**.
 - Ran `competition/phase5/run_judge_demo.bat -NoBrowser -Port 8515`. The wrapper reached the Streamlit health endpoint with HTTP 200 in MOCK mode. The receipt records this result and the zero-budget test posture.
 - The receipt intentionally excludes the private proposal, registration reference and email drafts. The remaining handoff actions are the team's manual submission, an organiser clarification about A2A, and the physical mobile-device video check.
+
+### Phase 6A · Độ tin cậy và khả năng tái lập
+
+- [Launcher Windows](competition/phase5/run_judge_demo.ps1) nhận `VERILESSON_PYTHON`, môi trường `verilesson` đang kích hoạt, danh sách Conda và các thư mục phổ biến. Nếu cổng 8501 bận, thử đến 8520. Cổng chỉ định bị chiếm sẽ trả lỗi. Máy chủ chỉ lắng nghe trên loopback.
+- Phiên do launcher tạo chỉ nhận `MOCK` từ phía máy chủ. Cả bài mở từ New lesson và bài mặc định đều tách riêng phê duyệt và đóng dấu `DEMO COPY`. Studio thông thường vẫn hỗ trợ Live AI. Tham số `?judge=1` chỉ điều hướng giao diện.
+- [Báo cáo QA](docs/review_scenario13_qa.md) tách ba mẫu. Trong 24 đề giao, có 154/168 đáp án và 220/240 liên kết khớp. Trong 22 bản VeriLesson hoàn thành, kết quả là 154/154 và 220/220. Với 20 đề đủ cả ba phương pháp, kết quả là 140/140 và 200/200.
+- Cố định LF cho phụ đề và launcher. Chạy `python -m docs.release_receipt` để so sánh 5 tệp công khai với Git tại commit đã kiểm thử và [receipt](docs/release_receipt.json). [Kiểm thử Edge tự động](competition/phase5/README.md#automated-judge-check) dùng Playwright riêng, không thêm dependency khi chạy Studio.
+
+### Phase 6B · Trải nghiệm giám khảo
+
+- **Challenge the AI** chèn có chủ đích đáp án −7 vào bài tính biệt thức. Solver tính lại 25 và xác minh khóa đã sửa. Giữ nguyên chặn phê duyệt và xuất với ca chèn lỗi. **Start clean lesson** tạo bài mới, không mang phê duyệt từ bản khác.
+- **Visual Agent Workflow** hiển thị tiến độ theo sự kiện của 4 MCP server. Sau khi tạo bài, 6 bước hiển thị đầu vào, kết quả, thời gian và từng lượt gọi. Trạng thái phê duyệt đọc từ phiên duyệt. Thời gian gọi đầu tiên gồm khởi động server. Đây là điều phối MCP, chưa xác nhận A2A.
+- Bài Toán và Vật lý sạch cần duyệt lần lượt 17 và 18 mục nội dung cùng 12 slide mỗi bài. Sau khi yêu cầu sửa, nút tải bị khóa đến khi duyệt lại. Kết quả kiểm thử dùng dữ liệu giả lập, không đo hiệu quả giảng dạy.
 
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026
 

@@ -1,6 +1,8 @@
 """Server-side lesson selection, workflow invocation and grading for the local studio."""
+import asyncio
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -63,8 +65,14 @@ def open_lesson(folder: Path):
                 report=report, version=uuid4().hex, files=files)
 
 
-def generate(form: dict):
+def judge_only():
+    return os.environ.get("VERILESSON_JUDGE_ONLY") == "1"
+
+
+def generate(form: dict, *, progress=None):
     mode = form["mode"]
+    if (judge_only() or progress is not None) and mode != "MOCK":
+        raise StudioError("This offline session only accepts sample lessons.")
     if mode not in {"MOCK", "REPLAY", "LIVE_FREE"}:
         raise StudioError("Choose a valid lesson mode.")
     unique = uuid4().hex
@@ -101,6 +109,13 @@ def generate(form: dict):
     folder.mkdir(parents=True)
     path = folder / "brief.json"
     path.write_text(brief.model_dump_json(), "utf-8")
+    if progress is not None:
+        # Judge jobs run on a worker thread with its own event loop. Only tool
+        # names and timings cross back to Streamlit before validation finishes.
+        from orchestrator.workflow import run
+        asyncio.run(asyncio.wait_for(run(brief, folder, mode, run_id, inject=bool(form.get("inject")),
+                                         progress=progress), timeout=650))
+        return open_lesson(folder)
     args = [sys.executable, "-B", "-m", "orchestrator.workflow", "--mode", mode, "--run-id", run_id,
             "--output", str(folder), "--brief", str(path)]
     if mode == "LIVE_FREE":
@@ -125,10 +140,18 @@ def generate(form: dict):
     return lesson
 
 
-def generate_judge_lesson(topic: str):
+def generate_judge_lesson(topic: str, *, progress=None):
+    challenge = topic == "challenge"
+    if challenge:
+        topic = DEFAULT_ID
     if topic not in JUDGE_TOPICS:
         raise StudioError("Choose the Mathematics or Physics judge demo.")
-    current = generate({"mode": "MOCK", "topic": topic})
+    form = {"mode": "MOCK", "topic": topic}
+    if challenge:
+        form["inject"] = True
+    current = generate(form) if progress is None else generate(form, progress=progress)
+    if challenge != any(e["injected"] for e in current["lesson"]["recovery"]):
+        raise StudioError("The run does not match the requested demonstration.")
     current["judge_demo"] = True
     return current
 

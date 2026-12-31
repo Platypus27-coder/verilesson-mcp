@@ -1,39 +1,81 @@
 [CmdletBinding()]
 param(
-    [int]$Port = 8501,
+    [ValidateRange(1,65535)][int]$Port = 8501,
     [switch]$NoBrowser
 )
 
 $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$url = "http://127.0.0.1:$Port/?judge=1"
 
 function Find-VeriLessonPython {
-    $candidates = @(
-        (Join-Path $env:USERPROFILE "miniconda3\envs\verilesson\python.exe"),
-        (Join-Path $env:USERPROFILE "anaconda3\envs\verilesson\python.exe")
-    ) | Where-Object { Test-Path $_ }
-    if (-not $candidates) {
-        throw "The verilesson Conda environment was not found. Create it from requirements.lock first."
+    if ($env:VERILESSON_PYTHON) {
+        if (Test-Path -LiteralPath $env:VERILESSON_PYTHON -PathType Leaf) {
+            return (Resolve-Path -LiteralPath $env:VERILESSON_PYTHON).Path
+        }
+        throw "VERILESSON_PYTHON must point to the environment's python.exe."
     }
-    return ($candidates | Select-Object -First 1)
+    if ($env:CONDA_PREFIX -and (Split-Path $env:CONDA_PREFIX -Leaf) -eq "verilesson") {
+        $active = Join-Path $env:CONDA_PREFIX "python.exe"
+        if (Test-Path -LiteralPath $active -PathType Leaf) { return $active }
+    }
+    $prefixes = @()
+    $conda = $env:CONDA_EXE
+    if (-not $conda) {
+        $conda = (Get-Command conda.exe -ErrorAction SilentlyContinue).Source
+    }
+    if ($conda -and (Test-Path -LiteralPath $conda)) {
+        try {
+            $info = & $conda env list --json | ConvertFrom-Json
+            $prefixes += @($info.envs | Where-Object { $_ -and (Split-Path $_ -Leaf) -eq "verilesson" })
+        } catch { Write-Verbose "Conda discovery unavailable." }
+    }
+    foreach ($base in "miniconda3","anaconda3","miniforge3",".conda") {
+        $prefixes += Join-Path $env:USERPROFILE "$base\envs\verilesson"
+    }
+    foreach ($prefix in $prefixes) {
+        $candidate = Join-Path $prefix "python.exe"
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) { return $candidate }
+    }
+    throw "Activate the verilesson Conda environment or set VERILESSON_PYTHON. See README.md for installation."
 }
 
+function Test-JudgePort([int]$Number) {
+    $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Number)
+    try {
+        $listener.ExclusiveAddressUse = $true
+        $listener.Start()
+        return $true
+    } catch { return $false } finally { $listener.Stop() }
+}
+
+if (-not (Test-JudgePort $Port)) {
+    if ($PSBoundParameters.ContainsKey("Port")) { throw "Port $Port is unavailable. Choose another with -Port." }
+    $Port = 8502..8520 | Where-Object { Test-JudgePort $_ } | Select-Object -First 1
+    if (-not $Port) { throw "No free port in 8501-8520. Choose another with -Port." }
+}
+$url = "http://127.0.0.1:$Port/?judge=1"
 $python = Find-VeriLessonPython
-$env:PYTHONNOUSERSITE = "1"
-$env:STREAMLIT_BROWSER_GATHER_USAGE_STATS = "false"
 
 Write-Host "VeriLesson Judge Demo"
-Write-Host "Environment: verilesson"
+Write-Host "Environment: $python"
 Write-Host "Mode: MOCK, offline and zero API calls"
 Write-Host "URL: $url"
 
 $arguments = @(
     "-m", "streamlit", "run", "app.py",
-    "--server.headless", "true", "--server.port", "$Port",
+    "--server.headless", "true", "--server.address", "127.0.0.1", "--server.port", "$Port",
     "--browser.gatherUsageStats", "false"
 )
-$process = Start-Process -FilePath $python -ArgumentList $arguments -WorkingDirectory $repo -PassThru -NoNewWindow
+$previousMode = $env:VERILESSON_JUDGE_ONLY
+$previousSite = $env:PYTHONNOUSERSITE
+try {
+    $env:VERILESSON_JUDGE_ONLY = "1"
+    $env:PYTHONNOUSERSITE = "1"
+    $process = Start-Process -FilePath $python -ArgumentList $arguments -WorkingDirectory $repo -PassThru -NoNewWindow
+} finally {
+    $env:VERILESSON_JUDGE_ONLY = $previousMode
+    $env:PYTHONNOUSERSITE = $previousSite
+}
 
 $healthUrl = "http://127.0.0.1:$Port/_stcore/health"
 $ready = $false
@@ -44,7 +86,7 @@ for ($attempt = 1; $attempt -le 30; $attempt++) {
     }
     try {
         $response = Invoke-WebRequest -Uri $healthUrl -UseBasicParsing -TimeoutSec 2
-        if ($response.StatusCode -eq 200) {
+        if ($response.StatusCode -eq 200 -and $response.Content.Trim() -eq "ok" -and -not $process.HasExited) {
             $ready = $true
             break
         }
@@ -62,7 +104,7 @@ if (-not $NoBrowser) {
     Start-Process $url | Out-Null
 }
 
-Write-Host "Judge Demo is ready. Choose Mathematics or Physics."
+Write-Host "Judge Demo is ready. Challenge the AI or try Mathematics or Physics."
 Write-Host "Approve every content item and slide to unlock the DEMO COPY READY PowerPoint."
 Write-Host "Streamlit process ID: $($process.Id)"
 Write-Host "To stop it later, run: Stop-Process -Id $($process.Id)"

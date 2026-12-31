@@ -26,17 +26,21 @@ Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Exte
 
 ### Offline judge demo
 
-Open [Judge demo](http://127.0.0.1:8501/?judge=1) after starting Studio, or select **Judge demo** in the sidebar. This is the shortest reliable path for a reviewer.
-
-From the repository root, the one-command Windows launcher is:
+After installing `requirements.lock` in Conda, run this command from the repository root in a separate terminal.
 
 ```powershell
 .\competition\phase5\run_judge_demo.bat
 ```
 
-It uses the `verilesson` Conda environment, starts Streamlit in `MOCK` mode, waits for the health endpoint and opens the Judge Demo route. No API key or paid provider is used. Use `-NoBrowser` with the PowerShell script when a browser should stay closed.
+The Windows launcher opens a dedicated local Studio after its health check. It finds the active `verilesson` environment, queries Conda when available and checks common installations. For a custom location set `$env:VERILESSON_PYTHON` to the full path of the environment's `python.exe`. Use `-NoBrowser` to print the URL. The default port falls back from 8501 to a free port through 8520. An explicit `-Port 8515` fails if busy.
 
-The public [release receipt](docs/release_receipt.json) records the tested commit, environment, checksums, test results and known limitations.
+The launcher enforces `MOCK` on the server, hides Live AI and Replay and limits all approvals to demo copies, even without the query string. In ordinary Studio, [Judge demo](http://127.0.0.1:8501/?judge=1) and the sidebar open the same guided examples. Ordinary Studio keeps its other generation modes available.
+
+**Challenge the AI** runs a deliberately injected sign error through the real offline verifier. Choose **Run challenge** to inspect the rejected −7, the solver's 25 and the repaired key. The test remains blocked from export. Select **Start clean lesson** to begin a fresh Mathematics review.
+
+**Visual Agent Workflow** shows progress during each guided run. Open **Workflow** after generation for the inputs, outcomes, elapsed times and individual calls grouped by stage. The six stages use four MCP servers. Teacher approval is a separate step.
+
+The public [release receipt](docs/release_receipt.json) records the tested commit, environment, checksums, test results and known limitations. Run `python -m docs.release_receipt` in a Git clone containing the tested commit to compare the five public files with Git and the receipt. The [browser test](competition/phase5/README.md#automated-judge-check) covers all three guided runs.
 
 1. Choose **Mathematics** or **Physics**.
 2. Open the mid-test question, submit one wrong answer and then the verified answer.

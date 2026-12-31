@@ -12,7 +12,7 @@
 
 ## Two-minute judge path
 
-1. From the repository root, run `competition\phase5\run_judge_demo.bat`. The launcher selects the `verilesson` environment, starts offline MOCK mode and opens `http://127.0.0.1:8501/?judge=1`.
+1. From the repository root, run `.\competition\phase5\run_judge_demo.bat`. Use the printed localhost URL. The launcher enforces offline MOCK lessons and demo copies across this instance.
 2. Select **Mathematics** or **Physics** from **Judge demo**.
 3. Grade the mid-test question once incorrectly and once correctly, then open its source excerpt.
 4. Approve every content item and every slide in **Teacher review**.
@@ -20,6 +20,20 @@
 6. Request a change on the final slide. The next download must lock until that slide is approved again.
 
 This path uses MOCK data, local curriculum excerpts and a separate demo review record. It does not need an API key or a teacher account. The Mathematics sample covers discriminant reasoning. The Physics sample covers net force and Newton’s second law.
+
+For a quick verification challenge, select **Run challenge**. Inspect the injected −7 and the recomputed 25 in **Challenge the AI**. The injected draft stays blocked. **Start clean lesson** opens a separate run for approval. **Visual Agent Workflow** displays live MCP activity and lets you expand the completed stages to see the actual calls and timings.
+
+## Automated judge check
+
+With the locked Conda environment active, a local Edge installation and the optional Playwright test dependency, run the following from the repository root. Keep the test packages outside the app environment.
+
+```powershell
+python -m pip install --target eval/results/judge-browser-tools playwright==1.56.0
+$env:PYTHONPATH = (Resolve-Path eval/results/judge-browser-tools).Path
+python -m docs.check_judge_browser
+```
+
+The test starts its own launcher on loopback, blocks external browser requests, checks the challenge at a 390 × 844 viewport and exercises both clean lessons through download, change request and re-approval. It opens the downloaded files with python-pptx. To keep local screenshots, set `$env:VERILESSON_QA_SCREENSHOTS = "1"` before running. Generated material under `eval/results` and `artifacts/studio` stays local.
 
 ## Stable video links
 

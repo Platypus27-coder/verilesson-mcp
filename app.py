@@ -1,14 +1,17 @@
 """Local teacher workspace. Start with python -m streamlit run app.py."""
 from base64 import b64encode
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from queue import SimpleQueue
 import sqlite3
 import subprocess
+from time import sleep
 
 import streamlit as st
 
 from schemas.lesson import TeacherBrief
 from studio.service import (ARTIFACTS, JUDGE_TOPICS, RECORDINGS, StudioError, generate, generate_judge_lesson,
-                            grade, open_lesson, recordings, review_content, review_data, teaching_download)
+                            grade, judge_only, open_lesson, recordings, review_content, review_data, teaching_download)
 from topics.registry import catalog, TOPICS, topic_for_brief
 from topics.visuals import COMPARISONS
 
@@ -55,15 +58,27 @@ def recording_choices():
     return choices
 
 
+@st.cache_resource
+def judge_workers():
+    return ThreadPoolExecutor(max_workers=2, thread_name_prefix="judge")
+
+
 def handle_action():
     state = st.session_state
     event = state.studio.action
-    if not event or state.response.get("nonce") == event.get("nonce"):
+    if not event or "judge_job" in state or state.response.get("nonce") == event.get("nonce"):
         return
     result = dict(nonce=event["nonce"])
     try:
-        if event["type"] in {"generate", "judge"}:
-            lesson = generate_judge_lesson(event.get("topic")) if event["type"] == "judge" else generate(event)
+        if event["type"] == "judge":
+            updates = SimpleQueue()
+            future = judge_workers().submit(generate_judge_lesson, event.get("topic"), progress=updates.put)
+            state.judge_job = (future, updates, [], result)
+            return
+        if event["type"] == "generate":
+            lesson = generate(event)
+            if judge_only():
+                lesson["judge_demo"] = True
             state.lessons.append(lesson)
             state.active = len(state.lessons) - 1
         elif event["type"] == "switch":
@@ -84,6 +99,25 @@ def handle_action():
     except (ValueError, KeyError, OSError, subprocess.SubprocessError):
         result["error"] = "Could not complete this action. Check your input and try again."
     state.response = result
+
+
+def judge_progress(state):
+    future, updates, events, result = state.judge_job
+    if not future.done():
+        while not updates.empty():
+            events.append(updates.get_nowait())
+        return events
+    del state.judge_job
+    try:
+        lesson = future.result()
+    except Exception:
+        # Never send raw tool exceptions, arguments or paths to the browser.
+        result["error"] = "The offline run stopped. Check the Conda setup and try again."
+    else:
+        state.lessons.append(lesson)
+        state.active = len(state.lessons) - 1
+    state.response = result
+    return None
 
 
 def main():
@@ -112,9 +146,18 @@ def main():
             except (StudioError, ValueError, KeyError, OSError, TypeError, subprocess.SubprocessError):
                 st.error("Rebuild failed. Check the local environment and MCP servers.")
                 return
+        if judge_only():
+            sample["judge_demo"] = True
         state.lessons = [sample]
         state.active = 0
         state.response = {}
+
+    if "judge_job" in state:
+        events = judge_progress(state)
+        if events is not None:
+            render(key="studio", on_action_change=handle_action, data={"progress": events})
+            sleep(0.4)
+            st.rerun()
 
     current = state.lessons[state.active]
     topic = TOPICS[current["topic"]["id"]]
@@ -128,9 +171,10 @@ def main():
     render(key="studio", on_action_change=handle_action, data={
         "lesson": current["lesson"], "topic": current["topic"], "report": current["report"],
         "version": current["version"], "files": download_links(current["files"]), "teacherReview": review,
-        "response": state.response, "recordings": recording_choices(),
+        "response": state.response, "recordings": [] if judge_only() else recording_choices(),
         "defaultBrief": TeacherBrief().model_dump(), "active": state.active,
-        "openJudge": st.query_params.get("judge") == "1",
+        "openJudge": judge_only() or st.query_params.get("judge") == "1",
+        "judgeOnly": judge_only(),
         "judgeDemo": current.get("judge_demo", False),
         "judgeTopics": [TOPICS[key].display() for key in JUDGE_TOPICS],
         "catalog": catalog(), "comparison": COMPARISONS.get(topic.visual, []),

@@ -3,3 +3,8 @@ artifacts/**/*.json text eol=lf
 artifacts/**/*.csv text eol=lf
 artifacts/**/*.png binary
 artifacts/**/*.pptx binary
+competition/phase5/*.srt text eol=lf
+competition/phase5/*.bat text eol=lf
+competition/phase5/*.ps1 text eol=lf
+competition/phase5/*.pptx binary
+competition/phase5/*.mp4 binary

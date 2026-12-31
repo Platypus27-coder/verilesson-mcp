@@ -126,7 +126,7 @@ def _usage(run_id: str, mode: str):
             "unreported_cost_calls": sum(e.get("estimated_cost_usd") is None for e in entries)}
 
 
-async def run(brief: TeacherBrief, output: Path, mode="MOCK", run_id="", record=False, inject=False):
+async def run(brief: TeacherBrief, output: Path, mode="MOCK", run_id="", record=False, inject=False, *, progress=None):
     topic = topic_for_brief(brief)
     if mode not in topic.modes or (inject and topic.id != DEFAULT_ID):
         raise ValueError("This topic does not support the requested mode.")
@@ -145,6 +145,8 @@ async def run(brief: TeacherBrief, output: Path, mode="MOCK", run_id="", record=
         clients = {}
 
         async def call(server, tool, **args):
+            if progress:
+                progress({"server": server, "tool": tool})
             start = perf_counter()
             if server not in clients:
                 params = StdioServerParameters(command=sys.executable, cwd=str(ROOT),
@@ -162,6 +164,8 @@ async def run(brief: TeacherBrief, output: Path, mode="MOCK", run_id="", record=
             if isinstance(obj, dict) and obj.get("status") in {"REPLAY_UNAVAILABLE", "MISSING_GRAPH"}:
                 raise ValueError(obj["message"])
             trace.append({"server": server, "tool": tool, "ms": round(1000*(perf_counter()-start))})
+            if progress:
+                progress(trace[-1].copy())
             return obj
 
         required = []
