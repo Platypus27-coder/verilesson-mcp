@@ -490,6 +490,13 @@ Trong Conda sạch, pytest đạt **227/227** trên snapshot `c8b2b50`. Trên Ed
 - GitHub video landing page mở ở chế độ logged out và hiển thị Sign in/Sign up. Raw MP4 ghim commit trả HTTP 200. CDN jsDelivr ghim cùng commit trả HTTP 200 với `video/mp4`, nên dùng làm link phát chính trong email. GitHub và raw vẫn là bản sao có thể kiểm chứng.
 - Proposal riêng mở qua PowerPoint COM ở chế độ chỉ đọc, báo 14 slide 16:9 và cả 14 slide đều có nội dung văn bản. Hồ sơ riêng và mã đăng ký tiếp tục nằm ngoài Git.
 
+### Judge launcher and A2A audit · 31/12/2026
+
+- Added [`run_judge_demo.bat`](competition/phase5/run_judge_demo.bat) and its PowerShell implementation. One command selects the `verilesson` Python environment, starts Streamlit in MOCK mode, waits for `/_stcore/health` and opens `/?judge=1`.
+- Verified the launcher reaches the ready message through both the `.bat` wrapper and the PowerShell script on port 8514. It reports the process ID and uses no API key or paid provider.
+- Reviewed handbook pages 9–11. Scenario 13 requires four independent MCP tools and lists A2A/MCP compliance as an evaluation focus. An A2A endpoint is not stated as a first-round functional threshold. The full reasoning is in [`docs/review_a2a.md`](docs/review_a2a.md).
+- Current status is **MCP demonstrated, A2A unconfirmed**. The proposal does not claim A2A compliance. Ask BTC before adding an adapter.
+
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026
 
 Ghim `nvidia/nemotron-3.5-super-vl:free` làm model cho Live AI. Danh mục OpenRouter xác nhận giá 0 trước khi gọi. Giá tối đa cho prompt, completion và request đều bằng 0. Studio vẫn mặc định MOCK. Sau triển khai chuyển model theo chủ đề, Studio thử model dự phòng đã đạt kiểm chứng trước khi dừng và cho người dùng chọn MOCK hoặc REPLAY. [Thông tin model trên OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free)
@@ -609,7 +616,7 @@ verilesson/
 | Privacy của cloud free API | Chính sách provider khác nhau; Gemini Free có thể dùng dữ liệu để cải thiện sản phẩm | Chỉ dữ liệu công khai/giả lập, không PII |
 | LO 1.5 và 8.3 | Đã đối chiếu tài liệu EDB, liên kết cụ thể chờ duyệt | Kiểm tra trên C&A Guide và xác nhận với giáo viên |
 | Một chủ đề P0 có đủ được chấp nhận? | **Chưa được BTC xác nhận** | Gửi câu hỏi sớm |
-| A2A là bắt buộc ở vòng 1? | **Chưa rõ** | Hỏi BTC, không đánh dấu compliant trước khi test |
+| A2A là bắt buộc ở vòng 1? | **Chưa rõ** | Handbook p.11 của Scenario 13 yêu cầu bốn MCP độc lập và liệt kê A2A/MCP là tiêu chí đánh giá. Xem [A2A review](docs/review_a2a.md), hỏi BTC và không đánh dấu compliant trước khi có bằng chứng |
 | Teacher efficiency | Chưa có đo | Pilot/task timing hoặc ghi `not measured` |
 | Benchmark 36 briefs | **Stretch, chưa có số liệu** | Hoàn thành 12 briefs trước, nâng nếu quota cho phép |
 | Cloud hosting miễn phí | Có sleep/resource/secret risks | Local demo + recorded fallback |

@@ -28,6 +28,14 @@ Under **New lesson**, select **Sample lesson**, choose Foundation, Mixed or Exte
 
 Open [Judge demo](http://127.0.0.1:8501/?judge=1) after starting Studio, or select **Judge demo** in the sidebar. This is the shortest reliable path for a reviewer.
 
+From the repository root, the one-command Windows launcher is:
+
+```powershell
+.\competition\phase5\run_judge_demo.bat
+```
+
+It uses the `verilesson` Conda environment, starts Streamlit in `MOCK` mode, waits for the health endpoint and opens the Judge Demo route. No API key or paid provider is used. Use `-NoBrowser` with the PowerShell script when a browser should stay closed.
+
 1. Choose **Mathematics** or **Physics**.
 2. Open the mid-test question, submit one wrong answer and then the verified answer.
 3. Open the question source and continue to **Teacher review**.

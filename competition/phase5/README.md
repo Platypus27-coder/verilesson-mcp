@@ -11,7 +11,7 @@
 
 ## Two-minute judge path
 
-1. Start Studio with `python -m streamlit run app.py` and open `http://127.0.0.1:8501/?judge=1`.
+1. From the repository root, run `competition\phase5\run_judge_demo.bat`. The launcher selects the `verilesson` environment, starts offline MOCK mode and opens `http://127.0.0.1:8501/?judge=1`.
 2. Select **Mathematics** or **Physics** from **Judge demo**.
 3. Grade the mid-test question once incorrectly and once correctly, then open its source excerpt.
 4. Approve every content item and every slide in **Teacher review**.
