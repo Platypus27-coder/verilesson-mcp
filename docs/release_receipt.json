@@ -1,7 +1,7 @@
 {
   "schemaVersion": "verilesson.release-receipt.v1",
-  "testedCommit": "3ddf1ead2d517b49bd618625f1ae625c30767a74",
-  "generatedAtUtc": "2026-12-31T12:25:25Z",
+  "testedCommit": "512c58e71b5cc3f79a228c50f00c3ae2f1031428",
+  "generatedAtUtc": "2026-12-31T13:31:17Z",
   "repository": "https://github.com/Platypus27-coder/verilesson-mcp",
   "environment": {
     "condaEnv": "verilesson",
@@ -11,10 +11,10 @@
   },
   "tests": {
     "pytest": {
-      "command": "python -m pytest -q --junitxml=eval/results/phase6-pytest.xml",
+      "command": "python -m pytest -q --junitxml=eval/results/phase6-film/release.xml",
       "result": "239 passed",
       "skipped": 0,
-      "durationSeconds": 88.418
+      "durationSeconds": 60.12
     },
     "topicMatrix": {
       "command": "python -m docs.review_phase3b",
@@ -96,23 +96,46 @@
     },
     {
       "path": "competition/phase5/VeriLesson-Pitch.pptx",
-      "sha256": "83bb8e1077364c7e6dcbb35ca7f47e61f57c0b92b3cb6987c4c80641edec5691"
+      "sha256": "4cd4dba406bbbffc7419818bbd9aa692c9355713ed6cbde6e51c502ca33b3b7b"
     },
     {
       "path": "competition/phase5/VeriLesson-Competition-Demo.mp4",
-      "sha256": "15177a771d22f68c9a27edfcaf1b933951d1ffeb38acd4e59e70261f19aa7e4a"
+      "sha256": "4b13e4d8384086cb19ca7c8d4c601ec33010ba1efc9763b7416f40a108408ee2"
     },
     {
       "path": "competition/phase5/VeriLesson-Competition-Demo.en.srt",
-      "sha256": "1fc9e9bc73331631300b4ea7b4316e2fb170950cac4a8457b1c19f9eb6bda1a0"
+      "sha256": "5f88e3405272ccb10b3a5a687d72aec22ed4244f149e461312897c920c875b9f"
     }
   ],
   "video": {
-    "url": "https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4",
+    "url": "https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@914cfdea7f957afe3e9749e1a375afcac090df27/competition/phase5/VeriLesson-Competition-Demo.mp4",
     "httpStatus": 200,
     "contentType": "video/mp4",
-    "durationSeconds": 214.246,
-    "httpCheck": "HEAD"
+    "durationSeconds": 203.1,
+    "httpCheck": "HEAD and GET",
+    "mediaCommit": "914cfdea7f957afe3e9749e1a375afcac090df27",
+    "recordedStudioCommit": "69f272f4d3f63aadc7511675e1e034b412132e97",
+    "byteCount": 7040602,
+    "captionCues": 38,
+    "format": "H.264/AAC, 1600x900, 24 fps, fast start",
+    "cdnAndGitHubRawMatch": true,
+    "signedOutEdge": {
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "playbackPositionsSeconds": [
+        0,
+        19,
+        33,
+        103,
+        157,
+        191,
+        200
+      ],
+      "passed": 14
+    },
+    "pitchLinkSlide": 14
   },
   "zeroBudget": {
     "scope": "Three guided Judge Demo runs",
@@ -127,8 +150,10 @@
   "limitations": [
     "Teacher pilot and teacher preparation timing are not measured.",
     "The organiser has not confirmed whether an A2A protocol endpoint is required for Scenario 13 first-round submission.",
-    "Browser downloads inspected with python-pptx. Native PowerPoint rendering was not tested in this run.",
+    "The earlier browser suite inspected files with python-pptx. PowerPoint opened the recorded clean lesson download and both updated pitches. Review decisions were simulated.",
     "Physical mobile-device video check remains a manual submission step."
   ],
-  "checksumSource": "Git blobs at testedCommit, compared byte for byte with the local checkout"
+  "checksumSource": "Git blobs at testedCommit, compared byte for byte with the local checkout",
+  "workflowEvidenceCommit": "3ddf1ead2d517b49bd618625f1ae625c30767a74",
+  "evidenceScope": "Pytest and public artifacts use testedCommit. The topic matrix, verifier suites, launcher, browser suite and MCP checks use workflowEvidenceCommit."
 }
