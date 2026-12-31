@@ -32,7 +32,8 @@ Use this checklist for the Scenario 13 first-round submission. Keep team identif
 
 ## What to say during review
 
-- [x] Start with the Judge Demo path for Mathematics or Physics.
+- [x] Launch the dedicated offline session and check **Visual Agent Workflow** during generation.
+- [x] Run **Challenge the AI**, explain the deliberate injection and show that the repaired test remains blocked. Start a clean Mathematics or Physics demo for export.
 - [x] Show a wrong answer being rejected, the verified answer being accepted and the curriculum source being opened.
 - [x] Approve every content item and slide before downloading the `DEMO COPY` `READY` PowerPoint.
 - [x] Request a change and show that the next download is locked until re-approval.

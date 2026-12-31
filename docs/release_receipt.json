@@ -1,45 +1,98 @@
 {
   "schemaVersion": "verilesson.release-receipt.v1",
-  "testedCommit": "8a142fdb122a8a696541781b2423d9c3674df267",
-  "generatedAtUtc": "2026-12-31T06:57:36.3053702Z",
+  "testedCommit": "3ddf1ead2d517b49bd618625f1ae625c30767a74",
+  "generatedAtUtc": "2026-12-31T12:25:25Z",
   "repository": "https://github.com/Platypus27-coder/verilesson-mcp",
   "environment": {
     "condaEnv": "verilesson",
-    "pythonExecutable": "C:\\Users\\ASUS\\miniconda3\\envs\\verilesson\\python.exe",
+    "platform": "win32",
     "pythonVersion": "3.11.18",
     "streamlit": "1.68.0"
   },
   "tests": {
     "pytest": {
-      "command": "python -m pytest -q",
-      "result": "227 passed",
-      "durationSeconds": 72.28
+      "command": "python -m pytest -q --junitxml=eval/results/phase6-pytest.xml",
+      "result": "239 passed",
+      "skipped": 0,
+      "durationSeconds": 88.418
     },
     "topicMatrix": {
       "command": "python -m docs.review_phase3b",
       "result": "29 topics passed end-to-end"
     },
+    "verifier": [
+      {
+        "command": "python -m eval.stress",
+        "controls": 84,
+        "controlsAccepted": 84,
+        "incorrect": 60,
+        "incorrectAccepted": 0
+      },
+      {
+        "command": "python -m eval.stress --suite extension",
+        "controls": 84,
+        "controlsAccepted": 84,
+        "incorrect": 60,
+        "incorrectAccepted": 0
+      }
+    ],
     "judgeLauncher": {
       "wrapper": "competition/phase5/run_judge_demo.bat",
-      "portTested": 8515,
+      "portTested": 8502,
+      "defaultPortOccupied": true,
       "mode": "MOCK",
       "healthEndpoint": "/_stcore/health",
       "healthResult": "HTTP 200"
+    },
+    "judgeBrowser": {
+      "command": "python -m docs.check_judge_browser",
+      "browser": "Edge headless",
+      "playwright": "1.56.0",
+      "freshGitClone": true,
+      "result": "3/3 passed",
+      "externalBrowserRequests": 0,
+      "challengeViewport": "390x844",
+      "runs": [
+        {
+          "topic": "challenge",
+          "mcpCalls": 18,
+          "injectedKey": "-7",
+          "repairedKey": "25",
+          "export": "blocked"
+        },
+        {
+          "topic": "quadratics",
+          "mcpCalls": 17,
+          "contentApproved": 17,
+          "slidesApproved": 12,
+          "export": "DEMO COPY / READY",
+          "relocked": true
+        },
+        {
+          "topic": "forces",
+          "mcpCalls": 15,
+          "contentApproved": 18,
+          "slidesApproved": 12,
+          "export": "DEMO COPY / READY",
+          "relocked": true
+        }
+      ]
     }
   },
   "mcp": {
     "serverCount": 4,
     "toolCount": 13,
-    "status": "contracts covered by pytest"
+    "command": "python -m docs.review_g0",
+    "status": "13 tools called successfully"
   },
   "artifacts": [
     {
       "path": "competition/phase5/run_judge_demo.bat",
-      "sha256": "db0cb5d3361eb6414eda25f5325f08689e33d1e7af954941c413a717ddb7f6ac"
+      "sha256": "36948f0de98d0e820f21a003eeb866f66ce987fe84cb08e3cab392f70ac7432a"
     },
     {
       "path": "competition/phase5/run_judge_demo.ps1",
-      "sha256": "bd0d1089bab8179dc9a04eb39c0fc4b95239f4b29710bf17e873b663015ce40a"
+      "sha256": "97dda49832f9e988b153bbc2aec2603017ab2d890b1272b6c3f6ad463dc96e9b"
     },
     {
       "path": "competition/phase5/VeriLesson-Pitch.pptx",
@@ -51,16 +104,18 @@
     },
     {
       "path": "competition/phase5/VeriLesson-Competition-Demo.en.srt",
-      "sha256": "6e77ed8cb376fed03474e351645af8021e57960881fa5082df7d152c324dbb92"
+      "sha256": "1fc9e9bc73331631300b4ea7b4316e2fb170950cac4a8457b1c19f9eb6bda1a0"
     }
   ],
   "video": {
     "url": "https://cdn.jsdelivr.net/gh/Platypus27-coder/verilesson-mcp@c1fb2b6/competition/phase5/VeriLesson-Competition-Demo.mp4",
     "httpStatus": 200,
     "contentType": "video/mp4",
-    "durationSeconds": 214.246
+    "durationSeconds": 214.246,
+    "httpCheck": "HEAD"
   },
   "zeroBudget": {
+    "scope": "Three guided Judge Demo runs",
     "defaultMode": "MOCK",
     "apiCallsInTests": 0,
     "reportedCostUsd": 0
@@ -72,7 +127,8 @@
   "limitations": [
     "Teacher pilot and teacher preparation timing are not measured.",
     "The organiser has not confirmed whether an A2A protocol endpoint is required for Scenario 13 first-round submission.",
-    "PowerPoint GUI on this machine reports an expired school Office license, while read-only PowerPoint COM inspection passed.",
+    "Browser downloads inspected with python-pptx. Native PowerPoint rendering was not tested in this run.",
     "Physical mobile-device video check remains a manual submission step."
-  ]
+  ],
+  "checksumSource": "Git blobs at testedCommit, compared byte for byte with the local checkout"
 }

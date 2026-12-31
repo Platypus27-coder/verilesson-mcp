@@ -517,6 +517,8 @@ Trong Conda sạch, pytest đạt **227/227** trên snapshot `c8b2b50`. Trên Ed
 - **Visual Agent Workflow** hiển thị tiến độ theo sự kiện của 4 MCP server. Sau khi tạo bài, 6 bước hiển thị đầu vào, kết quả, thời gian và từng lượt gọi. Trạng thái phê duyệt đọc từ phiên duyệt. Thời gian gọi đầu tiên gồm khởi động server. Đây là điều phối MCP, chưa xác nhận A2A.
 - Bài Toán và Vật lý sạch cần duyệt lần lượt 17 và 18 mục nội dung cùng 12 slide mỗi bài. Sau khi yêu cầu sửa, nút tải bị khóa đến khi duyệt lại. Kết quả kiểm thử dùng dữ liệu giả lập, không đo hiệu quả giảng dạy.
 
+**Kết quả kiểm thử `3ddf1ea`.** [QA Phase 6](docs/review_scenario13_qa.md) ghi nhận 239/239 pytest, 29/29 chủ đề qua luồng tạo bài offline, 13/13 công cụ MCP và 3/3 luồng Edge từ bản clone sạch. Hai bộ kiểm thử nhận 168/168 đáp án chuẩn và không chấp nhận đáp án nào trong 120 ca sai. Báo cáo của ba lượt demo ghi 0 yêu cầu AI, 0 USD. Không gửi email hoặc đưa hồ sơ riêng vào Git.
+
 ### Model OpenRouter dự phòng cho Live AI · 20/12/2026
 
 Ghim `nvidia/nemotron-3.5-super-vl:free` làm model cho Live AI. Danh mục OpenRouter xác nhận giá 0 trước khi gọi. Giá tối đa cho prompt, completion và request đều bằng 0. Studio vẫn mặc định MOCK. Sau triển khai chuyển model theo chủ đề, Studio thử model dự phòng đã đạt kiểm chứng trước khi dừng và cho người dùng chọn MOCK hoặc REPLAY. [Thông tin model trên OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free)

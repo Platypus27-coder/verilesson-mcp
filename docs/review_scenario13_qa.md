@@ -1,4 +1,23 @@
-# Scenario 13 pre-submission verification (28 December 2026)
+# Scenario 13 pre-submission verification
+
+## Phase 6A and 6B · 31 December 2026
+
+The [tested source](https://github.com/Platypus27-coder/verilesson-mcp/commit/3ddf1ead2d517b49bd618625f1ae625c30767a74) ran in the existing `verilesson` Conda environment on Windows. The [browser test](check_judge_browser.py) started the batch launcher from a fresh Git clone without `.env`, previous reviews or private materials. It used headless Edge and blocked non-local browser requests. No external browser requests were observed during the test.
+
+| Guided run | MCP calls | Content + slide approvals | Result |
+|---|---:|---|---|
+| Challenge the AI | 18 | Blocked | Injected −7 rejected, solver returned 25, revised key verified. The injected draft remained ineligible for approval and export. |
+| Mathematics | 17 | 17 + 12 | Verified mid-test key 25. All 12 downloaded slides carried `DEMO COPY / READY`. |
+| Physics | 15 | 18 + 12 | Verified mid-test key 12. All 12 downloaded slides carried `DEMO COPY / READY`. |
+
+All three traces reported MOCK, zero AI calls and zero API cost. The test observed live MCP progress in each run and checked the challenge layout at a 390 × 844 browser viewport. In both clean runs it submitted an incorrect answer then the correct answer, opened the source excerpt and approved one item at a time. The download stayed unavailable until the last slide. Requesting a change removed the download and re-approval restored it. The test read the downloaded files with python-pptx. These checks do not measure real teacher usage or native PowerPoint rendering.
+
+- `python -m pytest -q` passed 239 tests with zero skips. `python -m docs.review_g0` invoked all 13 tools across four MCP servers. `python -m docs.review_phase3b` passed all 29 offline lesson topics through the Studio backend.
+- `python -m eval.stress` and `python -m eval.stress --suite extension` each accepted 84/84 controls and 0/60 deliberately incorrect keys. This measures the fixed cases only.
+- With port 8501 occupied, the launcher selected 8502 and passed the health check. Explicitly requesting an occupied port returned an error. Ordinary Studio retained its teacher identity field and three lesson modes. No Live AI request was submitted.
+- The [receipt](release_receipt.json) uses Git bytes for public files. The previous receipt used the Windows checkout's CRLF caption bytes. Both the launcher scripts and English captions now use LF on checkout.
+
+## Earlier baseline · 28 December 2026
 
 The repository was revalidated from commit `c8b2b50deff058df647cfa25de1f03b959e8b3d2` in the `verilesson` Conda environment with Python 3.11.18. The clean snapshot kept the public repository files only. The earlier independent Windows run from `f3390ca` remains useful as a separate installation record.
 
